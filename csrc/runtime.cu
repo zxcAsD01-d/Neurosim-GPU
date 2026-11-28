@@ -303,7 +303,13 @@ __global__ void scatter_active_edges_kernel(
 
 __device__ __forceinline__ float warp_sum(float value) {
   for (int offset = 16; offset > 0; offset /= 2) {
+#if defined(__HIP_PLATFORM_AMD__)
+    // HIP 7.x requires a 64-bit lane mask; width=32 keeps the logical CUDA
+    // warp grouping (two independent 32-lane groups inside one wave64).
+    value += __shfl_down_sync(0xffffffffffffffffull, value, offset, 32);
+#else
     value += __shfl_down_sync(0xffffffff, value, offset);
+#endif
   }
   return value;
 }

@@ -3,7 +3,12 @@
 #include <c10/cuda/CUDAStream.h>
 #include <c10/cuda/CUDAException.h>
 #include <cuda_runtime.h>
+#if defined(__HIP_PLATFORM_AMD__)
+// HIP spells the 8-bit type e4m3_fnuz, a different format from the NVIDIA
+// e4m3 codes stored in checkpoints, so the byte is decoded by hand below.
+#else
 #include <cuda_fp8.h>
+#endif
 #include <algorithm>
 
 namespace {
@@ -96,9 +101,19 @@ struct PlainWeights {
 };
 
 __device__ float decode_e4m3(uint8_t code) {
+#if defined(__HIP_PLATFORM_AMD__)
+  // e4m3 with NVIDIA's bias: 1 sign bit, 4 exponent bits, 3 mantissa bits.
+  const unsigned exponent = (code >> 3) & 0xFu;
+  const float fraction = static_cast<float>(code & 0x7u) * 0x1p-3f;
+  if (exponent == 15 && (code & 0x7u) == 7) return __int_as_float(0x7fc00000);
+  const float magnitude = exponent == 0 ? fraction * 0x1p-6f
+                                        : (1.0f + fraction) * exp2f(exponent - 7.0f);
+  return (code & 0x80u) ? -magnitude : magnitude;
+#else
   __nv_fp8_e4m3 value;
   value.__x = code;
   return static_cast<float>(value);
+#endif
 }
 
 template<bool packed>
@@ -131,7 +146,13 @@ __global__ void matrix_kernel(Matrix s, Matrix d, Matrix a, Matrix input,
     float current = 0;
     for (int64_t e = static_cast<int64_t>(rowptr[n]) + lane; e < rowptr[n + 1]; e += width)
       current = fmaf(weights.get(e), s.get(b, source[e]), current);
+#if defined(__HIP_PLATFORM_AMD__)
+    // A wave is 64 lanes wide; the mask has to cover the whole wave even
+    // though the reduction below only shuffles inside a 32-lane group.
+    const unsigned long long mask = __activemask();
+#else
     const unsigned mask = __activemask();
+#endif
     for (int offset = width / 2; offset; offset /= 2)
       current += __shfl_down_sync(mask, current, offset, width);
     if (lane == 0)

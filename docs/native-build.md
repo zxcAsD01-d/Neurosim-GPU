@@ -41,7 +41,8 @@ is shipped). Missing sources produce an explicit error before invoking nvcc.
 
 ## Prerequisites
 
-- A CUDA build of PyTorch (`torch.version.cuda` must not be `None`).
+- A CUDA or ROCm build of PyTorch (`torch.version.cuda` or `torch.version.hip`
+  must not be `None`).
 - A CUDA toolkit matching, or compatible with, the toolkit PyTorch was built
   against. `nvcc` must be reachable (`CUDA_HOME` or on `PATH`).
 - A host C++ compiler:
@@ -73,6 +74,68 @@ Once built, the native paths are used by:
 python benchmarks/benchmark.py --neurons 100000 --edges 5000000 --native
 python benchmarks/dopamine_benchmark.py --native
 ```
+
+## AMD ROCm (Linux)
+
+The kernels run on ROCm with two source changes. `warp_sum` re-creates 32-lane
+shuffle groups inside a 64-wide AMD wave, so it needs the 64-bit lane mask and
+an explicit `width=32` (`csrc/runtime.cu`); the compartmental kernel does the
+same for its reduction mask and decodes the packed e4m3 weights by hand
+(`csrc/compartmental.cu`), because HIP's e4m3 type is the FNUZ variant and would
+read the NVIDIA codes with the wrong bias. `torch.utils.cpp_extension.load`
+hipifies the CUDA sources into `csrc/*.hip` on the first build; those generated
+files are ignored by git.
+
+On top of the prerequisites above:
+
+- The Python environment needs a ROCm build of PyTorch (`torch.version.hip` is
+  not `None`). The official wheels carry rocBLAS, hipBLASLt, RCCL and MIOpen, so
+  no system BLAS package is required — mixing one in is the usual cause of load
+  errors.
+- The HIP toolkit must be at least as new as the one the wheel was built
+  against. On Fedora 44 with the `rocm7.0` wheel, the packaged hipcc 7.1.1
+  compiles and runs the extension.
+
+Fedora example:
+
+```bash
+sudo dnf install hipcc rocm-hip-devel rocm-runtime-devel rocm-clang-devel \
+    rocm-llvm-devel python3-devel
+python3 -m venv .venv-rocm
+.venv-rocm/bin/pip install --index-url https://download.pytorch.org/whl/rocm7.0 \
+    torch==2.10.0+rocm7.0 numpy
+.venv-rocm/bin/pip install -e .
+```
+
+Build and validate through the wrapper, which takes `ROCM_HOME` from the
+environment, from `/opt/rocm*`, or from the `hipcc` on `PATH`, and sets the HIP
+compile flags:
+
+```bash
+scripts/rocm_native_env.sh .venv-rocm/bin/python benchmarks/validate_native.py
+```
+
+If the Python or system headers are missing and the `-devel` packages cannot be
+installed, extract them from the RPMs and point `NEUROSIM_HOST_FLAGS` at them
+with `-idirafter`; plain `-I` breaks the `#include_next` chain in the system
+headers. The wrapper seeds `NEUROSIM_CUDA_FLAGS` from the host flags, so the
+directories reach both compilers:
+
+```bash
+export NEUROSIM_HOST_FLAGS="-O3 -idirafter $HOME/syshdr/usr/include \
+    -isystem $HOME/pyhdr/usr/include/python3.14 -isystem $HOME/thr/usr/include"
+scripts/rocm_native_env.sh .venv-rocm/bin/python benchmarks/validate_native.py
+```
+
+Cold build plus validation takes about a minute on a 20-thread desktop and ends
+with `native CUDA validation: PASS` — the message is unchanged even when the
+kernels run on ROCm. Measurements are in [results](results.md).
+
+One gap is outside the extension: the reference FP16 path calls
+`torch.sparse.mm` on a half-precision CSR matrix, and hipsparse does not
+implement that call, so the `test_precision` format tests and one
+`test_precision_drift` case fail on ROCm while the native FP16 weight path
+passes. `tests/test_native_compartmental.py` covers the kernels themselves.
 
 ## Windows: environment helper
 
@@ -107,6 +170,9 @@ It contains no machine-specific paths; on Linux no wrapper is needed.
 | Build fails with an unsupported architecture | Set `TORCH_CUDA_ARCH_LIST` to a compute capability your device and toolkit support |
 | A stale build is reused after editing `csrc/` | torch keys the cache on source timestamps; if needed, delete `$env:TORCH_EXTENSIONS_DIR\neurosim_gpu_native` |
 | Build takes minutes | Expected on first use; the `--use_fast_math` and `-O3` flags trade compile time for runtime |
+| `Python.h: No such file or directory` on ROCm | install `python3-devel`, or extract the headers and add them to `NEUROSIM_HOST_FLAGS` with `-isystem` |
+| `__shfl_down_sync` mask or wave-size errors from hipcc | build through `scripts/rocm_native_env.sh`; it disables the CUDA-sized warp-sync builtin and the source uses 64-bit masks |
+| `cuda_fp8.h: No such file or directory` from hipcc | the compartmental kernel includes it only for CUDA; rebuild with the current `csrc/compartmental.cu`, which decodes e4m3 by hand on HIP |
 
 ---
 

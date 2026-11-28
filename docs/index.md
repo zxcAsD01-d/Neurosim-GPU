@@ -14,7 +14,7 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | Run the recommended complete core | [mainline guide](mainline.md) → [research and model](neuron-research-2026.md) |
 | Check the 0.2.0 CUDA optimization | [performance and validation](performance-0.2.0.md) |
 | Understand the runtime and state ownership | [design](design.md) → [architecture](architecture.md) |
-| Build the CUDA kernels | [native-build](native-build.md) |
+| Build the CUDA/HIP kernels | [native-build](native-build.md) |
 | Run the task-level experiments | [experiments](experiments.md) |
 | Run the optional NeuroBody servo experiment | [NeuroBody](../demo/README.md) → [failure review](../demo/docs/neurobody-dendritic-migration-20261120.md) |
 | Build the brain-in-the-middle LM pipeline | [cortex-lm](../llm/docs/cortex-lm.md) |
@@ -36,7 +36,7 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | [biology](biology.md) | researchers | Functional biological semantics and where the analogy stops |
 | [neuron-research-2026](neuron-research-2026.md) | researchers, users | Recent sources, compartment equations, API and validation boundaries |
 | [api](api.md) | users | Runnable public workflows, tensor contracts, errors |
-| [native-build](native-build.md) | users with a GPU | Building and validating the CUDA/C++ extension |
+| [native-build](native-build.md) | users with a GPU | Building and validating the CUDA/HIP C++ extension |
 | [experiments](experiments.md) | researchers | Task-level probes (MNIST, inverted pendulum), how to run and read them |
 | [cortex-lm](../llm/docs/cortex-lm.md) | researchers | Qwen3 3+2 split, neuron transplant, data and training |
 | [gomoku-protocol](gomoku-protocol.md) | researchers | CNN vs sparse-brain task protocol and interpretation limits |

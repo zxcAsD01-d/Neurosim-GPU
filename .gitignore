@@ -9,6 +9,9 @@ dist/
 *.pyd
 *.dll
 
+# hipify output: torch.utils.cpp_extension regenerates these from csrc/*.cu
+csrc/*.hip
+
 # experiment artifacts: datasets are re-downloadable, checkpoints are caches
 data/
 results/checkpoints/

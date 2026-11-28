@@ -41,7 +41,7 @@ python -m neurosim_gpu.simulate --steps 100 --output runs/mainline/cpu.json
 Defaults: CPU FP32, non-thresholded matrix reference, all three compartment states.
 The summary is a functional diagnostic, not a latency benchmark. CPU needs no compiler.
 
-**CUDA inference starting point**, with CUDA PyTorch and a local build toolchain:
+**CUDA inference starting point**, with CUDA or ROCm PyTorch and a local build toolchain:
 
 ```powershell
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --steps 1000 --output runs/mainline/cuda-matrix.json
@@ -49,6 +49,9 @@ scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend n
 ```
 
 Use the helper on Windows; on Linux configure CUDA/C++ and run `python -m …` directly.
+On an AMD GPU use ROCm PyTorch: the device is still `cuda`, and
+`scripts/rocm_native_env.sh` supplies the HIP build environment; see the AMD section of
+[native-build](docs/native-build.md).
 First use compiles the extension. Build failures are reported, not silently relabeled as native success.
 Use `theta=0` for matrix parity; a nonzero threshold is not a trajectory-error bound.
 
