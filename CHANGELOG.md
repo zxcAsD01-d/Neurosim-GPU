@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- AMD ROCm support for the native kernels. `warp_sum` and the compartmental
+  reduction re-create 32-lane shuffle groups inside a 64-wide AMD wave, the
+  compartmental e4m3 weights are decoded by hand because HIP's fp8 type is the
+  FNUZ variant, `scripts/rocm_native_env.sh` selects the HIP toolkit and compile
+  flags, and `docs/native-build.md` documents the build. Validated on gfx1201
+  (Radeon RX 9070 series) with PyTorch 2.10.0+rocm7.0.
+
 ### Changed
 
 - Promote the verified soma/dendrite/adaptation core to the recommended project

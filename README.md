@@ -41,7 +41,7 @@ python -m neurosim_gpu.simulate --steps 100 --output runs/mainline/cpu.json
 默认 CPU、FP32、精确传播的树突矩阵参考，输出胞体/树突/适应三组状态统计。
 CPU 不需要编译器；该摘要不是性能基准。
 
-**CUDA 推理推荐起点**（需 CUDA 版 PyTorch 和本地编译工具链）：
+**CUDA 推理推荐起点**（需 CUDA 版或 ROCm 版 PyTorch 和本地编译工具链）：
 
 ```powershell
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --steps 1000 --output runs/mainline/cuda-matrix.json
@@ -49,6 +49,8 @@ scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend n
 ```
 
 Windows 用工具链助手；Linux 配好 CUDA/C++ 环境后直接运行 `python -m …`。
+AMD GPU 上用 ROCm 版 PyTorch：设备名仍是 `cuda`，编译环境由
+`scripts/rocm_native_env.sh` 提供，见[原生构建](docs/native-build.md)的 AMD 一节。
 首次 native 调用会 JIT 编译；构建失败明确报错，不会伪装为 native 成功。
 `theta=0` 用于与矩阵核对；`theta>0` 不能解释为轨迹误差上界。
 

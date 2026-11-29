@@ -54,6 +54,23 @@ ms/tick on this laptop GPU. This is a projection; the largest executed graph is
 49.95M edges because random topology construction has a much larger temporary
 memory peak than loading a prebuilt graph.
 
+## AMD ROCm (gfx1201)
+
+The same kernels built for ROCm, measured with the same protocol on a Radeon
+RX 9070 series card. Fusing the neural update into the SpMM costs about 4% at
+166k/10M, the same as on CUDA (1.03-1.07x). The difference is the denominator:
+the custom SpMM is relatively faster on this card, so the complete tick lands at
+0.48x of cuSPARSE instead of 0.82x.
+
+| N | M | B | raw-spmm | canonical-spmm | complete neural tick | neural/raw | neural/canonical |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16.6k | 1.00M | 1 | 0.0956 ms | 0.0327 ms | 0.0340 ms | 0.356x | 1.042x |
+| 166k | 10.00M | 1 | 0.5933 ms | 0.2764 ms | 0.2872 ms | 0.484x | 1.039x |
+
+At 166k/10.0M the event path measures 0.517 ms with 11.5% mean active edges,
+against 0.647 ms for the torch matrix path; the 11.5% activity is well above the
+low-activity regime where the event path is designed to win.
+
 ## Event Path
 
 After 20 warmup ticks with `theta=0.05`, about 2.64% of edges emitted per tick.
@@ -169,6 +186,16 @@ scripts\native_env.bat python benchmarks\benchmark.py --neurons 166000 --edges 1
 scripts\native_env.bat python benchmarks\benchmark.py --neurons 166000 --edges 25000000 --steps 100 --warmup 20 --theta 0.05 --native
 scripts\native_env.bat python benchmarks\benchmark.py --neurons 166000 --edges 50000000 --steps 30 --warmup 10 --samples 3 --native --suite parity
 scripts\native_env.bat python benchmarks\training_parity.py --neurons 16384 --edges 1000000 --batch 4 --steps 32 --samples 7 --native
+```
+
+The AMD rows were produced on 2026-11-29 on Fedora 44 (kernel 7.2.15), a Radeon
+RX 9070 series card (gfx1201, 11.9 GiB, 24 compute units), PyTorch 2.10.0+rocm7.0,
+hipcc 7.1.52802, and the same seed and block sizes:
+
+```bash
+scripts/rocm_native_env.sh python benchmarks/benchmark.py \
+    --neurons 166400 --edges 10000000 --native --suite full \
+    --steps 100 --warmup 20 --samples 5
 ```
 
 Raw per-sample logs and a stable power-profile record were not persisted, so

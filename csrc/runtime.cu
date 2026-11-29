@@ -303,7 +303,14 @@ __global__ void scatter_active_edges_kernel(
 
 __device__ __forceinline__ float warp_sum(float value) {
   for (int offset = 16; offset > 0; offset /= 2) {
+#if defined(__HIP_PLATFORM_AMD__)
+    // Use only participating lanes; width=32 keeps CUDA-style groups inside
+    // either wave32 or wave64 hardware wavefronts.
+    const unsigned long long mask = __activemask();
+    value += __shfl_down_sync(mask, value, offset, 32);
+#else
     value += __shfl_down_sync(0xffffffff, value, offset);
+#endif
   }
   return value;
 }
