@@ -31,9 +31,8 @@ else
   export PATH="$ROCM_HOME/bin:$PATH"
 fi
 
-# hipcc takes clang-style fast math, and the warp-sync builtin has to stay off:
-# the kernels rebuild 32-lane shuffles inside a 64-wide wave with explicit
-# masks instead of relying on the builtin's CUDA-sized assumptions.
+# hipcc takes clang-style fast math. Some HIP releases require an opt-in to
+# expose the mask-based shuffle builtins used by the kernels.
 #
 # The CUDA flags start from the host flags so that extra include directories
 # (a Python installation without a -devel package, for instance) apply to both
@@ -44,8 +43,8 @@ case " $NEUROSIM_CUDA_FLAGS " in
   *) NEUROSIM_CUDA_FLAGS="$NEUROSIM_CUDA_FLAGS -ffast-math" ;;
 esac
 case " $NEUROSIM_CUDA_FLAGS " in
-  *" -UHIP_ENABLE_WARP_SYNC_BUILTINS "*) ;;
-  *) NEUROSIM_CUDA_FLAGS="$NEUROSIM_CUDA_FLAGS -UHIP_ENABLE_WARP_SYNC_BUILTINS" ;;
+  *" -DHIP_ENABLE_WARP_SYNC_BUILTINS "*) ;;
+  *) NEUROSIM_CUDA_FLAGS="$NEUROSIM_CUDA_FLAGS -DHIP_ENABLE_WARP_SYNC_BUILTINS" ;;
 esac
 export NEUROSIM_CUDA_FLAGS
 

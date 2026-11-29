@@ -78,8 +78,8 @@ python benchmarks/dopamine_benchmark.py --native
 ## AMD ROCm (Linux)
 
 The kernels run on ROCm with two source changes. `warp_sum` re-creates 32-lane
-shuffle groups inside a 64-wide AMD wave, so it needs the 64-bit lane mask and
-an explicit `width=32` (`csrc/runtime.cu`); the compartmental kernel does the
+shuffle groups inside an AMD wavefront, using the active-lane mask and an
+explicit `width=32` (`csrc/runtime.cu`); the compartmental kernel does the
 same for its reduction mask and decodes the packed e4m3 weights by hand
 (`csrc/compartmental.cu`), because HIP's e4m3 type is the FNUZ variant and would
 read the NVIDIA codes with the wrong bias. `torch.utils.cpp_extension.load`
@@ -171,7 +171,7 @@ It contains no machine-specific paths; on Linux no wrapper is needed.
 | A stale build is reused after editing `csrc/` | torch keys the cache on source timestamps; if needed, delete `$env:TORCH_EXTENSIONS_DIR\neurosim_gpu_native` |
 | Build takes minutes | Expected on first use; the `--use_fast_math` and `-O3` flags trade compile time for runtime |
 | `Python.h: No such file or directory` on ROCm | install `python3-devel`, or extract the headers and add them to `NEUROSIM_HOST_FLAGS` with `-isystem` |
-| `__shfl_down_sync` mask or wave-size errors from hipcc | build through `scripts/rocm_native_env.sh`; it disables the CUDA-sized warp-sync builtin and the source uses 64-bit masks |
+| `__shfl_down_sync` is unavailable from hipcc | build through `scripts/rocm_native_env.sh`; it enables HIP's mask-based shuffle builtins and the source uses active-lane masks |
 | `cuda_fp8.h: No such file or directory` from hipcc | the compartmental kernel includes it only for CUDA; rebuild with the current `csrc/compartmental.cu`, which decodes e4m3 by hand on HIP |
 
 ---
