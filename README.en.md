@@ -5,7 +5,7 @@
 
 **English** | [中文](README.md)
 
-**GPU-first sparse neural simulation. The development mainline is the soma–dendrite–adaptation model, with matrix/PELS propagation, fused CUDA inference and complete runtime-state checkpoints.**
+**GPU-first sparse neural simulation. The development mainline is the soma–dendrite–adaptation model, with matrix/PELS propagation, fused CUDA/ROCm inference and complete runtime-state checkpoints.**
 
 Stable release: [v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0).
 The unified CLI and reduced-precision support are available in the post-0.2.0 source checkout.
@@ -21,7 +21,7 @@ The unified CLI and reduced-precision support are available in the post-0.2.0 so
 |---|---|---|
 | Neuron | `DendriticDynamics` | Soma `s`, signed dendrite `d`, slow adaptation `a`; separate external drives |
 | Correctness/training | `DendriticMatrixRuntime` | Differentiable CPU/CUDA reference, no thresholded propagation |
-| GPU inference starting point | `NativeDendriticMatrixRuntime` | One CUDA kernel for propagation and all three states, with four weight formats |
+| GPU inference starting point | `NativeDendriticMatrixRuntime` | One CUDA/HIP kernel for propagation and all three states, with four weight formats |
 | Event optimization | `NativeDendriticPELSRuntime` | Two kernels; explicit threshold, approximate when nonzero |
 | Event reference | `DendriticPELSRuntime` | Emission/current semantics; portable propagation is not a speed guarantee |
 | Recovery | Checkpoints, JSON config, fixed seed | Three states, plus PELS emitted state/current/threshold |
@@ -41,19 +41,26 @@ python -m neurosim_gpu.simulate --steps 100 --output runs/mainline/cpu.json
 Defaults: CPU FP32, non-thresholded matrix reference, all three compartment states.
 The summary is a functional diagnostic, not a latency benchmark. CPU needs no compiler.
 
-**CUDA inference starting point**, with CUDA or ROCm PyTorch and a local build toolchain:
+**CUDA inference starting point**, with CUDA PyTorch and a local build toolchain:
 
 ```powershell
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --steps 1000 --output runs/mainline/cuda-matrix.json
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --propagation pels --theta 0.02 --steps 1000 --output runs/mainline/cuda-pels.json
 ```
 
-Use the helper on Windows; on Linux configure CUDA/C++ and run `python -m …` directly.
-On an AMD GPU use ROCm PyTorch: the device is still `cuda`, and
-`scripts/rocm_native_env.sh` supplies the HIP build environment; see the AMD section of
-[native-build](docs/native-build.md).
+Use the helper on Windows/NVIDIA; on Linux/NVIDIA configure CUDA/C++ and run `python -m …` directly.
 First use compiles the extension. Build failures are reported, not silently relabeled as native success.
 Use `theta=0` for matrix parity; a nonzero threshold is not a trajectory-error bound.
+
+### AMD ROCm quick start (Linux)
+
+With ROCm PyTorch installed and a HIP toolkit at least as new as the one used by PyTorch, run through the build helper:
+
+```bash
+scripts/rocm_native_env.sh .venv-rocm/bin/python -m neurosim_gpu.simulate --device cuda --backend native --steps 1000 --output runs/mainline/rocm-matrix.json
+```
+
+ROCm PyTorch uses `cuda` as the device argument. The first call compiles the HIP extension. See the [AMD ROCm build guide](docs/native-build.md#amd-rocm-linux) for installation, toolkit setup and validation.
 
 **Save and resume all states**, with the same graph, model, runtime type, precision and parameters:
 
@@ -93,9 +100,10 @@ The native compressed-weight path is for inference only.
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --precision nvfp4 --steps 1000
 ```
 
-FP32 is the default. Native matrix inference decodes compressed weights inside the CUDA kernel
-and uses FP32 multiply-adds. Reference FP16 runs CUDA Half CSR in the forward pass. FP8 and NVFP4
-use quantization-aware training with dequantized FP32 sparse multiplication. All reduced-precision
+FP32 is the default. Native matrix inference decodes compressed weights inside the CUDA/HIP kernel
+and uses FP32 multiply-adds. Reference FP16 runs CUDA Half CSR in the forward pass; this reference path
+is limited by hipsparse on ROCm, while native FP16 weights are supported. FP8 and NVFP4 use
+quantization-aware training with dequantized FP32 sparse multiplication. All reduced-precision
 paths update the three compartment states in FP32. Native PELS remains FP32.
 See [execution paths, training API and benchmarks](docs/mainline.md#precision-and-benchmarks).
 
@@ -173,7 +181,7 @@ Current mainline adds runner tests; use actual discovery counts, not retroactive
 | Scope | Status |
 |---|---|
 | **Mainline core** | Three-state neurons + sparse topology + matrix/PELS + reference/native + checkpoints; [guide](docs/mainline.md) |
-| Dopamine/plasticity | Chemistry, D1/D2, eligibility, weight updates, scheduler/replay exist with point-neuron runtimes; not yet unified with dendritic CUDA mainline; [API](docs/api.md) |
+| Dopamine/plasticity | Chemistry, D1/D2, eligibility, weight updates, scheduler/replay exist with point-neuron runtimes; not yet unified with the dendritic native-GPU mainline; [API](docs/api.md) |
 | Delays/development | Communication, migration, formation/pruning have separate modules/tests; not automatically included in the CLI; [architecture](docs/architecture.md) |
 | MNIST/cart-pole/Gomoku | Independent task probes; historical accuracy/control results do not validate the new model; [experiments](docs/experiments.md), [results](results/REPORT.md) |
 | NeuroBody | Offline servo adapter uses the public dendritic/adaptation update; viewer not migrated, no PD-beating claim; [source and review](demo/README.md) |

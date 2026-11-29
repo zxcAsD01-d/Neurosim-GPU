@@ -5,7 +5,7 @@
 
 **中文** | [English](README.en.md)
 
-**GPU 优先的稀疏神经仿真。当前开发主线：胞体＋树突分区＋慢适应，配套矩阵/PELS 传播、融合 CUDA 推理与完整运行时状态恢复。**
+**GPU 优先的稀疏神经仿真。当前开发主线：胞体＋树突分区＋慢适应，配套矩阵/PELS 传播、融合 CUDA/ROCm 推理与完整运行时状态恢复。**
 
 稳定版本：[v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0)。
 统一命令行入口和低精度支持随 v0.2.0 之后的主线源码提供。请安装当前源码 checkout。
@@ -21,7 +21,7 @@
 |---|---|---|
 | 神经元 | `DendriticDynamics` | 胞体 `s`、有符号树突 `d`、慢适应 `a`，独立胞体/树突输入 |
 | 正确性与训练 | `DendriticMatrixRuntime` | CPU/CUDA 可微参考，不丢弃传播增量 |
-| GPU 推理起点 | `NativeDendriticMatrixRuntime` | 单次 CUDA kernel 完成传播和三状态更新，支持四种权重精度 |
+| GPU 推理起点 | `NativeDendriticMatrixRuntime` | 单次 CUDA/HIP kernel 完成传播和三状态更新，支持四种权重精度 |
 | 事件优化 | `NativeDendriticPELSRuntime` | 两次 kernel；显式阈值，非零阈值是近似路径 |
 | 事件参考 | `DendriticPELSRuntime` | 核对发射状态与持久电流；参考传播不保证事件加速 |
 | 恢复与复现 | checkpoint、JSON 配置、固定 seed | 保存三状态；PELS 额外保存发射状态、电流与阈值 |
@@ -41,18 +41,26 @@ python -m neurosim_gpu.simulate --steps 100 --output runs/mainline/cpu.json
 默认 CPU、FP32、精确传播的树突矩阵参考，输出胞体/树突/适应三组状态统计。
 CPU 不需要编译器；该摘要不是性能基准。
 
-**CUDA 推理推荐起点**（需 CUDA 版或 ROCm 版 PyTorch 和本地编译工具链）：
+**CUDA 推理推荐起点**（需 CUDA 版 PyTorch 和本地编译工具链）：
 
 ```powershell
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --steps 1000 --output runs/mainline/cuda-matrix.json
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --propagation pels --theta 0.02 --steps 1000 --output runs/mainline/cuda-pels.json
 ```
 
-Windows 用工具链助手；Linux 配好 CUDA/C++ 环境后直接运行 `python -m …`。
-AMD GPU 上用 ROCm 版 PyTorch：设备名仍是 `cuda`，编译环境由
-`scripts/rocm_native_env.sh` 提供，见[原生构建](docs/native-build.md)的 AMD 一节。
+Windows/NVIDIA 使用工具链助手；Linux/NVIDIA 配好 CUDA/C++ 环境后直接运行 `python -m …`。
 首次 native 调用会 JIT 编译；构建失败明确报错，不会伪装为 native 成功。
 `theta=0` 用于与矩阵核对；`theta>0` 不能解释为轨迹误差上界。
+
+### AMD ROCm 快速启动（Linux）
+
+准备好 ROCm 版 PyTorch 和不低于 PyTorch 所用版本的 HIP 工具链后，使用构建助手运行：
+
+```bash
+scripts/rocm_native_env.sh .venv-rocm/bin/python -m neurosim_gpu.simulate --device cuda --backend native --steps 1000 --output runs/mainline/rocm-matrix.json
+```
+
+ROCm 版 PyTorch 的设备参数仍写作 `cuda`。首次调用会编译 HIP 扩展；安装步骤、工具链配置和验证命令见 [AMD ROCm 构建指南](docs/native-build.md#amd-rocm-linux)。
 
 **完整状态保存和接续**（相同图、模型、运行时类型、精度及参数）：
 
@@ -91,8 +99,9 @@ print(state.shape, runtime.dendritic_state.mean().item(), runtime.adaptation_sta
 scripts\native_env.bat python -m neurosim_gpu.simulate --device cuda --backend native --precision nvfp4 --steps 1000
 ```
 
-FP32 仍为默认。原生矩阵在 CUDA 核内解码压缩权重，使用 FP32 乘加。参考 FP16 使用 CUDA
-Half CSR 前向，FP8 和 NVFP4 使用量化感知训练，量化后解码为 FP32 执行稀疏乘法。
+FP32 仍为默认。原生矩阵在 CUDA/HIP 核内解码压缩权重，使用 FP32 乘加。参考 FP16 使用 CUDA
+Half CSR 前向；ROCm 上该参考路径受 hipsparse 限制，原生 FP16 权重路径可用。FP8 和 NVFP4 使用
+量化感知训练，量化后解码为 FP32 执行稀疏乘法。
 各低精度路径都以 FP32 更新胞体、树突和慢适应状态。原生 PELS 仍使用 FP32。
 执行路径、训练 API、实测速度和显存见[精度与测速](docs/mainline.md#precision-and-benchmarks)。
 
@@ -167,7 +176,7 @@ v0.2.0 发布记录：**204 项 CUDA/native 测试通过**，memcheck / syncchec
 | 范围 | 状态与入口 |
 |---|---|
 | **主线基础仿真** | 三状态神经元 + 稀疏拓扑 + 矩阵/PELS + reference/native + checkpoint；[主线指南](docs/mainline.md) |
-| 多巴胺与可塑性 | 区域化学、D1/D2、资格迹、权重更新、调度/重放在已有点神经元运行时实现；尚未和树突 CUDA 主线统一，见 [API](docs/api.md) |
+| 多巴胺与可塑性 | 区域化学、D1/D2、资格迹、权重更新、调度/重放在已有点神经元运行时实现；尚未和树突原生 GPU 主线统一，见 [API](docs/api.md) |
 | 延迟与结构发育 | 通信、迁移、候选连边/修剪有独立模块和测试；不自动包含在主线 CLI，见 [架构](docs/architecture.md) |
 | MNIST、倒立摆、五子棋 | 独立任务探针；历史精度/控制结果不是新模型的任务验证，见 [实验](docs/experiments.md) 与 [结果](results/REPORT.md) |
 | NeuroBody | 离线运动学控制已接公共树突＋慢适应方程；前端未接入、未胜过 PD，见 [源码与复盘](demo/README.md) |
