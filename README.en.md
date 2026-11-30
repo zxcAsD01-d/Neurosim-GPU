@@ -1,16 +1,23 @@
 # NeuroSim GPU
 
 [![CI](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/ci.yml/badge.svg)](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/ci.yml)
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC--BY--NC--4.0-blue.svg)](LICENSE)
+[![NeuroLM CI](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/neurolm.yml/badge.svg)](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/neurolm.yml)
+[![Engine: CC BY-NC 4.0](https://img.shields.io/badge/engine-CC--BY--NC--4.0-blue.svg)](LICENSE)
+[![NeuroLM: MIT](https://img.shields.io/badge/NeuroLM-MIT-green.svg)](llm/neurolm/LICENSE)
+[![NeuroLM weights](https://img.shields.io/badge/NeuroLM-Hugging%20Face-yellow.svg)](https://huggingface.co/zxcAsD01/NeuroLM)
 
 **English** | [中文](README.md)
 
-**GPU-first sparse neural simulation. The development mainline is the soma–dendrite–adaptation model, with matrix/PELS propagation, fused CUDA/ROCm inference and complete runtime-state checkpoints.**
+**GPU-first neural computing research: a sparse neural simulation engine and the NeuroLM / MiniMind recurrent language model.**
 
-Stable release: [v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0).
+The engine uses soma–dendrite–adaptation dynamics, matrix/PELS propagation, fused CUDA/ROCm inference and complete runtime-state checkpoints.
+The independent `llm/neurolm/` package provides three-state cortex units, hippocampus-inspired memory, incremental inference, training code and public weights.
+Install each route separately. The engine and historical Cortex-LM retain their existing licenses; NeuroLM code, documentation and the weights published with this release use MIT.
+
+Stable engine release: [v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0).
 The unified CLI and reduced-precision support are available in the post-0.2.0 source checkout.
 
-> An uncalibrated rate surrogate, not a whole-brain, spiking or ion-channel model.
+> The simulation engine is an uncalibrated rate surrogate, not a whole-brain, spiking or ion-channel model.
 > “Best mainline” means the current verified complete neural core and optimized implementations,
 > not a universal speed winner. Use reference matrix as the numerical baseline and native matrix
 > as the starting point for CUDA FP32 inference. Select PELS using measured activity and error.
@@ -20,6 +27,47 @@ The unified CLI and reduced-precision support are available in the post-0.2.0 so
 - **NeuroSim-GPU engine:** the quick start below and [mainline guide](docs/mainline.md).
 - **NeuroLM / MiniMind (MIT):** [Chinese documentation and code](llm/neurolm/README.md), [Hugging Face weights](https://huggingface.co/zxcAsD01/NeuroLM).
 - **Other and historical routes:** [LM index](llm/README.md), [repository map](PROJECTS.md).
+
+## NeuroLM / MiniMind: recurrent language model
+
+The current Chinese language-model route processes tokens using fixed-size internal state, without Transformer self-attention or a historical KV cache.
+Interactive inference consumes only new input each turn; cortical states, hippocampal matrices and causal convolution buffers carry information from earlier tokens.
+
+| Component | HQ / memory-v2 architecture |
+|---|---|
+| Parameters and tokenizer | 77,721,665 parameters (about 77.72M); 16,384-token ByteLevel BPE vocabulary |
+| Input and output | 1,024-dimensional shared bus; tied input embedding and vocabulary output weights |
+| Cortex | 12 × 512 = 6,144 three-state units maintaining `soma / dendrite / adaptation` |
+| Hippocampus-inspired memory | 4 × 512 = 2,048 functional units; decayed Delta Rule CA3 matrices and causal q/k convolution buffers |
+
+### Download weights and run inference
+
+Linux / NVIDIA CUDA and Python ≥3.10 are recommended. From the repository root, after installing PyTorch for your hardware:
+
+```bash
+python -m pip install -e './llm/neurolm[cuda]'
+python llm/neurolm/scripts/download_weights.py --variant chat-hq --output-dir weights
+python -m neurolm.chat --model weights/chat-hq --device cuda --prompt '你好'
+```
+
+Omit `--prompt` for an incremental conversation; `/reset` clears internal state and `/quit` exits.
+For the slower CPU path, omit `[cuda]` during installation and use `--device cpu` for inference.
+Engine ROCm support does not establish ROCm validation for NeuroLM's Triton training path.
+
+The [Hugging Face model repository](https://huggingface.co/zxcAsD01/NeuroLM) contains **13 stage snapshots**.
+Use `chat-hq` by default; `memory-v2-best` and `memory-v2-latest` are experimental memory checkpoints and have not replaced it.
+The downloader pins the weights commit and verifies SHA256. Use `--list` to see variants; see the [weight manifest](llm/neurolm/src/neurolm/assets/weights.json).
+
+### Current evidence and limits
+
+Memory continuation training improved some memory diagnostics but worsened general-language and HQ-response perplexity, so it is not an overall capability improvement.
+Training still resets state between independent 1,024-token samples; incremental inference does not establish continuous training across samples.
+The cortex and hippocampus names describe biological inspiration. Current evidence does not establish brain equivalence, spontaneous thought or reliable exact long-term recall.
+The model does not yet integrate the engine's arbitrary structural rewiring; 3D migration currently updates coordinate metadata only.
+
+[Chinese documentation](llm/neurolm/README.md) · [Architecture and incremental state](llm/neurolm/docs/ARCHITECTURE.md) ·
+[Training](llm/neurolm/docs/TRAINING.md) · [Evaluation](llm/neurolm/docs/RESULTS.md) ·
+[Release validation](llm/neurolm/reports/release_validation.json) · [Independent MIT license](llm/neurolm/LICENSE)
 
 ## Recommended stack
 
@@ -191,7 +239,8 @@ Current mainline adds runner tests; use actual discovery counts, not retroactive
 | Delays/development | Communication, migration, formation/pruning have separate modules/tests; not automatically included in the CLI; [architecture](docs/architecture.md) |
 | MNIST/cart-pole/Gomoku | Independent task probes; historical accuracy/control results do not validate the new model; [experiments](docs/experiments.md), [results](results/REPORT.md) |
 | NeuroBody | Offline servo adapter uses the public dendritic/adaptation update; viewer not migrated, no PD-beating claim; [source and review](demo/README.md) |
-| Cortex-LM | Separate LM research, not the core default and not automatically migrated; [subproject](llm/README.md), [report](llm/REPORT.md) |
+| NeuroLM / MiniMind | Independent MIT recurrent language model with three-state cortex units and hippocampus-inspired memory; [code and weights](llm/neurolm/README.md) |
+| Cortex-LM | Historical LM research, not the core default and not automatically migrated; [subproject](llm/README.md), [report](llm/REPORT.md) |
 
 “Complete” describes the connected core workflow, not a fusion of every experimental module. Next:
 jointly validate chemistry/plasticity with compartments, activity sweeps and device-side routing,

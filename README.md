@@ -1,16 +1,23 @@
 # NeuroSim GPU
 
 [![CI](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/ci.yml/badge.svg)](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/ci.yml)
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC--BY--NC--4.0-blue.svg)](LICENSE)
+[![NeuroLM CI](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/neurolm.yml/badge.svg)](https://github.com/zxcAsD01-d/Neurosim-GPU/actions/workflows/neurolm.yml)
+[![Engine: CC BY-NC 4.0](https://img.shields.io/badge/engine-CC--BY--NC--4.0-blue.svg)](LICENSE)
+[![NeuroLM: MIT](https://img.shields.io/badge/NeuroLM-MIT-green.svg)](llm/neurolm/LICENSE)
+[![NeuroLM weights](https://img.shields.io/badge/NeuroLM-Hugging%20Face-yellow.svg)](https://huggingface.co/zxcAsD01/NeuroLM)
 
 **中文** | [English](README.en.md)
 
-**GPU 优先的稀疏神经仿真。当前开发主线：胞体＋树突分区＋慢适应，配套矩阵/PELS 传播、融合 CUDA/ROCm 推理与完整运行时状态恢复。**
+**GPU 优先的神经计算研究：稀疏神经仿真引擎 + NeuroLM / MiniMind 递归语言模型。**
 
-稳定版本：[v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0)。
+仿真引擎采用胞体＋树突分区＋慢适应，配套矩阵/PELS 传播、融合 CUDA/ROCm 推理与完整运行时状态恢复。
+NeuroLM 在独立的 `llm/neurolm/` 中提供三状态皮层、海马启发记忆、增量推理、训练代码与公开权重。
+两条路线独立安装；引擎及旧 Cortex-LM 保留原许可，NeuroLM 代码、文档和本次发布权重采用 MIT。
+
+引擎稳定版本：[v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0)。
 统一命令行入口和低精度支持随 v0.2.0 之后的主线源码提供。请安装当前源码 checkout。
 
-> 未经生物数据拟合的速率代理模型，不是全脑、脉冲或多离子通道仿真。
+> 仿真引擎采用未经生物数据拟合的速率代理模型，不是全脑、脉冲或多离子通道仿真。
 > “最优主线”指优先采用当前已验证的完整神经核与优化实现，不意味着所有硬件、图、
 > 活动率和任务上都最快。参考矩阵是数值基准，原生矩阵是 CUDA FP32 推理的首选起点；
 > PELS 必须结合误差与活动率实测选择。
@@ -22,6 +29,47 @@
 | NeuroSim-GPU 仿真引擎 | 下方快速开始与[主线指南](docs/mainline.md) |
 | **NeuroLM / MiniMind（MIT）** | [中文文档与训练代码](llm/neurolm/README.md) · [Hugging Face 权重](https://huggingface.co/zxcAsD01/NeuroLM) |
 | 旧 Cortex-LM 与其他项目 | [语言模型路线](llm/README.md) · [全仓库项目地图](PROJECTS.md) |
+
+## NeuroLM / MiniMind：递归语言模型
+
+当前中文语言模型路线使用固定大小的内部状态逐 token 处理输入，没有 Transformer self-attention 或历史 KV cache。
+交互推理每轮只消费新增输入，历史信息由皮层三状态、海马记忆矩阵和因果卷积缓冲承载。
+
+| 项目 | HQ 主权重 / memory-v2 架构 |
+|---|---|
+| 规模与分词 | 77,721,665 参数（约 77.72M）；16,384 词表，ByteLevel BPE |
+| 输入与输出 | 1,024 维共享总线；输入 embedding 与输出词表投影共享权重 |
+| 皮层 | 12 × 512 = 6,144 个三状态单元，维护 `soma / dendrite / adaptation` |
+| 海马启发记忆 | 4 × 512 = 2,048 个功能单元；CA3 衰减 Delta Rule 矩阵与 q/k 因果卷积缓冲 |
+
+### 下载权重并推理
+
+推荐 Linux / NVIDIA CUDA，Python ≥3.10。从仓库根目录执行，先安装适合硬件的 PyTorch：
+
+```bash
+python -m pip install -e './llm/neurolm[cuda]'
+python llm/neurolm/scripts/download_weights.py --variant chat-hq --output-dir weights
+python -m neurolm.chat --model weights/chat-hq --device cuda --prompt '你好'
+```
+
+省略 `--prompt` 进入增量交互会话；`/reset` 清空内部状态，`/quit` 退出。
+CPU 运行时去掉安装选项 `[cuda]`，推理使用 `--device cpu`，速度较慢。
+引擎的 ROCm 支持不代表 NeuroLM 的 Triton 训练已在 ROCm 上验证。
+
+[Hugging Face 模型库](https://huggingface.co/zxcAsD01/NeuroLM)提供 **13 份阶段快照**。
+默认使用 `chat-hq`；`memory-v2-best`、`memory-v2-latest` 是记忆实验权重，未替换主模型。
+下载脚本固定权重提交版本并校验 SHA256；用 `--list` 查看可用版本，详见[权重清单](llm/neurolm/src/neurolm/assets/weights.json)。
+
+### 当前结果与边界
+
+记忆续训改善了部分记忆诊断，但通用语言和 HQ 回复的 PPL 退化，不能视为整体能力提升。
+当前训练仍在独立的 1,024-token 样本间重置状态；增量推理不等于已实现跨样本持续训练。
+“皮层”“海马”是生物启发命名，现有证据不支持人脑等价、自发思考或可靠长程精确记忆。
+该模型尚未集成仿真引擎的任意断裂重连机制；3D 迁移目前只更新坐标元数据。
+
+[中文文档](llm/neurolm/README.md) · [架构与增量状态](llm/neurolm/docs/ARCHITECTURE.md) ·
+[训练入口](llm/neurolm/docs/TRAINING.md) · [评测结果](llm/neurolm/docs/RESULTS.md) ·
+[发布验证](llm/neurolm/reports/release_validation.json) · [独立 MIT 许可](llm/neurolm/LICENSE)
 
 ## 主线包含什么
 
