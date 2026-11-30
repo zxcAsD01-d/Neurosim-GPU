@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "default_variant": "scale-1024",
+  "storage_dtype": "float16",
+  "inference_dtype": "float32",
+  "license": "CC-BY-NC-4.0",
+  "variants": {
+    "scale-1024": {
+      "file": "scale-1024.safetensors",
+      "sha256": "cd00e0c60565eb254d6cfebfc65e0306b722579dc4cab1b958cab93f842db777",
+      "bytes": 596068,
+      "n_neurons": 1024,
+      "n_synapses": 24070,
+      "n_parameters": 200362,
+      "inner_steps": 3,
+      "dual_readout": true,
+      "source_checkpoint": "neurosim_label_core_scale_best_fp16.pt",
+      "source_checkpoint_sha256": "5eca235104a2b94c04603975d4c3e177461cee566be1677e642f31f2d808038e",
+      "source_code": "bench_neurosim_neuron_scaling.py",
+      "source_code_sha256": "7f1c729bcb69dba3b831593e0ed9786a1efcad2721926fa3903454461f1bac09",
+      "parameter_tensors": 32,
+      "topology_tensors": 2,
+      "tensor_export_exact": true
+    },
+    "v2-512": {
+      "file": "v2-512.safetensors",
+      "sha256": "d032a455690f4aaa33c7c64b52fcba0ae242cbd74c63609ea6a01cc3517c1740",
+      "bytes": 273778,
+      "n_neurons": 512,
+      "n_synapses": 9457,
+      "n_parameters": 97685,
+      "inner_steps": 3,
+      "dual_readout": true,
+      "source_checkpoint": "neurosim_label_core_v2_fp16.pt",
+      "source_checkpoint_sha256": "dbd6c25bd9b4b060c569a86240f9a3b2f6b58870650abac17de6ef713ea05ec2",
+      "source_code": "train_neurosim_label_core_v2.py",
+      "source_code_sha256": "c02bb24977fc51cb1bb79c8e28a187476864cc7f011f30db3ce16cef64b7b68d",
+      "parameter_tensors": 32,
+      "topology_tensors": 2,
+      "tensor_export_exact": true
+    },
+    "v1-512": {
+      "file": "v1-512.safetensors",
+      "sha256": "e4f69b80f19545ae75040d17fc17ef72064def2d0cfb5af17ba944e5f7064a66",
+      "bytes": 225444,
+      "n_neurons": 512,
+      "n_synapses": 7158,
+      "n_parameters": 82714,
+      "inner_steps": 2,
+      "dual_readout": false,
+      "source_checkpoint": "neurosim_label_core_fp16.pt",
+      "source_checkpoint_sha256": "43e307b1e7687e8f3d6045ab9936e347df8d6aa3c67a4b63228daa0198174cb2",
+      "source_code": "train_neurosim_label_core.py",
+      "source_code_sha256": "0f1f9c19bd5de7c43ad5b8c0cd2887496be0551fd86192dc29a217e3cb76482b",
+      "parameter_tensors": 32,
+      "topology_tensors": 2,
+      "tensor_export_exact": true
+    }
+  }
+}

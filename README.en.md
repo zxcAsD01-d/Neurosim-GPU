@@ -8,11 +8,12 @@
 
 **English** | [中文](README.md)
 
-**GPU-first neural computing research: a sparse neural simulation engine and the NeuroLM / MiniMind recurrent language model.**
+**GPU-first neural computing research: a sparse neural simulation engine, the NeuroLM recurrent language model, and the Label Core emotion-state model.**
 
 The engine uses soma–dendrite–adaptation dynamics, matrix/PELS propagation, fused CUDA/ROCm inference and complete runtime-state checkpoints.
 The independent `llm/neurolm/` package provides three-state cortex units, hippocampus-inspired memory, incremental inference, training code and public weights.
-Install each route separately. The engine and historical Cortex-LM retain their existing licenses; NeuroLM code, documentation and the weights published with this release use MIT.
+The separate `emotion/label_core/` package provides inference-only code and three weights directly in this repository.
+Install each route separately. The engine, Label Core and historical Cortex-LM retain their CC BY-NC 4.0 scope; NeuroLM code, documentation and its published weights use MIT.
 
 Stable engine release: [v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0).
 The unified CLI and reduced-precision support are available in the post-0.2.0 source checkout.
@@ -26,7 +27,28 @@ The unified CLI and reduced-precision support are available in the post-0.2.0 so
 
 - **NeuroSim-GPU engine:** the quick start below and [mainline guide](docs/mainline.md).
 - **NeuroLM / MiniMind (MIT):** [Chinese documentation and code](llm/neurolm/README.md), [Hugging Face weights](https://huggingface.co/zxcAsD01/NeuroLM).
+- **NeuroSim Label Core:** [Inference-only code and three GitHub weights](emotion/label_core/README.md), [results and limits](emotion/label_core/docs/RESULTS.md).
 - **Other and historical routes:** [LM index](llm/README.md), [repository map](PROJECTS.md).
+
+## NeuroSim Label Core: emotion-state inference
+
+This archived research route remains maintained. It consumes 96D motivation/emotion/behavior labels and 23 event features,
+using the actual NeuroSim-GPU soma/dendrite/adaptation core to predict the next SELF labels and a speaking probability.
+It needs an upstream labeler for raw text and does not generate replies. Its inputs and weights are independent of NeuroLM.
+
+~~~bash
+python -m pip install -e . -e emotion/label_core
+python -m neurosim_label_core --input emotion/label_core/examples/synthetic_events.json
+~~~
+
+The default `scale-1024` has 1,024 neurons, 24,070 synapses and 200,362 parameters; `v2-512` and historical `v1-512` are also included.
+**All three tensor-only weights, including fixed topology, ship directly in GitHub (about 1.04 MiB total), with SHA256 checks.**
+The package contains inference code, synthetic examples and aggregate reports; no training entrypoints or raw conversations.
+CPU/CUDA FP32, batched sequences and incremental sessions are supported. Historical held-out-group results were 58.03% mean top-1 and 0.7563 speaking AUROC;
+these measure teacher-label prediction, not human emotion or text QA ability.
+
+[Chinese guide and input contract](emotion/label_core/README.md) · [Results and limitations](emotion/label_core/docs/RESULTS.md) ·
+[Publication validation](emotion/label_core/reports/release_validation.json)
 
 ## NeuroLM / MiniMind: recurrent language model
 
@@ -241,6 +263,7 @@ Current mainline adds runner tests; use actual discovery counts, not retroactive
 | MNIST/cart-pole/Gomoku | Independent task probes; historical accuracy/control results do not validate the new model; [experiments](docs/experiments.md), [results](results/REPORT.md) |
 | NeuroBody | Offline servo adapter uses the public dendritic/adaptation update; viewer not migrated, no PD-beating claim; [source and review](demo/README.md) |
 | NeuroLM / MiniMind | Independent MIT recurrent language model with three-state cortex units and hippocampus-inspired memory; [code and weights](llm/neurolm/README.md) |
+| NeuroSim Label Core | Independent label-state model, inference only; [GitHub weights and evidence limits](emotion/label_core/README.md) |
 | Cortex-LM | Historical LM research, not the core default and not automatically migrated; [subproject](llm/README.md), [report](llm/REPORT.md) |
 
 “Complete” describes the connected core workflow, not a fusion of every experimental module. Next:

@@ -1,0 +1,306 @@
+{
+  "best_n_neurons": 1024,
+  "results": [
+    {
+      "n_neurons": 512,
+      "n_synapses": 9175,
+      "n_params": 97403,
+      "train_sec": 420.7,
+      "peak_vram_mb": 133.3,
+      "turn_ms_3ticks_gpu": 1.236,
+      "zero_nan": true,
+      "val": {
+        "n_speak": 3172,
+        "speak_auroc": 0.7357,
+        "electrode_out": {
+          "emo": [
+            52.36,
+            84.99,
+            91.96
+          ],
+          "mot": [
+            77.9,
+            92.78,
+            96.97
+          ],
+          "beh": [
+            37.3,
+            66.87,
+            79.1
+          ],
+          "mean": [
+            55.85,
+            81.55,
+            89.34
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 51.07,
+          "emo_top3": 83.98,
+          "mot_top1": 77.46,
+          "mot_top3": 92.37,
+          "polarity_acc": 63.24
+        }
+      },
+      "test": {
+        "n_speak": 3080,
+        "speak_auroc": 0.7502,
+        "electrode_out": {
+          "emo": [
+            55.71,
+            85.91,
+            92.73
+          ],
+          "mot": [
+            74.25,
+            93.93,
+            97.99
+          ],
+          "beh": [
+            43.18,
+            70.49,
+            81.85
+          ],
+          "mean": [
+            57.72,
+            83.44,
+            90.85
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 54.45,
+          "emo_top3": 85.42,
+          "mot_top1": 73.64,
+          "mot_top3": 93.51,
+          "polarity_acc": 68.93
+        }
+      }
+    },
+    {
+      "n_neurons": 1024,
+      "n_synapses": 24070,
+      "n_params": 200362,
+      "train_sec": 297.9,
+      "peak_vram_mb": 245.9,
+      "turn_ms_3ticks_gpu": 0.826,
+      "zero_nan": true,
+      "val": {
+        "n_speak": 3172,
+        "speak_auroc": 0.7387,
+        "electrode_out": {
+          "emo": [
+            52.59,
+            85.03,
+            91.9
+          ],
+          "mot": [
+            78.09,
+            92.78,
+            97.07
+          ],
+          "beh": [
+            37.58,
+            66.36,
+            78.91
+          ],
+          "mean": [
+            56.08,
+            81.39,
+            89.29
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 50.63,
+          "emo_top3": 84.14,
+          "mot_top1": 77.36,
+          "mot_top3": 92.53,
+          "polarity_acc": 62.96
+        }
+      },
+      "test": {
+        "n_speak": 3080,
+        "speak_auroc": 0.7563,
+        "electrode_out": {
+          "emo": [
+            55.75,
+            86.1,
+            92.82
+          ],
+          "mot": [
+            74.42,
+            93.67,
+            97.79
+          ],
+          "beh": [
+            43.93,
+            70.91,
+            81.88
+          ],
+          "mean": [
+            58.03,
+            83.56,
+            90.83
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 54.58,
+          "emo_top3": 84.87,
+          "mot_top1": 74.06,
+          "mot_top3": 93.73,
+          "polarity_acc": 68.83
+        }
+      }
+    },
+    {
+      "n_neurons": 2048,
+      "n_synapses": 63664,
+      "n_params": 416084,
+      "train_sec": 289.0,
+      "peak_vram_mb": 471.4,
+      "turn_ms_3ticks_gpu": 0.716,
+      "zero_nan": true,
+      "val": {
+        "n_speak": 3172,
+        "speak_auroc": 0.7396,
+        "electrode_out": {
+          "emo": [
+            52.21,
+            84.96,
+            91.83
+          ],
+          "mot": [
+            77.93,
+            92.75,
+            97.07
+          ],
+          "beh": [
+            37.36,
+            66.52,
+            79.45
+          ],
+          "mean": [
+            55.83,
+            81.41,
+            89.45
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 50.03,
+          "emo_top3": 84.3,
+          "mot_top1": 77.27,
+          "mot_top3": 92.59,
+          "polarity_acc": 62.2
+        }
+      },
+      "test": {
+        "n_speak": 3080,
+        "speak_auroc": 0.7547,
+        "electrode_out": {
+          "emo": [
+            54.87,
+            85.75,
+            92.82
+          ],
+          "mot": [
+            74.25,
+            93.8,
+            97.69
+          ],
+          "beh": [
+            43.38,
+            70.58,
+            81.43
+          ],
+          "mean": [
+            57.5,
+            83.38,
+            90.65
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 54.55,
+          "emo_top3": 84.97,
+          "mot_top1": 73.6,
+          "mot_top3": 93.15,
+          "polarity_acc": 68.57
+        }
+      }
+    },
+    {
+      "n_neurons": 4096,
+      "n_synapses": 158461,
+      "n_params": 863137,
+      "train_sec": 296.1,
+      "peak_vram_mb": 922.8,
+      "turn_ms_3ticks_gpu": 0.621,
+      "zero_nan": true,
+      "val": {
+        "n_speak": 3172,
+        "speak_auroc": 0.7417,
+        "electrode_out": {
+          "emo": [
+            51.95,
+            84.55,
+            91.83
+          ],
+          "mot": [
+            77.87,
+            92.69,
+            97.01
+          ],
+          "beh": [
+            37.3,
+            66.77,
+            78.94
+          ],
+          "mean": [
+            55.71,
+            81.34,
+            89.26
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 50.09,
+          "emo_top3": 83.67,
+          "mot_top1": 77.55,
+          "mot_top3": 92.75,
+          "polarity_acc": 62.23
+        }
+      },
+      "test": {
+        "n_speak": 3080,
+        "speak_auroc": 0.7566,
+        "electrode_out": {
+          "emo": [
+            54.84,
+            85.84,
+            92.82
+          ],
+          "mot": [
+            74.09,
+            93.8,
+            97.63
+          ],
+          "beh": [
+            43.02,
+            70.13,
+            81.82
+          ],
+          "mean": [
+            57.32,
+            83.26,
+            90.76
+          ]
+        },
+        "internal_probe": {
+          "emo_top1": 54.42,
+          "emo_top3": 85.39,
+          "mot_top1": 73.99,
+          "mot_top3": 93.25,
+          "polarity_acc": 68.51
+        }
+      }
+    }
+  ],
+  "elapsed_sec": 1313.1
+}

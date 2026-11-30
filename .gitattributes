@@ -8,3 +8,5 @@
 *.pdf binary
 *.pt binary
 *.gz binary
+
+*.safetensors binary

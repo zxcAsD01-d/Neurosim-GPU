@@ -8,6 +8,17 @@ structural processes only where their state, cadence and ownership are explicit.
 This document states what the project claims and — more importantly — what it
 does not.
 
+## Independent model routes
+
+The [repository map](../PROJECTS.md) also lists the independent
+[NeuroLM language model](../llm/neurolm/README.md) and
+[Label Core emotion-state inference package](../emotion/label_core/README.md).
+Label Core uses this engine but consumes precomputed labels, not raw text, and
+does not generate language. Its archived teacher-label results do not establish
+human emotion, biological validity or integration with NeuroLM. The inference-only
+publication includes fixed topology and weights directly in GitHub; no training
+data or training entrypoints ship with that package.
+
 ## What it is
 
 - A fixed-topology simulator: `N` neurons, `M` synapses, one sparse matrix

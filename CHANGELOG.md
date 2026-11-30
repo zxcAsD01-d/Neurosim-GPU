@@ -6,6 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Label Core inference publication — 2026-11-30
+
+- Publish the archived, maintained NeuroSim Label Core route under emotion/label_core:
+  inference-only API/CLI, batched and incremental state, a synthetic example and
+  three SHA256-checked Safetensors weights with explicit fixed topology in GitHub.
+- Preserve original parameters/readout equations and historical aggregate reports;
+  no training scripts, private conversations or optimizer state are distributed.
+- Update Chinese/English landing READMEs, repository navigation, documentation
+  ownership and license boundaries. Label Core retains CC BY-NC 4.0; NeuroLM's
+  independent MIT scope and Hugging Face weights are unchanged.
+
 ### Added
 
 - AMD ROCm support for the native kernels. `warp_sum` and the compartmental

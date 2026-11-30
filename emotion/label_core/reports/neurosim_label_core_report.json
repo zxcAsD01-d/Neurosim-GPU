@@ -1,0 +1,159 @@
+{
+  "val_history": [
+    {
+      "step": 200,
+      "n_speak": 3172,
+      "speak_auroc": 0.649,
+      "electrode_out": {
+        "emo": [
+          48.96,
+          81.72,
+          89.5
+        ],
+        "mot": [
+          78.12,
+          90.95,
+          96.12
+        ],
+        "beh": [
+          36.79,
+          63.71,
+          77.33
+        ],
+        "mean": [
+          54.62,
+          78.79,
+          87.65
+        ]
+      },
+      "internal_probe": {
+        "emo_top1": 51.23,
+        "emo_top3": 83.48,
+        "mot_top1": 77.71,
+        "mot_top3": 91.11,
+        "polarity_acc": 60.94
+      }
+    },
+    {
+      "step": 400,
+      "n_speak": 3172,
+      "speak_auroc": 0.6603,
+      "electrode_out": {
+        "emo": [
+          49.87,
+          83.89,
+          91.11
+        ],
+        "mot": [
+          78.09,
+          91.61,
+          96.12
+        ],
+        "beh": [
+          37.01,
+          64.0,
+          77.71
+        ],
+        "mean": [
+          54.99,
+          79.83,
+          88.31
+        ]
+      },
+      "internal_probe": {
+        "emo_top1": 50.63,
+        "emo_top3": 84.17,
+        "mot_top1": 77.4,
+        "mot_top3": 92.37,
+        "polarity_acc": 61.44
+      }
+    },
+    {
+      "step": 600,
+      "n_speak": 3172,
+      "speak_auroc": 0.6622,
+      "electrode_out": {
+        "emo": [
+          49.59,
+          84.46,
+          91.05
+        ],
+        "mot": [
+          77.99,
+          91.87,
+          96.31
+        ],
+        "beh": [
+          36.44,
+          64.34,
+          77.77
+        ],
+        "mean": [
+          54.68,
+          80.22,
+          88.38
+        ]
+      },
+      "internal_probe": {
+        "emo_top1": 51.1,
+        "emo_top3": 84.36,
+        "mot_top1": 77.62,
+        "mot_top3": 92.81,
+        "polarity_acc": 62.23
+      }
+    }
+  ],
+  "test_metrics": {
+    "n_speak": 3080,
+    "speak_auroc": 0.6864,
+    "electrode_out": {
+      "emo": [
+        52.21,
+        85.52,
+        91.23
+      ],
+      "mot": [
+        74.25,
+        92.56,
+        97.53
+      ],
+      "beh": [
+        41.85,
+        68.6,
+        80.32
+      ],
+      "mean": [
+        56.1,
+        82.23,
+        89.7
+      ]
+    },
+    "internal_probe": {
+      "emo_top1": 55.16,
+      "emo_top3": 86.01,
+      "mot_top1": 73.6,
+      "mot_top3": 93.67,
+      "polarity_acc": 69.22
+    }
+  },
+  "stability": {
+    "steps": 10000,
+    "ms_per_tick": 0.083,
+    "zero_nan": true,
+    "soma_range": [
+      0.0,
+      0.442
+    ],
+    "dendrite_range": [
+      -0.7372,
+      0.4892
+    ],
+    "adapt_range": [
+      0.0,
+      0.442
+    ]
+  },
+  "n_params": 82714,
+  "n_synapses": 7158,
+  "elapsed_sec": 106.0
+}

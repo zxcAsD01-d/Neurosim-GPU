@@ -160,6 +160,19 @@ of the measurement campaign. New neurochemical absolute timings are not
 publishable until the device is isolated; do not terminate another user's
 workload without authorization.
 
+## Independent Label Core inference checks
+
+After installing `python -m pip install -e . -e emotion/label_core`, run
+`python -m unittest discover -s emotion/label_core/tests -v`. Its checks cover
+bundled-weight hashes and strict loading, seven output heads, label order,
+feature encoding, batch/chunk/single-event continuation, exact state continuity,
+session reset/isolation, invalid inputs and the synthetic CLI example.
+Single-event and batched readout GEMMs may differ slightly in FP32 rounding;
+state continuity is checked exactly, while readout comparisons use explicit tolerances.
+The independent [publication records](../emotion/label_core/reports/release_validation.json)
+and [CUDA checks](../emotion/label_core/reports/cuda_validation.json) record actual
+environments; historical task metrics are owned by [Label Core results](../emotion/label_core/docs/RESULTS.md).
+
 ## Release Gates Still Open
 
 - execute a prebuilt 125M-edge topology without construction oversubscription;

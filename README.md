@@ -8,11 +8,12 @@
 
 **中文** | [English](README.en.md)
 
-**GPU 优先的神经计算研究：稀疏神经仿真引擎 + NeuroLM / MiniMind 递归语言模型。**
+**GPU 优先的神经计算研究：稀疏神经仿真引擎、NeuroLM 递归语言模型与 Label Core 情绪神经核。**
 
 仿真引擎采用胞体＋树突分区＋慢适应，配套矩阵/PELS 传播、融合 CUDA/ROCm 推理与完整运行时状态恢复。
 NeuroLM 在独立的 `llm/neurolm/` 中提供三状态皮层、海马启发记忆、增量推理、训练代码与公开权重。
-两条路线独立安装；引擎及旧 Cortex-LM 保留原许可，NeuroLM 代码、文档和本次发布权重采用 MIT。
+Label Core 在独立的 `emotion/label_core/` 中发布仅推理代码与三份随仓库分发的权重。
+各路线独立安装；引擎、Label Core 及旧 Cortex-LM 保留 CC BY-NC 4.0 范围，NeuroLM 代码、文档和本次发布权重采用 MIT。
 
 引擎稳定版本：[v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0)。
 统一命令行入口和低精度支持随 v0.2.0 之后的主线源码提供。请安装当前源码 checkout。
@@ -28,7 +29,27 @@ NeuroLM 在独立的 `llm/neurolm/` 中提供三状态皮层、海马启发记�
 |---|---|
 | NeuroSim-GPU 仿真引擎 | 下方快速开始与[主线指南](docs/mainline.md) |
 | **NeuroLM / MiniMind（MIT）** | [中文文档与训练代码](llm/neurolm/README.md) · [Hugging Face 权重](https://huggingface.co/zxcAsD01/NeuroLM) |
+| **NeuroSim Label Core（情绪神经核）** | [仅推理代码与三份 GitHub 权重](emotion/label_core/README.md) · [结果与边界](emotion/label_core/docs/RESULTS.md) |
 | 旧 Cortex-LM 与其他项目 | [语言模型路线](llm/README.md) · [全仓库项目地图](PROJECTS.md) |
+
+## 情绪神经核：NeuroSim Label Core
+
+该路线已结档、保留维护。输入为 96D 动机／情绪／行为标签分布和 23D 事件特征，
+通过实际的 NeuroSim-GPU 胞体／树突／适应三状态核递推，输出下一条 SELF 标签与发言概率。
+它不直接读取文本，也不生成回复；与下方 NeuroLM 的权重和输入协议独立。
+
+~~~bash
+python -m pip install -e . -e emotion/label_core
+python -m neurosim_label_core --input emotion/label_core/examples/synthetic_events.json
+~~~
+
+默认 `scale-1024`：1,024 神经元、24,070 突触、200,362 参数；同时保留 `v2-512` 和历史 `v1-512`。
+**代码与权重直接在 GitHub，三份 Safetensors 共约 1.04 MiB，内含固定拓扑并校验 SHA256。**
+发布目录不含训练程序或原始聊天数据；支持 CPU/CUDA FP32、批量序列和增量会话推理。
+历史留群测试三头平均 Top-1 为 58.03%、发言 AUROC 为 0.7563；这是教师标签预测结果，不能当作真实情绪或文本问答能力。
+
+[中文使用说明](emotion/label_core/README.md) · [输入协议与增量调用](emotion/label_core/README.md#119d-输入协议) ·
+[历史结果与能力边界](emotion/label_core/docs/RESULTS.md) · [发布验证](emotion/label_core/reports/release_validation.json)
 
 ## NeuroLM / MiniMind：递归语言模型
 
@@ -238,6 +259,7 @@ v0.2.0 发布记录：**204 项 CUDA/native 测试通过**，memcheck / syncchec
 | MNIST、倒立摆、五子棋 | 独立任务探针；历史精度/控制结果不是新模型的任务验证，见 [实验](docs/experiments.md) 与 [结果](results/REPORT.md) |
 | NeuroBody | 离线运动学控制已接公共树突＋慢适应方程；前端未接入、未胜过 PD，见 [源码与复盘](demo/README.md) |
 | NeuroLM / MiniMind | 独立 MIT 递归语言模型，三状态皮层 + 海马；[代码与权重](llm/neurolm/README.md) |
+| NeuroSim Label Core | 独立情绪标签神经核，仅推理；[GitHub 权重与证据边界](emotion/label_core/README.md) |
 | Cortex-LM | 历史独立语言模型研究，不作为基础仿真默认入口；未自动迁移到树突模型，见 [子项目](llm/README.md) 与 [报告](llm/REPORT.md) |
 
 “完整”限于上述已接通的基础神经仿真闭环，不是所有实验模块都已融合。后续主线重点：
@@ -248,7 +270,7 @@ CUDA 源码已随 v0.2.0 wheel 打包，不再列为未完成项。
 
 - [上手](docs/getting-started.md) · [主线配置与选路](docs/mainline.md) · [全部文档](docs/index.md)
 - [研究与方程](docs/neuron-research-2026.md) · [原生构建](docs/native-build.md) · [范围](docs/scope.md)
-- `src/neurosim_gpu/` 核心包；`csrc/` 原生核；`benchmarks/` 测量；`experiments/` 任务；`llm/` 独立语言模型；`tests/` 回归。
+- `src/neurosim_gpu/` 核心包；`csrc/` 原生核；`benchmarks/` 测量；`experiments/` 任务；`llm/` 独立语言模型；`emotion/` 情绪标签模型；`tests/` 回归。
 - [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [引用](CITATION.cff) · [安全报告](SECURITY.md)
 
 除 [NeuroLM 独立 MIT 子项目](llm/neurolm/LICENSE)等明确例外外，项目权利人有权许可的原创软件采用 [CC BY-NC 4.0](LICENSE)（知识共享署名—非商业性使用 4.0 国际），具体条件以原文为准；分享时须履行署名等义务并标明修改。超出许可允许范围的商业使用须另行取得书面授权，见 [商业授权](COMMERCIAL.md)。授权范围及历史权利见 [LICENSING.md](LICENSING.md)，第三方例外见 [第三方声明](THIRD_PARTY_NOTICES.md)。这是公开源码的非商业许可项目。

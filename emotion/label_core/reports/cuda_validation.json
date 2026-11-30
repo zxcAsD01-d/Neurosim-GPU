@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "python": "3.12.3",
+  "torch_version": "2.11.0+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "tf32": false,
+  "input": "seeded synthetic FP32 tensors; no private conversation data",
+  "variants": [
+    {
+      "variant": "scale-1024",
+      "batch": 2,
+      "events": 48,
+      "cpu_cuda_max_abs_errors": {
+        "mot_logits": 1.1920928955078125e-06,
+        "emo_logits": 1.430511474609375e-06,
+        "beh_logits": 2.384185791015625e-06,
+        "speak_logit": 1.1920928955078125e-06,
+        "probe_emo_logits": 5.245208740234375e-06,
+        "probe_mot_logits": 2.86102294921875e-06,
+        "probe_pol_logits": 1.0728836059570312e-06
+      },
+      "cuda_chunk_max_abs_error": 3.337860107421875e-06,
+      "peak_allocated_bytes": 13734912
+    },
+    {
+      "variant": "v2-512",
+      "batch": 2,
+      "events": 48,
+      "cpu_cuda_max_abs_errors": {
+        "mot_logits": 1.430511474609375e-06,
+        "emo_logits": 1.6689300537109375e-06,
+        "beh_logits": 2.86102294921875e-06,
+        "speak_logit": 7.599592208862305e-07,
+        "probe_emo_logits": 1.9073486328125e-06,
+        "probe_mot_logits": 2.384185791015625e-06,
+        "probe_pol_logits": 7.152557373046875e-07
+      },
+      "cuda_chunk_max_abs_error": 0.0,
+      "peak_allocated_bytes": 11582976
+    },
+    {
+      "variant": "v1-512",
+      "batch": 2,
+      "events": 48,
+      "cpu_cuda_max_abs_errors": {
+        "mot_logits": 1.9818544387817383e-06,
+        "emo_logits": 1.1920928955078125e-06,
+        "beh_logits": 3.4570693969726562e-06,
+        "speak_logit": 5.960464477539062e-07,
+        "probe_emo_logits": 2.1457672119140625e-06,
+        "probe_mot_logits": 2.86102294921875e-06,
+        "probe_pol_logits": 9.5367431640625e-07
+      },
+      "cuda_chunk_max_abs_error": 2.384185791015625e-07,
+      "peak_allocated_bytes": 11445248
+    }
+  ]
+}

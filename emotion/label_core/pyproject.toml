@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurosim-label-core"
+version = "0.1.0"
+description = "Inference-only three-state NeuroSim emotion, motivation and behavior label core"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE"]
+dependencies = ["neurosim-gpu>=0.2.0", "safetensors>=0.4"]
+
+[project.scripts]
+neurosim-label-core = "neurosim_label_core.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/zxcAsD01-d/Neurosim-GPU"
+Documentation = "https://github.com/zxcAsD01-d/Neurosim-GPU/tree/main/emotion/label_core"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neurosim_label_core = ["assets/*.json", "assets/*.safetensors"]

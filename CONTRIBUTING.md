@@ -46,6 +46,9 @@ optional and built lazily; see [docs/native-build.md](docs/native-build.md).
   and avoid host synchronisation inside stepped paths.
 - Do not add runtime dependencies. The package depends on PyTorch only; tests and
   experiments use the standard library.
+  Independent optional packages declare their own dependencies: Label Core adds
+  Safetensors within [emotion/label_core](emotion/label_core/README.md), without
+  adding it to the main engine installation.
 
 ## Tests
 
@@ -56,6 +59,11 @@ optional and built lazily; see [docs/native-build.md](docs/native-build.md).
   so the CPU suite stays green.
 
 ## Documentation
+
+The inference-only Label Core route has a separate regression suite:
+`python -m unittest discover -s emotion/label_core/tests -v` after installing
+`python -m pip install -e . -e emotion/label_core`. Keep raw conversations,
+training code and training-state artifacts out of that publication directory.
 
 - Every document owns a specific claim; see the table in
   [docs/index.md](docs/index.md). Put a number in `docs/results.md`, its

@@ -18,6 +18,7 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | Run the task-level experiments | [experiments](experiments.md) |
 | Run the optional NeuroBody servo experiment | [NeuroBody](../demo/README.md) → [failure review](../demo/docs/neurobody-dendritic-migration-20261120.md) |
 | Run the MIT recurrent NeuroLM / MiniMind route | [NeuroLM](../llm/neurolm/README.md) → [all LM routes](../llm/README.md) |
+| Run the emotion label-state model with bundled GitHub weights | [Label Core inference](../emotion/label_core/README.md) → [results and limits](../emotion/label_core/docs/RESULTS.md) |
 | Build the historical brain-in-the-middle LM pipeline | [cortex-lm](../llm/docs/cortex-lm.md) |
 | Check a performance number | [performance](performance.md) → [results](results.md) → [efficiency](efficiency.md) → [validation](validation.md) |
 | Know what is claimed, and what would refute it | [claims](claims.md) |
@@ -39,6 +40,8 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | [api](api.md) | users | Runnable public workflows, tensor contracts, errors |
 | [native-build](native-build.md) | users with a GPU | Building and validating the CUDA/HIP C++ extension |
 | [experiments](experiments.md) | researchers | Task-level probes (MNIST, inverted pendulum), how to run and read them |
+| [Label Core](../emotion/label_core/README.md) | label-state users | Inference installation, 119D input contract, sessions and three bundled weight variants |
+| [Label Core results](../emotion/label_core/docs/RESULTS.md) | researchers, reviewers | Historical teacher-label metrics, evidence limits and publication verification |
 | [cortex-lm](../llm/docs/cortex-lm.md) | researchers | Qwen3 3+2 split, neuron transplant, data and training |
 | [gomoku-protocol](gomoku-protocol.md) | researchers | CNN vs sparse-brain task protocol and interpretation limits |
 | [efficiency](efficiency.md) | performance work | Cost formulas, parity definitions, optimization analysis |
@@ -64,3 +67,7 @@ promises, what has actually been measured, and what is explicitly out of scope.
   measurement, update the owning document in the same change.
 - **Links are checked.** `python scripts/check_links.py` verifies that local
   Markdown links resolve; CI runs it on every push.
+- **Independent routes own their evidence.** [Project map](../PROJECTS.md) separates
+  the engine, NeuroLM and Label Core. Label Core's historical label metrics are
+  not engine benchmarks or language-model results. Its weights ship in GitHub;
+  NeuroLM's larger weights retain their Hugging Face distribution.

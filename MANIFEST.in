@@ -2,6 +2,16 @@ include LICENSE
 include NOTICE
 include README.md
 include README.en.md
+include PROJECTS.md
+include emotion/README.md
+include emotion/label_core/LICENSE
+include emotion/label_core/README.md
+include emotion/label_core/pyproject.toml
+recursive-include emotion/label_core/src/neurosim_label_core *.py *.json *.safetensors
+recursive-include emotion/label_core/docs *.md
+recursive-include emotion/label_core/examples *.json
+recursive-include emotion/label_core/reports *.json
+recursive-include emotion/label_core/tests *.py
 include CHANGELOG.md
 include CONTRIBUTING.md
 include CODE_OF_CONDUCT.md

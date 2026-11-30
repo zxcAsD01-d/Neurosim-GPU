@@ -190,3 +190,31 @@ demo suite discovered 26 tests: 22 passed, 1 failed, 3 skipped. The failure is
 the old tracking clip binding, and viewer migration remains incomplete.
 [Publication commands and results](../demo/results/dendritic_migration_20261120/publication_validation.json)
 record the current checks, including the recovered omitted lazy import.
+
+## Label Core inference publication — 2026-11-30 (Asia/Shanghai)
+
+Published [Label Core](../emotion/label_core/README.md) inference independently of
+NeuroLM. No engine source or existing tests were modified. Stored FP16 parameters
+are expanded to FP32 as in the original checkpoint-loading procedure.
+
+| Check | Environment / command | Observed result |
+|---|---|---|
+| Tensor-only export | All three snapshots; 32 parameter and 2 graph tensors each | Exact tensor equality after export; SHA256 manifest |
+| Original-model parity | macOS CPU, Python 3.13, PyTorch 2.13.0; seeded B=2, T=48 | All seven heads exactly equal for all three variants |
+| Chunk continuation | Same CPU input, split at 17 events | Maximum absolute output difference 2.39e-7 |
+| Inference regressions | `python -m unittest discover -s emotion/label_core/tests -v` | 13 passed on macOS and Linux |
+| CUDA parity | RTX 5090, Python 3.12.3, PyTorch 2.11.0+cu130, TF32 off | All variants finite; CPU/CUDA maximum absolute difference 5.25e-6; chunk difference ≤3.34e-6 |
+| Independent wheel | Build, install into separate target, import and load every variant | Three weights and label schema included; no training code or pickle checkpoints |
+| Existing engine suite, macOS | `python -m unittest discover -s tests -q` | 231 discovered: 207 passed, 21 skipped, 3 sparse-backward errors because this PyTorch build lacks MKL |
+| Existing engine suite, Linux | Unmodified server engine checkout, CPU-only visibility, same test command | 231 discovered: 210 passed, 21 skipped |
+| Documentation | `python scripts/check_links.py` | All local links resolve across 64 Markdown files |
+
+[CPU parity record](../emotion/label_core/reports/release_validation.json) and
+[CUDA record](../emotion/label_core/reports/cuda_validation.json) contain per-head
+errors. The two local engine errors in sparse autograd and the Gomoku sparse-brain
+error are environment limitations; those engine files are unchanged and the Linux
+engine suite passed. Initial single-event readout assertions used an overly tight
+2e-6 tolerance; different GEMM shapes produced up to 4.06e-6 rounding differences.
+The final test uses 1e-5 for those readouts and exact equality for carried states.
+These are artifact/inference checks, not fresh private-data quality scores or
+GPU throughput benchmarks. The shared GPU's other tasks were left running.

@@ -2,6 +2,9 @@
 
 本目录按路线划分入口。新 NeuroLM 与旧 Cortex-LM 的架构、权重、结果和许可分别管理。
 
+情绪标签预测项目 [NeuroSim Label Core](../emotion/label_core/README.md) 位于独立 emotion/ 目录，
+仅发布推理代码和 GitHub 权重；它没有文本生成头，不属于本表的语言模型路线。
+
 | 路线 | 定位 | 代码和入口 | 许可 |
 |---|---|---|---|
 | **NeuroLM / MiniMind** | 当前发布的三状态皮层 + 海马递归语言模型 | [中文 README](neurolm/README.md)、[独立包](neurolm/src/neurolm/)、[权重](https://huggingface.co/zxcAsD01/NeuroLM) | [MIT](neurolm/LICENSE) |

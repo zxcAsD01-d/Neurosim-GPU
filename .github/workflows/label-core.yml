@@ -1,0 +1,20 @@
+name: Label Core inference
+
+on:
+  push:
+    paths: ['emotion/**', 'src/neurosim_gpu/**', '.github/workflows/label-core.yml']
+  pull_request:
+    paths: ['emotion/**', 'src/neurosim_gpu/**', '.github/workflows/label-core.yml']
+
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e . -e emotion/label_core
+      - run: python -m unittest discover -s emotion/label_core/tests -v
+      - run: python scripts/check_links.py

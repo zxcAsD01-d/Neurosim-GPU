@@ -15,6 +15,16 @@ plasticity and structural development are not yet jointly integrated with this c
 The post-release CLI and README changes do not change or retag the published 0.2.0
 artifacts. CUDA sources already ship in its wheel.
 
+## Label Core inference publication
+
+The [Label Core emotion-state route](../emotion/label_core/README.md) is archived
+research with ongoing inference maintenance. Its 2026-11-30 publication includes
+three fixed-topology Safetensors variants directly in GitHub, a CPU/CUDA FP32
+inference CLI and incremental sessions. No training entrypoints or private data
+are included. [Results and evidence limits](../emotion/label_core/docs/RESULTS.md)
+separate historical label-prediction quality from current artifact validation.
+Label Core and [NeuroLM](../llm/neurolm/README.md) remain independent models.
+
 ## NeuroBody offline adapter
 
 The optional [NeuroBody source](../demo/README.md) now uses the public

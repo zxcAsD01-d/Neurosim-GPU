@@ -57,6 +57,20 @@ scripts\native_env.bat python benchmarks/compartmental.py --large --profile --ou
 Older `benchmarks/performance_suite.py` and `benchmarks/benchmark.py` measure the
 point-neuron baseline, not the current three-state core.
 
+## Independent model packages
+
+For the independent inference-only emotion/label model, install from this checkout:
+
+~~~bash
+python -m pip install -e . -e emotion/label_core
+python -m neurosim_label_core --input emotion/label_core/examples/synthetic_events.json
+~~~
+
+Three small weights are bundled directly in GitHub. This example consumes synthetic
+numeric labels; it does not process raw text. See [Label Core](../emotion/label_core/README.md)
+for the input contract and persistent sessions. The independent [NeuroLM route](../llm/neurolm/README.md)
+provides text generation and downloads its weights from Hugging Face.
+
 ## Extensions, not automatic mainline features
 
 Chemistry/plasticity, delay/development and Cortex-LM have separate entry points.

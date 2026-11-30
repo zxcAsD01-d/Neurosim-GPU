@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "device": "cpu",
+  "torch_version": "2.13.0",
+  "input": "seeded synthetic FP32 tensors; no private conversation data",
+  "scope": "Inference artifact equivalence, not new task-quality evaluation",
+  "variants": [
+    {
+      "variant": "scale-1024",
+      "batch": 2,
+      "events": 48,
+      "heads": 7,
+      "original_max_abs_errors": {
+        "mot_logits": 0.0,
+        "emo_logits": 0.0,
+        "beh_logits": 0.0,
+        "speak_logit": 0.0,
+        "probe_emo_logits": 0.0,
+        "probe_mot_logits": 0.0,
+        "probe_pol_logits": 0.0
+      },
+      "chunk_split": 17,
+      "chunk_max_abs_error": 1.1920928955078125e-07,
+      "strict_load": true
+    },
+    {
+      "variant": "v2-512",
+      "batch": 2,
+      "events": 48,
+      "heads": 7,
+      "original_max_abs_errors": {
+        "mot_logits": 0.0,
+        "emo_logits": 0.0,
+        "beh_logits": 0.0,
+        "speak_logit": 0.0,
+        "probe_emo_logits": 0.0,
+        "probe_mot_logits": 0.0,
+        "probe_pol_logits": 0.0
+      },
+      "chunk_split": 17,
+      "chunk_max_abs_error": 2.384185791015625e-07,
+      "strict_load": true
+    },
+    {
+      "variant": "v1-512",
+      "batch": 2,
+      "events": 48,
+      "heads": 7,
+      "original_max_abs_errors": {
+        "mot_logits": 0.0,
+        "emo_logits": 0.0,
+        "beh_logits": 0.0,
+        "speak_logit": 0.0,
+        "probe_emo_logits": 0.0,
+        "probe_mot_logits": 0.0,
+        "probe_pol_logits": 0.0
+      },
+      "chunk_split": 17,
+      "chunk_max_abs_error": 1.1920928955078125e-07,
+      "strict_load": true
+    }
+  ],
+  "regression_tests": {
+    "macos": {
+      "passed": 13,
+      "failed": 0
+    },
+    "linux": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "wheel_validation": {
+    "standalone_install": true,
+    "bundled_weights": 3,
+    "bundled_taxonomy": true,
+    "all_variants_strictly_loaded": true,
+    "training_code_included": false
+  },
+  "documentation_links": {
+    "markdown_files": 64,
+    "broken_links": 0
+  },
+  "engine_regression": {
+    "macos": {
+      "discovered": 231,
+      "passed": 207,
+      "skipped": 21,
+      "errors": 3,
+      "reason": "PyTorch sparse CPU autograd build lacks MKL"
+    },
+    "linux_existing_checkout": {
+      "discovered": 231,
+      "passed": 210,
+      "skipped": 21,
+      "errors": 0
+    }
+  }
+}

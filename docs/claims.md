@@ -57,6 +57,13 @@ validation script. It does not mean the CUDA paths were validated on this machin
 
 ## 3. Claim ledger
 
+This ledger concerns the engine. The independent
+[Label Core results ledger](../emotion/label_core/docs/RESULTS.md) owns its
+teacher-label prediction claims: an inference route with recurrent state is
+implemented, while raw-text emotion understanding, generated replies, human
+emotion and long-horizon memory quality are unproven. [NeuroLM results](../llm/neurolm/docs/RESULTS.md)
+remain separate; neither model's metrics can be transferred to the other.
+
 Status legend: **supported** (measured, in scope) · **partial** (measured with a
 caveat) · **unverified** (not measured) · **refuted** (our own data contradicts
 the strong form).
