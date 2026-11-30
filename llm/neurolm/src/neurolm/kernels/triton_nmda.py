@@ -9,6 +9,7 @@ def _nmda_dendritic_fwd_kernel(
     LAMD_ptr, LAMS_ptr, LAMA_ptr, WGD_ptr, WDS_ptr, COUP_ptr, BETA_ptr,
     S_out_ptr, D_out_ptr, A_out_ptr,
     T: tl.constexpr, N: tl.constexpr, BLOCK_N: tl.constexpr,
+    S0_ptr=None, D0_ptr=None, A0_ptr=None, HAS_INITIAL: tl.constexpr = False,
 ):
     b = tl.program_id(0)
     nb = tl.program_id(1)
@@ -26,6 +27,10 @@ def _nmda_dendritic_fwd_kernel(
     s = tl.zeros((BLOCK_N,), dtype=tl.float32)
     d = tl.zeros((BLOCK_N,), dtype=tl.float32)
     a = tl.zeros((BLOCK_N,), dtype=tl.float32)
+    if HAS_INITIAL:
+        s = tl.load(S0_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
+        d = tl.load(D0_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
+        a = tl.load(A0_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
 
     base = b * T * N
     for t in range(T):
@@ -59,6 +64,10 @@ def _nmda_dendritic_bwd_kernel(
     DUG_ptr, DUD_ptr, DUS_ptr,
     DP_ptr,  # [B, 7, N] partial param grads reduced over B outside
     T: tl.constexpr, N: tl.constexpr, BLOCK_N: tl.constexpr,
+    S0_ptr=None, D0_ptr=None, A0_ptr=None,
+    GSF_ptr=None, GDF_ptr=None, GAF_ptr=None,
+    GS0_ptr=None, GD0_ptr=None, GA0_ptr=None,
+    HAS_INITIAL: tl.constexpr = False,
 ):
     b = tl.program_id(0)
     nb = tl.program_id(1)
@@ -76,6 +85,10 @@ def _nmda_dendritic_bwd_kernel(
     ds_next = tl.zeros((BLOCK_N,), dtype=tl.float32)
     dd_next = tl.zeros((BLOCK_N,), dtype=tl.float32)
     da_next = tl.zeros((BLOCK_N,), dtype=tl.float32)
+    if HAS_INITIAL:
+        ds_next = tl.load(GSF_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
+        dd_next = tl.load(GDF_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
+        da_next = tl.load(GAF_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
 
     g_lamd = tl.zeros((BLOCK_N,), dtype=tl.float32)
     g_lams = tl.zeros((BLOCK_N,), dtype=tl.float32)
@@ -105,6 +118,10 @@ def _nmda_dendritic_bwd_kernel(
             s_prev = tl.zeros((BLOCK_N,), dtype=tl.float32)
             d_prev = tl.zeros((BLOCK_N,), dtype=tl.float32)
             a_prev = tl.zeros((BLOCK_N,), dtype=tl.float32)
+            if HAS_INITIAL:
+                s_prev = tl.load(S0_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
+                d_prev = tl.load(D0_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
+                a_prev = tl.load(A0_ptr + b * N + offs, mask=mask, other=0.0).to(tl.float32)
 
         # Recompute local activations in registers
         g = tl.sigmoid(ug + w_gd * d_prev)
@@ -155,6 +172,10 @@ def _nmda_dendritic_bwd_kernel(
     tl.store(DP_ptr + pbase + 4 * N + offs, g_wds, mask=mask)
     tl.store(DP_ptr + pbase + 5 * N + offs, g_coup, mask=mask)
     tl.store(DP_ptr + pbase + 6 * N + offs, g_beta, mask=mask)
+    if HAS_INITIAL:
+        tl.store(GS0_ptr + b * N + offs, ds_next, mask=mask)
+        tl.store(GD0_ptr + b * N + offs, dd_next, mask=mask)
+        tl.store(GA0_ptr + b * N + offs, da_next, mask=mask)
 
 
 class TritonNMDADendriticScan(torch.autograd.Function):

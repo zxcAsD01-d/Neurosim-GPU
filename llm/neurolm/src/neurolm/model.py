@@ -160,7 +160,7 @@ class SpatialNeurogenesisLM(nn.Module):
         return F.cross_entropy(logits.float().reshape(-1, self.vocab_size), input_ids[:, 1:].reshape(-1))
 
 
-def ca3_chunkwise_ltp(q, p, v, eta, lam, C: int = 64):
+def ca3_chunkwise_ltp(q, p, v, eta, lam, C: int = 64, initial_state: torch.Tensor | None = None):
     """Exact chunkwise WY Tensor-Core CA3 Hebbian Delta-Rule LTP.
     Uses the same recurrence as step_o1; finite-precision paths require numerical validation."""
     B, H, T, D = q.shape
@@ -193,13 +193,22 @@ def ca3_chunkwise_ltp(q, p, v, eta, lam, C: int = 64):
     W = torch.linalg.solve_triangular(L_mat, (eta * pow_start).unsqueeze(-1) * p, upper=False, unitriangular=True)
     QP = torch.matmul(q, p.transpose(-1, -2)) * gamma_inc
 
-    M = torch.zeros(B, H, D, D, device=q.device, dtype=torch.float32)
+    if initial_state is not None and initial_state.shape != (B, H, D, D):
+        raise ValueError("CA3 initial_state has an incompatible shape")
+    M = (torch.zeros(B, H, D, D, device=q.device, dtype=torch.float32)
+         if initial_state is None else initial_state.float())
     outs = []
     for c in range(NC):
         U_eff = U[:, :, c] - torch.matmul(W[:, :, c], M.transpose(-1, -2))
         r_prev = pow_start[:, :, 0].unsqueeze(-1) * torch.matmul(q[:, :, c], M.transpose(-1, -2))
         outs.append(r_prev + torch.matmul(QP[:, :, c], U_eff))
-        M = chunk_decay * M + torch.matmul((pow_to_end[:, :, 0].unsqueeze(-1) * U_eff).transpose(-1, -2), p[:, :, c])
+        decay, to_end = chunk_decay, pow_to_end[:, :, 0]
+        if pad and c == NC - 1:
+            # Do not advance the memory clock through padding or divide by tiny powers.
+            valid = C - pad
+            decay = torch.exp(log_lam * valid).view(1, H, 1, 1)
+            to_end = torch.exp(log_lam.view(1, H, 1) * (valid - 1 - idx).clamp_min(0))
+        M = decay * M + torch.matmul((to_end.unsqueeze(-1) * U_eff).transpose(-1, -2), p[:, :, c])
 
     out = torch.stack(outs, dim=2).view(B, H, T_pad, D)
     return out[:, :, :T, :], M

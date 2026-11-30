@@ -33,7 +33,8 @@ PyTorch 本地快照采用 `weights_only=True` 加载，禁止通过脚本降级
 | `train_hippocampal_neurogenesis` | 海马模块挂载及扩容 |
 | `train_full_human_scale` | 长文本与回复对齐前的皮层—海马训练 |
 | `finetune_qq_80k_alignment`、`finetune_qq_hq_3epoch` | 回复对齐 |
-| `train_hippocampal_incremental_v2_20261130` | 推荐的公开记忆续训入口，已修正学习率重复缩放 |
+| `train_hippocampal_incremental_v2_20261130` | 历史记忆 v2 续训入口，已修正学习率重复缩放 |
+| `train_memory_v3` | 新研究入口：跨块状态和梯度续接、固定皮层、语言回放与教师约束；见 [Memory v3](MEMORY_V3.md) |
 | `verify_memory` | 同口径语言评测与真正逐 token 状态消融 |
 | `chat_and_tick_analysis` | 历史生成/活动诊断 |
 
@@ -74,7 +75,8 @@ python -m neurolm.experiments.train_hippocampal_incremental_v2_20261130 --smoke
 
 正式参数示例为 `--steps 3600 --batch-size 2 --grad-accum 6 --seq-len 1024`。
 显存检查是间歇采样的整卡用量，不是硬性 GPU 显存限额；batch/序列长度应按实际硬件调小。
-每个独立训练样本重置状态；文件名中的 incremental 表示研究方向，尚不表示跨样本状态续接已经实现。
+上述 v1/v2 在每个独立训练样本重置状态；文件名中的 incremental 不表示跨样本状态续接已经实现。
+新增 v3 已实现同一长样本内的跨块状态与梯度续接，独立故事之间仍重置；命令、过程结果和限制见 [研究记录](MEMORY_V3.md)。
 
 ## 学习率与历史结果
 

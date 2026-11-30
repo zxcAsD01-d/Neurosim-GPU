@@ -60,8 +60,9 @@ The downloader pins the weights commit and verifies SHA256. Use `--list` to see 
 
 ### Current evidence and limits
 
-Memory continuation training improved some memory diagnostics but worsened general-language and HQ-response perplexity, so it is not an overall capability improvement.
-Training still resets state between independent 1,024-token samples; incremental inference does not establish continuous training across samples.
+Earlier memory-v1/v2 continuation training improved some memory diagnostics but worsened general-language and HQ-response perplexity, so it is not an overall capability improvement.
+The published weights were trained with state reset between independent 1,024-token samples. The new [Memory v3 research route](llm/neurolm/docs/MEMORY_V3.md) carries states and gradients across chunks within a long sample; it has not replaced the default weights.
+A new 1,200-step v3.1 experiment preserved language perplexity under its fixed protocol and showed partial item recall dependent on hippocampal state. Exact numerical QA and reliable 16K/32K memory remain unsolved.
 The cortex and hippocampus names describe biological inspiration. Current evidence does not establish brain equivalence, spontaneous thought or reliable exact long-term recall.
 The model does not yet integrate the engine's arbitrary structural rewiring; 3D migration currently updates coordinate metadata only.
 
