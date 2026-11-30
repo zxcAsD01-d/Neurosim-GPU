@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurolm-recurrent"
+version = "0.1.0"
+description = "NeuroLM recurrent cortical and hippocampal language-model experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "zxcAsD01-d"}]
+dependencies = ["torch>=2.7", "numpy>=1.26", "tokenizers>=0.20", "safetensors>=0.4.5", "huggingface_hub>=0.27"]
+
+[project.optional-dependencies]
+cuda = ["triton>=3.3; sys_platform == 'linux'"]
+
+[project.scripts]
+neurolm-download = "neurolm.download:main"
+neurolm-chat = "neurolm.chat:main"
+
+[project.urls]
+Repository = "https://github.com/zxcAsD01-d/Neurosim-GPU/tree/main/llm/neurolm"
+Weights = "https://huggingface.co/zxcAsD01/NeuroLM"
+Issues = "https://github.com/zxcAsD01-d/Neurosim-GPU/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neurolm = ["assets/*.json"]

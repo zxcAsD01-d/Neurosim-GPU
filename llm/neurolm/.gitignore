@@ -1,0 +1,15 @@
+weights/
+runs/
+data/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.jsonl
+*.jsonl.gz
+*.log
+.env
+.env.*
+.cache/

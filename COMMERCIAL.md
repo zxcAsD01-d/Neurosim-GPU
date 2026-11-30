@@ -1,6 +1,6 @@
 # 商业授权申请
 
-本项目有权许可的原创软件采用 [CC BY-NC 4.0](LICENSE)，
+除明确采用独立许可的 [NeuroLM MIT 子项目](llm/neurolm/LICENSE)外，本项目有权许可的原创软件采用 [CC BY-NC 4.0](LICENSE)，
 允许在其条件下进行非商业使用。使用是否属于非商业性应按许可原文和实际用途判断，
 不直接沿用历史 PolyForm 许可的特定机构允许条款。历史版本权利另见 [LICENSING.md](LICENSING.md)。
 

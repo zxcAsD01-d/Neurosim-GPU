@@ -1,0 +1,300 @@
+{
+  "checkpoints": {
+    "source": {
+      "sha256": "dce078e9491e6101b26d87435b7dbb98ddcffc34542e8f920417e2b4a0515268",
+      "pt256_ppl": 37.9,
+      "qq512_ppl": 95.56,
+      "full_pt2048_ppl": 21.44,
+      "hq_response_ppl": 115.85,
+      "chunkwise_recall": {
+        "256": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 0,
+          "entity_hit_pct": 0.0,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "1024": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 0,
+          "entity_hit_pct": 0.0,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "4096": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 0,
+          "entity_hit_pct": 0.0,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        }
+      }
+    },
+    "v1_latest": {
+      "sha256": "3231ef69fa921f20287bda5495fdbd2bdac9c784ea6ed44fba36a7052fbd0558",
+      "pt256_ppl": 44.62,
+      "qq512_ppl": 13.93,
+      "full_pt2048_ppl": 27.27,
+      "hq_response_ppl": 174.88,
+      "chunkwise_recall": {
+        "256": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 9,
+          "entity_hit_pct": 56.25,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "1024": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 4,
+          "entity_hit_pct": 25.0,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "4096": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 9,
+          "entity_hit_pct": 56.25,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        }
+      }
+    },
+    "v2_best": {
+      "sha256": "2138c5a658af59e2bebbce460b792ced4691f46b9ed66c37c44d575fb4fecbeb",
+      "pt256_ppl": 31.53,
+      "qq512_ppl": 14.06,
+      "full_pt2048_ppl": 25.17,
+      "hq_response_ppl": 171.28,
+      "chunkwise_recall": {
+        "256": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 9,
+          "entity_hit_pct": 56.25,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "1024": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 7,
+          "entity_hit_pct": 43.75,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "4096": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 7,
+          "entity_hit_pct": 43.75,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        }
+      }
+    },
+    "v2_latest": {
+      "sha256": "d812b6193117a19ce40db8363c863192bbc4f92620938dcaf4d1ad5c56105581",
+      "pt256_ppl": 30.7,
+      "qq512_ppl": 14.25,
+      "full_pt2048_ppl": 25.28,
+      "hq_response_ppl": 172.46,
+      "chunkwise_recall": {
+        "256": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 8,
+          "entity_hit_pct": 50.0,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        },
+        "1024": {
+          "trials": 16,
+          "exact_hits": 1,
+          "exact_pct": 6.25,
+          "entity_hit_hits": 9,
+          "entity_hit_pct": 56.25,
+          "digits_hit_hits": 2,
+          "digits_hit_pct": 12.5
+        },
+        "4096": {
+          "trials": 16,
+          "exact_hits": 0,
+          "exact_pct": 0.0,
+          "entity_hit_hits": 9,
+          "entity_hit_pct": 56.25,
+          "digits_hit_hits": 0,
+          "digits_hit_pct": 0.0
+        }
+      }
+    }
+  },
+  "streaming_state_ablation": {
+    "256": {
+      "intact": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 8,
+        "entity_hit_pct": 50.0,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 1.102486465126276
+      },
+      "reset_hippocampus": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 1,
+        "entity_hit_pct": 6.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 2.113611064851284
+      },
+      "reset_all": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 1,
+        "entity_hit_pct": 6.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 2.119265839457512
+      },
+      "bypass_hippocampus": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 0,
+        "entity_hit_pct": 0.0,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 7.644937753677368
+      }
+    },
+    "1024": {
+      "intact": {
+        "trials": 16,
+        "exact_hits": 1,
+        "exact_pct": 6.25,
+        "entity_hit_hits": 9,
+        "entity_hit_pct": 56.25,
+        "digits_hit_hits": 2,
+        "digits_hit_pct": 12.5,
+        "mean_answer_nll": 1.0339748598635197
+      },
+      "reset_hippocampus": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 1,
+        "entity_hit_pct": 6.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 1.9649971053004265
+      },
+      "reset_all": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 1,
+        "entity_hit_pct": 6.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 1.974399134516716
+      },
+      "bypass_hippocampus": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 0,
+        "entity_hit_pct": 0.0,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 7.437479734420776
+      }
+    },
+    "4096": {
+      "intact": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 9,
+        "entity_hit_pct": 56.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 1.2751573622226715
+      },
+      "reset_hippocampus": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 1,
+        "entity_hit_pct": 6.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 2.097321905195713
+      },
+      "reset_all": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 1,
+        "entity_hit_pct": 6.25,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 2.1008295118808746
+      },
+      "bypass_hippocampus": {
+        "trials": 16,
+        "exact_hits": 0,
+        "exact_pct": 0.0,
+        "entity_hit_hits": 0,
+        "entity_hit_pct": 0.0,
+        "digits_hit_hits": 0,
+        "digits_hit_pct": 0.0,
+        "mean_answer_nll": 7.734772592782974
+      }
+    }
+  },
+  "protocol": {
+    "seed_base": 915001,
+    "memory_trials_per_length": 16,
+    "memory_task": "two-entity binding; paired changed target values; unseen random seed",
+    "reset_boundary": "after all facts/noise, immediately before the question",
+    "language_eval": "identical arrays/slices/response masks per checkpoint",
+    "hq_val_examples": 512,
+    "pt256_batches": 16,
+    "pt2048_batches": 16
+  },
+  "training_limitations": [
+    "Both training stages reset state at each independent 1024-token example; no cross-example state carry.",
+    "V1 microbatch indexing omitted PT/SFT replay; V2 fixes sample rotation.",
+    "Neo LR scale is applied twice in historical scripts: V1 peak=1.8e-5; V2 peak=9e-6. Hipp V2 peak=4e-4.",
+    "Historical latest.pt contains FP16 weights but no optimizer/RNG; not an exact optimizer resume.",
+    "Training best.pt chosen using only 12 fixed recall examples; final tests use a separate seed.",
+    "Earlier 21.44 PPL used the full pretrain 2K protocol and cannot be compared with PT256.",
+    "No inference of biological equivalence or autonomous thinking from these tests."
+  ],
+  "reference_step_validation": {
+    "batch1_max_hidden_abs_error": 0.0,
+    "checked_tokens": 24
+  },
+  "elapsed_sec": 46.92
+}

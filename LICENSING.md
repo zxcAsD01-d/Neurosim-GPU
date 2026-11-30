@@ -11,6 +11,13 @@
 
 [Creative Commons 官方说明](https://creativecommons.org/faq/#can-i-apply-a-creative-commons-license-to-software)一般不建议将 CC 许可用于软件；本项目仍按权利人的明确选择采用本许可。
 
+## NeuroLM 独立 MIT 范围（2026-11-30）
+
+本次新增的 [llm/neurolm/](llm/neurolm/README.md) 内原创代码和文档，适用该目录的 [MIT 许可证](llm/neurolm/LICENSE)。
+对应发布到 [zxcAsD01/NeuroLM](https://huggingface.co/zxcAsD01/NeuroLM) 的本路线权重亦标明 MIT。
+该独立范围不继承根目录的非商业限制；根目录关于商业另行授权的说明不适用于这些 MIT 内容。
+这不改变旧 Cortex-LM、仿真引擎、历史贡献或第三方数据与依赖的原有权利。
+
 ## 覆盖与例外
 
 仅覆盖项目权利人有权许可、且未由独立条款覆盖的原创软件、脚本及其原创软件文档。

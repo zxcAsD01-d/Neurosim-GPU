@@ -15,6 +15,14 @@
 > 活动率和任务上都最快。参考矩阵是数值基准，原生矩阵是 CUDA FP32 推理的首选起点；
 > PELS 必须结合误差与活动率实测选择。
 
+## 仓库导航
+
+| 项目 | 入口 |
+|---|---|
+| NeuroSim-GPU 仿真引擎 | 下方快速开始与[主线指南](docs/mainline.md) |
+| **NeuroLM / MiniMind（MIT）** | [中文文档与训练代码](llm/neurolm/README.md) · [Hugging Face 权重](https://huggingface.co/zxcAsD01/NeuroLM) |
+| 旧 Cortex-LM 与其他项目 | [语言模型路线](llm/README.md) · [全仓库项目地图](PROJECTS.md) |
+
 ## 主线包含什么
 
 | 层次 | 当前推荐 | 契约 |
@@ -180,7 +188,8 @@ v0.2.0 发布记录：**204 项 CUDA/native 测试通过**，memcheck / syncchec
 | 延迟与结构发育 | 通信、迁移、候选连边/修剪有独立模块和测试；不自动包含在主线 CLI，见 [架构](docs/architecture.md) |
 | MNIST、倒立摆、五子棋 | 独立任务探针；历史精度/控制结果不是新模型的任务验证，见 [实验](docs/experiments.md) 与 [结果](results/REPORT.md) |
 | NeuroBody | 离线运动学控制已接公共树突＋慢适应方程；前端未接入、未胜过 PD，见 [源码与复盘](demo/README.md) |
-| Cortex-LM | 独立语言模型研究，不作为基础仿真默认入口；未自动迁移到树突模型，见 [子项目](llm/README.md) 与 [报告](llm/REPORT.md) |
+| NeuroLM / MiniMind | 独立 MIT 递归语言模型，三状态皮层 + 海马；[代码与权重](llm/neurolm/README.md) |
+| Cortex-LM | 历史独立语言模型研究，不作为基础仿真默认入口；未自动迁移到树突模型，见 [子项目](llm/README.md) 与 [报告](llm/REPORT.md) |
 
 “完整”限于上述已接通的基础神经仿真闭环，不是所有实验模块都已融合。后续主线重点：
 联合化学/可塑性与树突核、活动率扫描与设备端选路、训练优化、125M 边端到端和任务对照。
@@ -193,7 +202,7 @@ CUDA 源码已随 v0.2.0 wheel 打包，不再列为未完成项。
 - `src/neurosim_gpu/` 核心包；`csrc/` 原生核；`benchmarks/` 测量；`experiments/` 任务；`llm/` 独立语言模型；`tests/` 回归。
 - [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [引用](CITATION.cff) · [安全报告](SECURITY.md)
 
-项目权利人有权许可的原创软件采用 [CC BY-NC 4.0](LICENSE)（知识共享署名—非商业性使用 4.0 国际），具体条件以原文为准；分享时须履行署名等义务并标明修改。超出许可允许范围的商业使用须另行取得书面授权，见 [商业授权](COMMERCIAL.md)。授权范围及历史权利见 [LICENSING.md](LICENSING.md)，第三方例外见 [第三方声明](THIRD_PARTY_NOTICES.md)。这是公开源码的非商业许可项目。
+除 [NeuroLM 独立 MIT 子项目](llm/neurolm/LICENSE)等明确例外外，项目权利人有权许可的原创软件采用 [CC BY-NC 4.0](LICENSE)（知识共享署名—非商业性使用 4.0 国际），具体条件以原文为准；分享时须履行署名等义务并标明修改。超出许可允许范围的商业使用须另行取得书面授权，见 [商业授权](COMMERCIAL.md)。授权范围及历史权利见 [LICENSING.md](LICENSING.md)，第三方例外见 [第三方声明](THIRD_PARTY_NOTICES.md)。这是公开源码的非商业许可项目。
 
 本仓库与 [grasp-lyrl/neurosim](https://github.com/grasp-lyrl/neurosim)
 和 [neurosim/neurosim](https://github.com/neurosim/neurosim) 无关，不与其做性能排名。

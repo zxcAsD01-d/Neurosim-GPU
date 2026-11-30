@@ -1,0 +1,38 @@
+{
+  "config": {
+    "steps": 3600,
+    "batch_size": 2,
+    "grad_accum": 6,
+    "seq_len": 1024,
+    "eval_every": 300,
+    "save_every": 300,
+    "niah_trials": 4,
+    "smoke": false
+  },
+  "model_parameter_count": null,
+  "total_optimizer_steps_two_stages": 7200,
+  "processed_token_exposures_two_stages": 88473600,
+  "training_seconds_two_stages": 2687.6,
+  "script_hashes": {
+    "train_hippocampal_incremental_20261130.py": "60e5af2a994a6ceb494b2d41c21f2c2c6906e447f21dccacefdf72934854b4ce",
+    "train_hippocampal_incremental_v2_20261130.py": "1d7231435d134ecbaaa7ef388116f14619848873014181798d5c362e8992fb90",
+    "verify_memory.py": "4e3470b4167ea536b43c14ee17db96cb7fc563564a73eb8bfbd783d2e042d904"
+  },
+  "training_lr_actual_peaks": {
+    "v1_hippocampus": 0.0008,
+    "v1_neocortex": 1.8e-05,
+    "v2_hippocampus": 0.0004,
+    "v2_neocortex": 9e-06
+  },
+  "gpu_sampled_total_used_mib": 12674,
+  "gpu_total_mib": 32607,
+  "checkpoints_promoted_to_main": false,
+  "run_status": "completed",
+  "evaluation_status": "completed",
+  "caveats": [
+    "Historical metrics.jsonl contains 2 smoke records before formal training. report.json only contains formal training.",
+    "Saved FP16 weight snapshots do not include optimizer or RNG state.",
+    "Memory evaluation: 16 cases arranged in 8 paired contexts at each length; these are small diagnostic samples."
+  ],
+  "release_note": "Public recipes fix repeated LR scaling; historical hashes refer to executed source, not the portable release."
+}

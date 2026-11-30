@@ -15,6 +15,12 @@ The unified CLI and reduced-precision support are available in the post-0.2.0 so
 > not a universal speed winner. Use reference matrix as the numerical baseline and native matrix
 > as the starting point for CUDA FP32 inference. Select PELS using measured activity and error.
 
+## Repository map
+
+- **NeuroSim-GPU engine:** the quick start below and [mainline guide](docs/mainline.md).
+- **NeuroLM / MiniMind (MIT):** [Chinese documentation and code](llm/neurolm/README.md), [Hugging Face weights](https://huggingface.co/zxcAsD01/NeuroLM).
+- **Other and historical routes:** [LM index](llm/README.md), [repository map](PROJECTS.md).
+
 ## Recommended stack
 
 | Layer | Implementation | Contract |
@@ -199,7 +205,7 @@ v0.2.0 wheels; that is no longer open work.
 - `src/neurosim_gpu/`: core; `csrc/`: kernels; `benchmarks/`: measurements; `experiments/`: tasks; `llm/`: independent LM; `tests/`: regressions.
 - [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
 
-Original software that the project rights holders are entitled to license is offered under [CC BY-NC 4.0](LICENSE): attribution and noncommercial use, subject to the full license terms. Indicate modifications when sharing adapted material. Commercial uses outside the license permissions require separate written authorization. See [scope and history](LICENSING.md), [commercial licensing](COMMERCIAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Prior grants and third-party rights remain unchanged. This is source-available software under a noncommercial license.
+Except for explicitly licensed components such as the [MIT NeuroLM subproject](llm/neurolm/LICENSE), original software that the project rights holders are entitled to license is offered under [CC BY-NC 4.0](LICENSE): attribution and noncommercial use, subject to the full license terms. Indicate modifications when sharing adapted material. Commercial uses outside the license permissions require separate written authorization. See [scope and history](LICENSING.md), [commercial licensing](COMMERCIAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Prior grants and third-party rights remain unchanged. This is source-available software under a noncommercial license.
 
 Unrelated to [grasp-lyrl/neurosim](https://github.com/grasp-lyrl/neurosim)
 and [neurosim/neurosim](https://github.com/neurosim/neurosim); no performance ranking against them is claimed.

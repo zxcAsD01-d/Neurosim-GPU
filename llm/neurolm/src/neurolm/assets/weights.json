@@ -1,0 +1,437 @@
+{
+  "format_version": 1,
+  "repo_id": "zxcAsD01/NeuroLM",
+  "revision": "0f7fa8ae65dcdc73b3c68f30a1e1c956e71386f6",
+  "default_variant": "chat-hq",
+  "variants": {
+    "cortex-initial": {
+      "source_checkpoint": "spatial_neurogenesis_lm_fp16.pt",
+      "source_sha256": "d6c809e176df7a0eaba651dfb17a0ef5ca703aaa9cf54d2f85cdddf1b06b7c75",
+      "status": "archived",
+      "description": "早期 4 带皮层基线",
+      "files": [
+        {
+          "path": "variants/cortex-initial/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "518608487e5d9478033a84bbfcef18f6eb077222f906842c0c50a5d86ff87572",
+          "size_bytes": 67188250
+        },
+        {
+          "path": "variants/cortex-initial/config.json",
+          "local_path": "config.json",
+          "sha256": "1b0d7b367e7af8b0c3727994fc30dc800dda03097e0f84014e032c10fd26bb53",
+          "size_bytes": 461
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 33579009
+    },
+    "cortex-continued": {
+      "source_checkpoint": "spatial_neurogenesis_cont_fp16.pt",
+      "source_sha256": "f2a69752ffa0b62c39876f1ac5bfffb2283da4fa9ffb44f58c82a05365ee56c5",
+      "status": "archived",
+      "description": "8 带皮层续训",
+      "files": [
+        {
+          "path": "variants/cortex-continued/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "927e7ced482a0a1fa95fc0f03cef658d97ac00a16ab4ba8b5fc6053aaba45e97",
+          "size_bytes": 100817642
+        },
+        {
+          "path": "variants/cortex-continued/config.json",
+          "local_path": "config.json",
+          "sha256": "f344d95af1e08dd045b69f00e3efc53edd00526040e3725418ed88cec5a1d47a",
+          "size_bytes": 463
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 50378753
+    },
+    "cortex-pretrained": {
+      "source_checkpoint": "spatial_neurogenesis_ep3_best_fp16.pt",
+      "source_sha256": "fd5be0400ec952146b4c2c468771f3689442600f9f514e490742c08d57ab40f6",
+      "status": "archived",
+      "description": "10 带皮层预训练基线",
+      "files": [
+        {
+          "path": "variants/cortex-pretrained/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "41de99f3c6babf4e4e93da3f7ef58ded8463a03263c4bd554139db1d9673ee04",
+          "size_bytes": 117632338
+        },
+        {
+          "path": "variants/cortex-pretrained/config.json",
+          "local_path": "config.json",
+          "sha256": "77b299eee85b6a95b378d00c120446660ee6c274915d4425bfa83824284ce490",
+          "size_bytes": 506
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 58778625
+    },
+    "sft-mode1": {
+      "source_checkpoint": "spatial_neurogenesis_sft_mode1_fp16.pt",
+      "source_sha256": "08339f8894be8243dc883aaf56f273f59101abe9ad9c48714b7c86c11442d747",
+      "status": "archived",
+      "description": "历史 SFT 模式一",
+      "files": [
+        {
+          "path": "variants/sft-mode1/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "48bd39eee511ac5403855ebcd6d71f2b910b573fde36827ffa577ec9e42fb029",
+          "size_bytes": 117632338
+        },
+        {
+          "path": "variants/sft-mode1/config.json",
+          "local_path": "config.json",
+          "sha256": "497a248ecd1ac57b7d7f871f1f3c9b7f1f8d874d39a07ce954fc8c12e55598b4",
+          "size_bytes": 542
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 58778625
+    },
+    "sft-mode2": {
+      "source_checkpoint": "spatial_neurogenesis_sft_mode2_fp16.pt",
+      "source_sha256": "964cb40fe19decf1562f9039cb33f10ca9644588beb58a98b00e6fa2076a0fb2",
+      "status": "archived",
+      "description": "历史 SFT 模式二",
+      "files": [
+        {
+          "path": "variants/sft-mode2/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "c4a058feb04123ab2c66a2ebb3dd53867150afc9f42cad3deecc5dd1ef291d6b",
+          "size_bytes": 126039698
+        },
+        {
+          "path": "variants/sft-mode2/config.json",
+          "local_path": "config.json",
+          "sha256": "fcd49472eda476df376f0893366ac728ab4f9e053b569cb83156c6f49e2783bf",
+          "size_bytes": 566
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 62978561
+    },
+    "cortex-longmem": {
+      "source_checkpoint": "spatial_neurogenesis_longmem_qq_best_fp16.pt",
+      "source_sha256": "a872ccfab9342550146798a7acc409bda07266a75505386b63be5accd95cde9e",
+      "status": "archived",
+      "description": "未挂载海马的长文本阶段",
+      "files": [
+        {
+          "path": "variants/cortex-longmem/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "a39ba513cf384d64e63b61a01cc903283f1b2307305af620f961cad5b34e0fab",
+          "size_bytes": 142854466
+        },
+        {
+          "path": "variants/cortex-longmem/config.json",
+          "local_path": "config.json",
+          "sha256": "4bb9e806cd2fbcb11a7f409a5604f6ca9ee7e66481216c108cad1e48d4b6ad00",
+          "size_bytes": 516
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 71378433
+    },
+    "cortico-hippocampal": {
+      "source_checkpoint": "cortico_hippocampal_best_fp16.pt",
+      "source_sha256": "62f30683051eedfbc7f79fc99f38f92a0439fe5e0d4355fb799e844f9cffd8c8",
+      "status": "archived",
+      "description": "13 带皮层与 4 海马单元",
+      "files": [
+        {
+          "path": "variants/cortico-hippocampal/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "0a9eba20918ea810b6b0e40cc88c4dbd7e1aaaa211fe01e23cdb7ad99aac5981",
+          "size_bytes": 163947258
+        },
+        {
+          "path": "variants/cortico-hippocampal/config.json",
+          "local_path": "config.json",
+          "sha256": "bed9844e56cf70302de167a5e12797e5eec1f7734cf2c1943aafe0ac0d35f033",
+          "size_bytes": 579
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 81921601
+    },
+    "language-base": {
+      "source_checkpoint": "cortico_hipp_fullhuman_best_fp16.pt",
+      "source_sha256": "eefa307c484d7f6e343db5680901ddd7621fd9f690271f95ac94e09f6b5cc251",
+      "status": "baseline",
+      "description": "12 带皮层与 4 海马单元，回复对齐前",
+      "files": [
+        {
+          "path": "variants/language-base/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "9425499f13c89b00a5a40b3e0d13b5a1c9e4f0f2bcc657e60ee0d6c0daa88b10",
+          "size_bytes": 155539714
+        },
+        {
+          "path": "variants/language-base/config.json",
+          "local_path": "config.json",
+          "sha256": "1e77db44a583f573928fff77d1dfd89420baba7ac2f8ae9642b483ddcb44cde0",
+          "size_bytes": 568
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665
+    },
+    "qq-aligned": {
+      "source_checkpoint": "cortico_hipp_qq80k_aligned_best_fp16.pt",
+      "source_sha256": "62cc2e8c74ecb65fa1fafee7b1b1f1056f12ee8bf9a75752e3716b6d9f0aa2a2",
+      "status": "archived",
+      "description": "历史回复对齐阶段",
+      "files": [
+        {
+          "path": "variants/qq-aligned/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "ff9b9211381d10de0608c4331c76559e8ec041ef59110704241530dd129a7c0c",
+          "size_bytes": 155539714
+        },
+        {
+          "path": "variants/qq-aligned/config.json",
+          "local_path": "config.json",
+          "sha256": "e740bfe139fb23498fb9b8f62855d6da4a1d0b9a99d761964b52912efa34586e",
+          "size_bytes": 551
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665
+    },
+    "chat-hq": {
+      "source_checkpoint": "cortico_hipp_qq_hq_3ep_best_fp16.pt",
+      "source_sha256": "dce078e9491e6101b26d87435b7dbb98ddcffc34542e8f920417e2b4a0515268",
+      "status": "default",
+      "description": "原 HQ 主权重；不代表成熟助手",
+      "files": [
+        {
+          "path": "variants/chat-hq/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "af5fa043d9854d50c78204401a193a166b7a66fff023213b838187c81d244c5e",
+          "size_bytes": 155539714
+        },
+        {
+          "path": "variants/chat-hq/config.json",
+          "local_path": "config.json",
+          "sha256": "e9d041a66a2382f28b70a5c19e318e6015fa9ac70bf2941932998e2cb047fcec",
+          "size_bytes": 563
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665
+    },
+    "memory-v1-latest": {
+      "source_checkpoint": "hippocampal_incremental_continuation_20261130/latest.pt",
+      "source_sha256": "3231ef69fa921f20287bda5495fdbd2bdac9c784ea6ed44fba36a7052fbd0558",
+      "status": "experimental",
+      "description": "记忆 v1，第 3600 步；存在回放采样缺陷",
+      "files": [
+        {
+          "path": "variants/memory-v1-latest/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "eae64e109ba1e787aa9824265a9eb0b01faef456b69a23688feee0747bb14086",
+          "size_bytes": 155539714
+        },
+        {
+          "path": "variants/memory-v1-latest/config.json",
+          "local_path": "config.json",
+          "sha256": "a385693e5bc5c905eb783005731761b380b9916b1b3a53c182f7afc53afcdefa",
+          "size_bytes": 523
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665
+    },
+    "memory-v2-best": {
+      "source_checkpoint": "hippocampal_incremental_continuation_v2_20261130/best.pt",
+      "source_sha256": "2138c5a658af59e2bebbce460b792ced4691f46b9ed66c37c44d575fb4fecbeb",
+      "status": "experimental",
+      "description": "记忆 v2，第 600 步，历史小样本指标选出",
+      "files": [
+        {
+          "path": "variants/memory-v2-best/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "27325c27418399d0966d9ce9cd3b7f9d56548595059822e54701da5c919d5aba",
+          "size_bytes": 155539714
+        },
+        {
+          "path": "variants/memory-v2-best/config.json",
+          "local_path": "config.json",
+          "sha256": "18e65726590cb40c7c2284ae09514b9846b404653c601f360dda3566d4bcdaee",
+          "size_bytes": 520
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665
+    },
+    "memory-v2-latest": {
+      "source_checkpoint": "hippocampal_incremental_continuation_v2_20261130/latest.pt",
+      "source_sha256": "d812b6193117a19ce40db8363c863192bbc4f92620938dcaf4d1ad5c56105581",
+      "status": "experimental",
+      "description": "记忆 v2，第 3600 步；未替换主权重",
+      "files": [
+        {
+          "path": "variants/memory-v2-latest/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "3b1a9045a84436dce9e73780b99446219e61e5a21b55e46b3236d138d0f72c3f",
+          "size_bytes": 155539714
+        },
+        {
+          "path": "variants/memory-v2-latest/config.json",
+          "local_path": "config.json",
+          "sha256": "370cab2fcb8bb477c7932cc0992d5ebde4750304b5f4539cc013730406f2b10f",
+          "size_bytes": 523
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665
+    }
+  }
+}

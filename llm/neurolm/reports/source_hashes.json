@@ -1,0 +1,17 @@
+{
+  "finetune_qq_hq_3epoch.py": "90c4b5d328ca438994939bd84b3c45f954e0ea16069f8b4f8abd025eed180d6a",
+  "finetune_qq_80k_alignment.py": "b192d4bd2144c6dac3c923874ea23787c6a7f67af14dd13090ea9355d9ecb553",
+  "train_hippocampal_incremental_20261130.py": "60e5af2a994a6ceb494b2d41c21f2c2c6906e447f21dccacefdf72934854b4ce",
+  "sft_compare_mode1_mode2.py": "74bd5cca94147b4bceaf2221c6430bae89fc5fcc144392dc329d88113c6c9c2c",
+  "train_hippocampal_incremental_v2_20261130.py": "1d7231435d134ecbaaa7ef388116f14619848873014181798d5c362e8992fb90",
+  "train_spatial_neurogenesis_lm.py": "3d907c245373cecad3b451bfb3b05134a42dcb81976d14c4a947d11d544e71a3",
+  "train_full_human_scale.py": "34b3dde224776d3548558ce3f529015ba11b8358dc607aac30f8da15ddb71b48",
+  "train_sim_connectome_minimind.py": "90693736f10b736a5d4a0e65436603855328c43d5a379c5d5c1fcf6405fc5c5f",
+  "train_hippocampal_neurogenesis.py": "a8d7724dbcc8b9c75650deb4010528ad24d0aca42ce739d7d5bc742618b4ea20",
+  "chat_and_tick_analysis.py": "4c984b8a800ed671ad013ae2d1d11a3bbc1897f30ac0bc8112c0b6bdd1b79836",
+  "continue_epoch2_epoch3.py": "9e4b7c3d59dcc294e26f7793b7ee05d3538af1a0d84d94860356e5e280ede254",
+  "train_long_memory_and_qq_groupchat.py": "de58bb1263da0f87d08f889316df9b5072e067132d34d27bf187dede36de80cd",
+  "verify_memory.py": "4e3470b4167ea536b43c14ee17db96cb7fc563564a73eb8bfbd783d2e042d904",
+  "phase0_kernel_and_capacity_stress.py": "0fed12dd99a153ee7f4442b47aba486a45c7c1bbed8ea190c01b37d8e5d924df",
+  "continue_spatial_neurogenesis.py": "9685c2c47ea48d881a304ce71d8fb793a8aa72b1f9e61c7df38f7af88dd99201"
+}
