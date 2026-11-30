@@ -56,14 +56,14 @@ python -m neurolm.chat --model weights/chat-hq --device cuda --prompt '你好'
 CPU 运行时去掉安装选项 `[cuda]`，推理使用 `--device cpu`，速度较慢。
 引擎的 ROCm 支持不代表 NeuroLM 的 Triton 训练已在 ROCm 上验证。
 
-[Hugging Face 模型库](https://huggingface.co/zxcAsD01/NeuroLM)提供 **13 份阶段快照**。
-默认使用 `chat-hq`；`memory-v2-best`、`memory-v2-latest` 是记忆实验权重，未替换主模型。
+[Hugging Face 模型库](https://huggingface.co/zxcAsD01/NeuroLM)提供 **14 份阶段快照**。
+默认使用 `chat-hq`；新增 `memory-v3.1-best` 及历史 v1/v2 是记忆实验权重，未替换主模型。
 下载脚本固定权重提交版本并校验 SHA256；用 `--list` 查看可用版本，详见[权重清单](llm/neurolm/src/neurolm/assets/weights.json)。
 
 ### 当前结果与边界
 
 旧记忆 v1/v2 续训改善了部分记忆诊断，但通用语言和 HQ 回复的 PPL 退化，不能视为整体能力提升。
-已发布权重的原训练在独立的 1,024-token 样本间重置状态；新增 [Memory v3 研究续训](llm/neurolm/docs/MEMORY_V3.md)已支持长样本内的跨块状态与梯度续接，尚未替换默认权重。
+原 HQ 与 v1/v2 权重的训练在独立的 1,024-token 样本间重置状态；新增 [Memory v3 研究续训](llm/neurolm/docs/MEMORY_V3.md)已支持长样本内的跨块状态与梯度续接，v3.1 已作为独立实验变体发布。
 新一轮 v3.1 的 1,200 步实验保住了同口径语言 PPL，并出现部分海马状态依赖的物品回忆；精确数字问答和可靠 16K/32K 记忆仍未解决。
 “皮层”“海马”是生物启发命名，现有证据不支持人脑等价、自发思考或可靠长程精确记忆。
 该模型尚未集成仿真引擎的任意断裂重连机制；3D 迁移目前只更新坐标元数据。

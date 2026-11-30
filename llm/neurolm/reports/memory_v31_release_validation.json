@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-30",
+  "variant": "memory-v3.1-best",
+  "training_step": 1200,
+  "hf_repo_id": "zxcAsD01/NeuroLM",
+  "hf_weights_revision": "0f6bea9f946099612278b47ded64b76ffccb404d",
+  "inference_code_revision": "4bb147eb4bad73e7d1b1c21db1d5912ca2b4570a",
+  "source_checkpoint_sha256": "5f581a6d3f4bfb46d7c8ad5c6a2087546f59ce26a3b9a88dbfbc465746edcdc4",
+  "parameter_count": 77721665,
+  "tensor_count": 228,
+  "original_tensor_values_and_dtypes_preserved": true,
+  "all_exported_tensors_finite": true,
+  "storage_dtypes": [
+    "bfloat16",
+    "float32"
+  ],
+  "hippocampus_dtype": "float32",
+  "default_variant_unchanged": "chat-hq",
+  "cpu_tests_passed": 18,
+  "cpu_cuda_tests_skipped": 2,
+  "cuda_tests_passed": 20,
+  "downloaded_from_pinned_hf_revision_and_sha256_verified": true,
+  "strict_cpu_load_matches_source_values": true,
+  "gpu_qa_and_language_metrics_match_research_checkpoint": true,
+  "evaluation_lengths": [
+    256,
+    1024,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "evaluation_cases_per_length": 96,
+  "counterfactual_pairs_per_length": 48,
+  "pt512_ppl": 35.17738874246325,
+  "hq_reply_ppl_128_samples": 111.38875277790018,
+  "contains_optimizer_rng_or_session_state": false,
+  "limitations": "Partial item recall only; exact numerical QA and reliable 16K/32K recall remain unsolved.",
+  "files": [
+    {
+      "path": "variants/memory-v3.1-best/model.safetensors",
+      "local_path": "model.safetensors",
+      "sha256": "74568f5e7b322da8f61147748ba3ba2825c4777c8b46ce6f4b3f9fcf49783cd1",
+      "size_bytes": 176712194
+    },
+    {
+      "path": "variants/memory-v3.1-best/config.json",
+      "local_path": "config.json",
+      "sha256": "db153ae90e6a3b0377e4a76b06c8b9be8b968ecf89d41ead423ebc2cf442acc3",
+      "size_bytes": 1065
+    },
+    {
+      "path": "tokenizer.json",
+      "local_path": "tokenizer.json",
+      "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+      "size_bytes": 1329538
+    },
+    {
+      "path": "LICENSE",
+      "local_path": "LICENSE",
+      "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+      "size_bytes": 1067
+    }
+  ]
+}

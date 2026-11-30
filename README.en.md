@@ -54,14 +54,14 @@ Omit `--prompt` for an incremental conversation; `/reset` clears internal state 
 For the slower CPU path, omit `[cuda]` during installation and use `--device cpu` for inference.
 Engine ROCm support does not establish ROCm validation for NeuroLM's Triton training path.
 
-The [Hugging Face model repository](https://huggingface.co/zxcAsD01/NeuroLM) contains **13 stage snapshots**.
-Use `chat-hq` by default; `memory-v2-best` and `memory-v2-latest` are experimental memory checkpoints and have not replaced it.
+The [Hugging Face model repository](https://huggingface.co/zxcAsD01/NeuroLM) contains **14 stage snapshots**.
+Use `chat-hq` by default; the new `memory-v3.1-best` and earlier v1/v2 releases are experimental memory checkpoints and have not replaced it.
 The downloader pins the weights commit and verifies SHA256. Use `--list` to see variants; see the [weight manifest](llm/neurolm/src/neurolm/assets/weights.json).
 
 ### Current evidence and limits
 
 Earlier memory-v1/v2 continuation training improved some memory diagnostics but worsened general-language and HQ-response perplexity, so it is not an overall capability improvement.
-The published weights were trained with state reset between independent 1,024-token samples. The new [Memory v3 research route](llm/neurolm/docs/MEMORY_V3.md) carries states and gradients across chunks within a long sample; it has not replaced the default weights.
+The original HQ and v1/v2 weights were trained with state reset between independent 1,024-token samples. The new [Memory v3 research route](llm/neurolm/docs/MEMORY_V3.md) carries states and gradients across chunks within a long sample; v3.1 is now available as a separate experimental variant.
 A new 1,200-step v3.1 experiment preserved language perplexity under its fixed protocol and showed partial item recall dependent on hippocampal state. Exact numerical QA and reliable 16K/32K memory remain unsolved.
 The cortex and hippocampus names describe biological inspiration. Current evidence does not establish brain equivalence, spontaneous thought or reliable exact long-term recall.
 The model does not yet integrate the engine's arbitrary structural rewiring; 3D migration currently updates coordinate metadata only.

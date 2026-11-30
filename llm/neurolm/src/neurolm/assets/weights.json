@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "repo_id": "zxcAsD01/NeuroLM",
-  "revision": "0f7fa8ae65dcdc73b3c68f30a1e1c956e71386f6",
+  "revision": "0f6bea9f946099612278b47ded64b76ffccb404d",
   "default_variant": "chat-hq",
   "variants": {
     "cortex-initial": {
@@ -432,6 +432,40 @@
         }
       ],
       "parameter_count": 77721665
+    },
+    "memory-v3.1-best": {
+      "source_checkpoint": "run02_checksum/best_model.pt",
+      "source_sha256": "5f581a6d3f4bfb46d7c8ad5c6a2087546f59ce26a3b9a88dbfbc465746edcdc4",
+      "status": "experimental",
+      "description": "Memory v3.1 第1200步；跨块训练，精确数字与16K/32K记忆仍不可靠",
+      "files": [
+        {
+          "path": "variants/memory-v3.1-best/model.safetensors",
+          "local_path": "model.safetensors",
+          "sha256": "74568f5e7b322da8f61147748ba3ba2825c4777c8b46ce6f4b3f9fcf49783cd1",
+          "size_bytes": 176712194
+        },
+        {
+          "path": "variants/memory-v3.1-best/config.json",
+          "local_path": "config.json",
+          "sha256": "db153ae90e6a3b0377e4a76b06c8b9be8b968ecf89d41ead423ebc2cf442acc3",
+          "size_bytes": 1065
+        },
+        {
+          "path": "tokenizer.json",
+          "local_path": "tokenizer.json",
+          "sha256": "91714b9fa282d829377b19424d437d2673e34010282d0c733ce7ce7c9881716d",
+          "size_bytes": 1329538
+        },
+        {
+          "path": "LICENSE",
+          "local_path": "LICENSE",
+          "sha256": "bf74d1b992384d4a5f617203d8c699c1e09c6bf14c5ab63f7ec2290824515fb7",
+          "size_bytes": 1067
+        }
+      ],
+      "parameter_count": 77721665,
+      "training_step": 1200
     }
   }
 }

@@ -159,6 +159,15 @@ v3.1 各长度都没有一组改值配对的两个完整答案同时正确，短
 下一轮优先做三个受控对照，再决定是否扩大训练：单事实近距离数字复述以区分编码/读出失败；固定事实、只增加干扰距离以量化覆盖；最后单独比较键去相关与选择性写门。
 这些是待验证的实验设计，不是已完成的能力提升；本轮未继续叠加更长训练，也未更新 Hugging Face 默认权重。
 
+第 1,200 步已发布为独立的 `memory-v3.1-best`，保留原混合精度，不替换 `chat-hq`：
+
+~~~bash
+python llm/neurolm/scripts/download_weights.py --variant memory-v3.1-best
+python -m neurolm.chat --model weights/memory-v3.1-best --device cuda --prompt '你好'
+~~~
+
+先更新代码与安装包，以支持 FP32 海马参数；下载器固定提交并校验 SHA256。详见 [发布验证](../reports/memory_v31_release_validation.json)。
+
 ## 训练与资源控制
 
 准备 [训练文档](TRAINING.md) 中的 token 缓存和已授权的 HQ 训练/验证对，先下载原 HQ 权重：

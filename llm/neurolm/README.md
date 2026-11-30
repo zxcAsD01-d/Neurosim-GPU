@@ -78,20 +78,33 @@ flowchart LR
 
 ## 权重选择
 
-[完整清单、大小和 SHA256](src/neurolm/assets/weights.json)包含 13 份正式阶段快照。
+[完整清单、大小和 SHA256](src/neurolm/assets/weights.json)包含 14 份阶段快照。
 不发布 smoke 测试快照，不把历史所有阶段混称为“最佳模型”。
 
 | 名称 | 定位 |
 |---|---|
 | `chat-hq` | **默认**；原 HQ 回复对齐主权重 |
 | `language-base` | 12 带皮层 + 4 海马，回复对齐前基线 |
+| `memory-v3.1-best` | 实验；1,200 步，跨块状态与梯度续接；精确数字及可靠 16K/32K 记忆仍未解决 |
 | `memory-v2-best` | 实验；600 步，按旧小样本指标选出 |
 | `memory-v2-latest` | 实验；3,600 步，未替换主模型 |
 | `memory-v1-latest` | 历史实验；回放采样存在已知缺陷 |
 | `cortex-*`、`sft-*`、`qq-aligned`、`cortico-hippocampal` | 历史基线，架构规模可能不同 |
 
-下载全部阶段使用 `--all`，需要约 1.7 GiB 磁盘空间，缓存和副本会额外占用空间。
+下载全部阶段使用 `--all`，需要约 1.9 GiB 磁盘空间，缓存和副本会额外占用空间。
 所有公开快照只含模型权重和配置，**不含优化器、RNG 或运行中的记忆状态**，不能用于精确恢复原训练轨迹。
+
+下载新的 v3.1 实验权重前先更新代码；此变体保留 BF16/FP32 混合张量和 FP32 海马参数，模型文件约 168.5 MiB：
+
+~~~bash
+git pull --ff-only
+python -m pip install -e './llm/neurolm[cuda]'
+python llm/neurolm/scripts/download_weights.py --variant memory-v3.1-best
+python -m neurolm.chat --model weights/memory-v3.1-best --device cuda --prompt '你好'
+~~~
+
+CPU 去掉 `[cuda]` 并使用 `--device cpu`。CUDA CLI 已启用 BF16 autocast；直接调用底层推理 API 时也应置于相同的 autocast 上下文。
+导出、下载校验和加载复核见 [v3.1 发布验证](reports/memory_v31_release_validation.json)。
 
 ## 评测结果与限制
 
