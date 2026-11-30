@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert a historical local snapshot to the public Safetensors format."""
+"""Convert legacy, training or state-only snapshots to lossless Safetensors."""
 import argparse
 from pathlib import Path
 

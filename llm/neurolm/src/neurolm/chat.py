@@ -16,23 +16,25 @@ def consume(model, tokenizer: Tokenizer, text: str, state) -> torch.Tensor:
     if not ids:
         raise ValueError("Input text produced no tokens")
     device = model.neocortex.in_embed.weight.device
-    for token in ids:
-        logits = step(model, torch.tensor([token], device=device), state)
+    with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+        for token in ids:
+            logits = step(model, torch.tensor([token], device=device), state)
     return logits
 
 
 def generate(model, tokenizer: Tokenizer, logits: torch.Tensor, state,
              max_new_tokens: int, temperature: float) -> str:
     ids = []
-    for _ in range(max_new_tokens):
-        if temperature == 0:
-            token = logits.argmax(-1)
-        else:
-            token = torch.multinomial(torch.softmax(logits / temperature, dim=-1), 1).squeeze(-1)
-        logits = step(model, token, state)
-        if token.item() == tokenizer.token_to_id("<eos>"):
-            break
-        ids.append(token.item())
+    with torch.autocast(logits.device.type, dtype=torch.bfloat16, enabled=logits.is_cuda):
+        for _ in range(max_new_tokens):
+            if temperature == 0:
+                token = logits.argmax(-1)
+            else:
+                token = torch.multinomial(torch.softmax(logits / temperature, dim=-1), 1).squeeze(-1)
+            logits = step(model, token, state)
+            if token.item() == tokenizer.token_to_id("<eos>"):
+                break
+            ids.append(token.item())
     return tokenizer.decode(ids)
 
 

@@ -5,15 +5,26 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import torch
 from torch.nn import functional as F
+from safetensors.torch import load_file
 
 from neurolm.checkpoint import export_checkpoint, keep_dynamics_fp32, load_model
+from neurolm.chat import consume, generate
 from neurolm.download import checked_relative_path, download_variant, sha256_file, verify_file
 from neurolm.model import CorticoHippocampalLM, HippocampalUnit, SpatialCorticalBand, SpatialNeurogenesisLM, ca3_chunkwise_ltp
 from neurolm.streaming import init_state, step
+
+
+def mixed_precision_model():
+    model = CorticoHippocampalLM(SpatialNeurogenesisLM(32, 16, 1, 8))
+    model.hippocampus.append(HippocampalUnit(16))
+    model.bfloat16()
+    keep_dynamics_fp32(model)
+    model.hippocampus.float()
+    return model.eval()
 
 
 class EquationTests(unittest.TestCase):
@@ -70,6 +81,60 @@ class EquationTests(unittest.TestCase):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_mixed_precision_state_and_training_exports_are_lossless(self):
+        model = mixed_precision_model()
+        tensors = model.state_dict()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, payload in (("state", tensors), ("training", {
+                "model": tensors, "step": 1200, "optimizer": {"private": "PRIVATE_TEST_SENTINEL"},
+            })):
+                with self.subTest(format=name):
+                    source, target = root / (name + ".pt"), root / name
+                    torch.save(payload, source)
+                    config = export_checkpoint(source, target, "memory-v3.1-best")
+                    self.assertEqual(config["hippocampus_dtype"], "float32")
+                    self.assertEqual(config["tensor_dtypes"], ["bfloat16", "float32"])
+                    self.assertNotIn("PRIVATE_TEST_SENTINEL", (target / "config.json").read_text())
+                    stored = load_file(str(target / "model.safetensors"))
+                    loaded = load_model(target)
+                    for key, expected in tensors.items():
+                        self.assertEqual(stored[key].dtype, expected.dtype)
+                        torch.testing.assert_close(stored[key], expected, rtol=0, atol=0)
+                        torch.testing.assert_close(loaded.state_dict()[key], expected.float(), rtol=0, atol=0)
+
+    def test_invalid_export_and_precision_override_fail_explicitly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "invalid.pt"
+            torch.save({"optimizer": {}}, source)
+            with self.assertRaisesRegex(ValueError, "tensor state dictionary"):
+                export_checkpoint(source, root / "invalid", "invalid")
+            torch.save(mixed_precision_model().state_dict(), source)
+            config = export_checkpoint(source, root / "valid", "valid")
+            config["hippocampus_dtype"] = "invalid"
+            (root / "valid/config.json").write_text(json.dumps(config))
+            with self.assertRaisesRegex(ValueError, "hippocampus_dtype"):
+                load_model(root / "valid")
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA required")
+    def test_mixed_precision_cuda_load_and_chat(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            torch.save(mixed_precision_model().state_dict(), root / "source.pt")
+            export_checkpoint(root / "source.pt", root / "export", "mixed-test")
+            model = load_model(root / "export", "cuda")
+            self.assertEqual(model.neocortex.in_embed.weight.dtype, torch.bfloat16)
+            self.assertTrue(all(p.dtype == torch.float32 for p in model.hippocampus.parameters()))
+            tok = Mock()
+            tok.encode.return_value.ids = [3, 4]
+            tok.token_to_id.return_value = 0
+            tok.decode.side_effect = lambda ids: str(ids)
+            state = init_state(model)
+            logits = consume(model, tok, "test", state)
+            self.assertTrue(bool(logits.isfinite().all()))
+            self.assertIsInstance(generate(model, tok, logits, state, 2, 0), str)
+
     def test_export_strips_text_and_preserves_tensor_values(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
