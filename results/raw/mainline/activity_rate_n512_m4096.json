@@ -1,0 +1,1491 @@
+{
+  "environment": {
+    "torch": "2.12.0+cu130",
+    "cuda_runtime": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "neurons": 512,
+    "candidate_edges": 4096,
+    "actual_edges": 4068,
+    "batch": 1
+  },
+  "protocol": {
+    "seed": 23,
+    "calibration_steps": 64,
+    "steps": 64,
+    "warmup": 16,
+    "repeats": 7,
+    "threshold_calibration": "binary search against reference PELS matrix active-edge fraction",
+    "calibration_method": "12-step bisection; select the closest measured probe and record its activity",
+    "calibration_note": "threshold changes emitted history; sampled probe monotonicity is reported but does not establish global monotonicity",
+    "timing_pair_order": "balanced randomized matrix-first/PELS-first order per target rate",
+    "speed_reference": "native fused matrix path on the same graph and inputs",
+    "error_reference": "exact reference matrix path on the same graph and inputs",
+    "error_metrics": "trajectory maxima over the measured ticks; not a formal bound"
+  },
+  "source_sha256": {
+    "benchmarks/activity_rate_sweep.py": "b42fd9f3f7483ef443e433641cb5756542eba65c594ea11cc80c12429b6db0f2",
+    "src/neurosim_gpu/compartmental.py": "f938b30e286a0347133ece12f6cfc949d819463153f4c31e9775cffc92b92b16",
+    "src/neurosim_gpu/native_compartmental.py": "29f074c6f6c78dbe6716f4a982498f9115369ad3e028519a870c67682f2405e8",
+    "src/neurosim_gpu/runtime.py": "ac11b00b1a3b7f972bf2159ffd54317f02837453ab406c4f70b4b4dae5181e89",
+    "csrc/compartmental.cu": "7622244fb5b143e7de85b926370f47bbe59a62e4e225ea3f9d6a9d70a6f2dcce"
+  },
+  "thresholds": {
+    "0.05": 0.046630859375,
+    "0.2": 0.01513671875,
+    "1.0": 0.0
+  },
+  "summary": {
+    "0.05": {
+      "theta": 0.046630859375,
+      "calibration_active_edge_fraction": 0.05007067354965585,
+      "calibration_abs_target_error": 7.067354965584888e-05,
+      "sampled_activity_nonincreasing_with_threshold": true,
+      "actual_active_edge_fraction_mean": 0.05007067354965585,
+      "speedup_median": 0.6565055388770822,
+      "pels_ms_per_tick_median": 0.023429499939084053,
+      "matrix_ms_per_tick_median": 0.01439450029283762,
+      "max_state_rmse": 0.002301787957549095,
+      "max_state_abs": 0.009722001850605011
+    },
+    "0.2": {
+      "theta": 0.01513671875,
+      "calibration_active_edge_fraction": 0.199045907079646,
+      "calibration_abs_target_error": 0.000954092920354005,
+      "sampled_activity_nonincreasing_with_threshold": true,
+      "actual_active_edge_fraction_mean": 0.199045907079646,
+      "speedup_median": 0.6481338150535824,
+      "pels_ms_per_tick_median": 0.02138499915599823,
+      "matrix_ms_per_tick_median": 0.014221999794244766,
+      "max_state_rmse": 0.000649910478387028,
+      "max_state_abs": 0.002689257264137268
+    },
+    "1.0": {
+      "theta": 0.0,
+      "calibration_active_edge_fraction": 1.0,
+      "calibration_abs_target_error": 0.0,
+      "sampled_activity_nonincreasing_with_threshold": true,
+      "actual_active_edge_fraction_mean": 1.0,
+      "speedup_median": 0.65882708057489,
+      "pels_ms_per_tick_median": 0.0230880007147789,
+      "matrix_ms_per_tick_median": 0.015211000107228756,
+      "max_state_rmse": 8.165686793404348e-09,
+      "max_state_abs": 5.960464477539063e-08
+    }
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.01653599925339222,
+      "native_pels_ms_per_tick": 0.025555500760674477,
+      "native_pels_speedup_vs_native_matrix": 0.6470622277470015
+    },
+    {
+      "repeat": 0,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.015236499719321728,
+      "native_pels_ms_per_tick": 0.023732999339699745,
+      "native_pels_speedup_vs_native_matrix": 0.6419963823887458
+    },
+    {
+      "repeat": 0,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.01439450029283762,
+      "native_pels_ms_per_tick": 0.021232999861240387,
+      "native_pels_speedup_vs_native_matrix": 0.6779305979798901
+    },
+    {
+      "repeat": 1,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.013855000026524067,
+      "native_pels_ms_per_tick": 0.09484750032424927,
+      "native_pels_speedup_vs_native_matrix": 0.14607659642224452
+    },
+    {
+      "repeat": 1,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.015204000286757946,
+      "native_pels_ms_per_tick": 0.02218249998986721,
+      "native_pels_speedup_vs_native_matrix": 0.6854051749668889
+    },
+    {
+      "repeat": 1,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.01378449983894825,
+      "native_pels_ms_per_tick": 0.020367000252008438,
+      "native_pels_speedup_vs_native_matrix": 0.6768056006474948
+    },
+    {
+      "repeat": 2,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.014812500216066837,
+      "native_pels_ms_per_tick": 0.02023099921643734,
+      "native_pels_speedup_vs_native_matrix": 0.7321684933896856
+    },
+    {
+      "repeat": 2,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.014332500286400318,
+      "native_pels_ms_per_tick": 0.02183149941265583,
+      "native_pels_speedup_vs_native_matrix": 0.6565055388770822
+    },
+    {
+      "repeat": 2,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.01501999981701374,
+      "native_pels_ms_per_tick": 0.0954974964261055,
+      "native_pels_speedup_vs_native_matrix": 0.15728160820044101
+    },
+    {
+      "repeat": 3,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.013712000101804733,
+      "native_pels_ms_per_tick": 0.02389949932694435,
+      "native_pels_speedup_vs_native_matrix": 0.5737358726316828
+    },
+    {
+      "repeat": 3,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.014248499646782875,
+      "native_pels_ms_per_tick": 0.09291350096464157,
+      "native_pels_speedup_vs_native_matrix": 0.1533523061649046
+    },
+    {
+      "repeat": 3,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.01351349987089634,
+      "native_pels_ms_per_tick": 0.02138499915599823,
+      "native_pels_speedup_vs_native_matrix": 0.6319149125196935
+    },
+    {
+      "repeat": 4,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.018561499193310738,
+      "native_pels_ms_per_tick": 0.023429499939084053,
+      "native_pels_speedup_vs_native_matrix": 0.7922277147002726
+    },
+    {
+      "repeat": 4,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.013760499656200409,
+      "native_pels_ms_per_tick": 0.020806999877095222,
+      "native_pels_speedup_vs_native_matrix": 0.6613399210593668
+    },
+    {
+      "repeat": 4,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.015211000107228756,
+      "native_pels_ms_per_tick": 0.0230880007147789,
+      "native_pels_speedup_vs_native_matrix": 0.65882708057489
+    },
+    {
+      "repeat": 5,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.08775349706411362,
+      "native_pels_ms_per_tick": 0.023845000192523003,
+      "native_pels_speedup_vs_native_matrix": 3.680163403463934
+    },
+    {
+      "repeat": 5,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.014221999794244766,
+      "native_pels_ms_per_tick": 0.021942999213933945,
+      "native_pels_speedup_vs_native_matrix": 0.6481338150535824
+    },
+    {
+      "repeat": 5,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.01616949960589409,
+      "native_pels_ms_per_tick": 0.021729499101638794,
+      "native_pels_speedup_vs_native_matrix": 0.7441266607325807
+    },
+    {
+      "repeat": 6,
+      "target_active_edge_fraction": 0.05,
+      "theta": 0.046630859375,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.05007067354965585,
+        "selected_calibration_abs_target_error": 7.067354965584888e-05,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0390625,
+            "active_edge_fraction": 0.06740105703048181
+          },
+          {
+            "theta": 0.04296875,
+            "active_edge_fraction": 0.05767192109144543
+          },
+          {
+            "theta": 0.044921875,
+            "active_edge_fraction": 0.053542895771878075
+          },
+          {
+            "theta": 0.0458984375,
+            "active_edge_fraction": 0.050861910029498525
+          },
+          {
+            "theta": 0.04638671875,
+            "active_edge_fraction": 0.05059688421828908
+          },
+          {
+            "theta": 0.046630859375,
+            "active_edge_fraction": 0.05007067354965585
+          },
+          {
+            "theta": 0.046875,
+            "active_edge_fraction": 0.049145003687315635
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.05007067354965585,
+        "active_neuron_fraction": 0.050567626953125
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0017781988717615604,
+        "state_rmse": 0.002301787957549095,
+        "state_max_abs": 0.009722001850605011,
+        "dendritic_state_mae": 0.0024665645323693752,
+        "dendritic_state_rmse": 0.0032008858397603035,
+        "dendritic_state_max_abs": 0.012825941666960716,
+        "adaptation_state_mae": 0.000892712501809001,
+        "adaptation_state_rmse": 0.0011544190347194672,
+        "adaptation_state_max_abs": 0.004585035145282745
+      },
+      "timing_order": [
+        "pels",
+        "matrix"
+      ],
+      "native_matrix_ms_per_tick": 0.014673500321805477,
+      "native_pels_ms_per_tick": 0.022552499547600746,
+      "native_pels_speedup_vs_native_matrix": 0.6506374289392912
+    },
+    {
+      "repeat": 6,
+      "target_active_edge_fraction": 1.0,
+      "theta": 0.0,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 1.0,
+        "selected_calibration_abs_target_error": 0.0,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0,
+            "active_edge_fraction": 1.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 1.0,
+        "active_neuron_fraction": 1.0
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 3.157765604555607e-09,
+        "state_rmse": 8.165686793404348e-09,
+        "state_max_abs": 5.960464477539063e-08,
+        "dendritic_state_mae": 3.970853867940605e-09,
+        "dendritic_state_rmse": 7.412183311572562e-09,
+        "dendritic_state_max_abs": 4.470348358154297e-08,
+        "adaptation_state_mae": 1.9936123862862587e-09,
+        "adaptation_state_rmse": 6.1513132365575984e-09,
+        "adaptation_state_max_abs": 4.470348358154297e-08
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.016953999176621437,
+      "native_pels_ms_per_tick": 0.02043999917805195,
+      "native_pels_speedup_vs_native_matrix": 0.8294520478663372
+    },
+    {
+      "repeat": 6,
+      "target_active_edge_fraction": 0.2,
+      "theta": 0.01513671875,
+      "calibration": {
+        "selected_calibration_active_edge_fraction": 0.199045907079646,
+        "selected_calibration_abs_target_error": 0.000954092920354005,
+        "sampled_activity_nonincreasing_with_threshold": true,
+        "sampled_thresholds": [
+          {
+            "theta": 0.0078125,
+            "active_edge_fraction": 0.3522845993117011
+          },
+          {
+            "theta": 0.01171875,
+            "active_edge_fraction": 0.2626444198623402
+          },
+          {
+            "theta": 0.013671875,
+            "active_edge_fraction": 0.2194452126352016
+          },
+          {
+            "theta": 0.0146484375,
+            "active_edge_fraction": 0.2051914331366765
+          },
+          {
+            "theta": 0.014892578125,
+            "active_edge_fraction": 0.2017460975909538
+          },
+          {
+            "theta": 0.01513671875,
+            "active_edge_fraction": 0.199045907079646
+          },
+          {
+            "theta": 0.015625,
+            "active_edge_fraction": 0.19411412241887904
+          },
+          {
+            "theta": 0.03125,
+            "active_edge_fraction": 0.09005500245821042
+          },
+          {
+            "theta": 0.0625,
+            "active_edge_fraction": 0.03192600786627335
+          },
+          {
+            "theta": 0.125,
+            "active_edge_fraction": 0.010074821779744347
+          },
+          {
+            "theta": 0.25,
+            "active_edge_fraction": 0.0
+          },
+          {
+            "theta": 0.5,
+            "active_edge_fraction": 0.0
+          }
+        ]
+      },
+      "profile": {
+        "active_edge_fraction": 0.199045907079646,
+        "active_neuron_fraction": 0.199432373046875
+      },
+      "trajectory_error_vs_exact_matrix": {
+        "state_mae": 0.0005041378899477422,
+        "state_rmse": 0.000649910478387028,
+        "state_max_abs": 0.002689257264137268,
+        "dendritic_state_mae": 0.0006880812579765916,
+        "dendritic_state_rmse": 0.0008762433426454663,
+        "dendritic_state_max_abs": 0.0036809220910072327,
+        "adaptation_state_mae": 0.00024168792879208922,
+        "adaptation_state_rmse": 0.0003156905877403915,
+        "adaptation_state_max_abs": 0.0013133510947227478
+      },
+      "timing_order": [
+        "matrix",
+        "pels"
+      ],
+      "native_matrix_ms_per_tick": 0.015766000375151634,
+      "native_pels_ms_per_tick": 0.03382999822497368,
+      "native_pels_speedup_vs_native_matrix": 0.4660360982080395
+    }
+  ]
+}

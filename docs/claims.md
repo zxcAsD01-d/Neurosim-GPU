@@ -19,8 +19,8 @@ falsify it.
 | Runtime/communication checkpoints, deterministic replay | `checkpoint.py`, `continual.py` | `test_checkpoint.py`, `test_continual.py` |
 | Delayed communication, migration, structural plasticity primitives | `communication.py`, `development.py` | `test_communication.py`, `test_development.py` |
 | Device-agnostic performance harness | `benchmarks/performance_suite.py` | `results/performance_cpu.json` |
-| Constrained three-state training API and protocol | `training.py`, `benchmarks/dendritic_training.py` | `tests/test_training.py`, smoke runs under `runs/mainline/` |
-| Calibrated activity-rate study | `benchmarks/activity_rate_sweep.py` | smoke run; full device-isolated sweep pending |
+| Constrained three-state training API and protocol | `training.py`, `benchmarks/dendritic_training.py` | `tests/test_training.py`, three-seed CPU trace study under `results/raw/mainline/` |
+| Calibrated activity-rate study | `benchmarks/activity_rate_sweep.py` | three-scale single-device pilot with sampled threshold-response audit under `results/raw/mainline/`; broad sweep pending |
 | Task-level experiment grid (105 runs) with raw payloads | `experiments/` | `results/raw/`, `results/REPORT.md` |
 
 "Implemented" means the code exists, is tested on CPU, and the CUDA paths have a
@@ -87,7 +87,8 @@ the strong form).
 | K12 | Dopamine-gated online plasticity adapts a cloned controller | **refuted in our testbed** | 129.1 vs 130.3 steps; ablation 193.8/200 without recurrence | a testbed where the plastic synapses carry behaviour |
 | K13 | The 125M-synapse configuration runs end to end | unverified (projection only) | `docs/results.md` | a successful run, or a run that does not fit |
 | K14 | The simulator is faster than existing simulators | unverified | — | a head-to-head benchmark |
-| K15 | Jointly training synapses and compartment parameters can reduce a controlled three-state trace loss | partial (method smoke test) | `benchmarks/dendritic_training.py` | a multi-seed study where joint training fails to improve or destabilizes the trace |
+| K15 | Jointly training synapses and compartment parameters can reduce a controlled three-state trace loss | partial (3-seed synthetic teacher-trace protocols on CPU and CUDA; phase-shifted evaluation) | `benchmarks/dendritic_training.py`, `results/raw/mainline/dendritic_training_heldout_cpu.json`, `results/raw/mainline/dendritic_training_heldout_cuda.json` | a larger, preregistered replication showing no phase-shifted test loss benefit or stability failure |
+| K16 | Native dendritic PELS can outperform the fused matrix path at low-to-moderate activity on a 50K/1M-edge graph | partial (one RTX 5070 Laptop GPU, one random topology seed, 5 repeats) | `docs/research-mainline-2026-12.md`, `results/raw/mainline/activity_rate_n50000_m1m_low_activity.json`, `results/raw/mainline/activity_rate_n50000_m1m_crossover.json` | matched multi-topology/device sweeps fail to reproduce a crossover or show materially worse error/cost |
 
 ### The denominator caveat (K3)
 

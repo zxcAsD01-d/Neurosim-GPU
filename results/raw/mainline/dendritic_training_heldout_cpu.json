@@ -1,0 +1,1674 @@
+{
+  "protocol": {
+    "seeds": [
+      17,
+      23,
+      31
+    ],
+    "device": "cpu",
+    "torch": "2.12.0+cu130",
+    "neurons": 64,
+    "candidate_edges": 512,
+    "actual_edges": 479,
+    "batch": 4,
+    "steps": 32,
+    "epochs": 20,
+    "train_phase": 0.0,
+    "evaluation_phase": 1.7,
+    "evaluation_protocol": "phase-shifted deterministic input schedule; same graph and teacher parameters",
+    "evaluation_phase_shift": 1.7,
+    "evaluation_is_independent_biological_data": false,
+    "objective": "teacher trajectory MSE plus homeostatic and state-smoothness regularizers",
+    "teacher_is_same_model_family": true,
+    "teacher_is_biologically_fitted": false
+  },
+  "source_sha256": {
+    "src/neurosim_gpu/training.py": "8007081f51a7fd610763c95e4033b4c57ede4d74b9d0d27a48a76760c52c3958",
+    "src/neurosim_gpu/compartmental.py": "f938b30e286a0347133ece12f6cfc949d819463153f4c31e9775cffc92b92b16",
+    "src/neurosim_gpu/runtime.py": "ac11b00b1a3b7f972bf2159ffd54317f02837453ab406c4f70b4b4dae5181e89",
+    "benchmarks/dendritic_training.py": "d347b7849826c7b575229bf2f93854152896b8ad21ad591829d22bbd233cc6f7"
+  },
+  "replicates": 3,
+  "runs": [
+    {
+      "name": "synapse_only",
+      "seed": 17,
+      "config": {
+        "train_dynamics": false,
+        "optimizer": "adamw",
+        "learning_rate": 0.02,
+        "target_rate": 0.10633092449711053
+      },
+      "before": {
+        "total": 3.8979539142942795e-05,
+        "task": 3.614243482936371e-05,
+        "homeostatic": 0.00013214404381775718,
+        "adaptation_smoothness": 1.1021858607394789e-05,
+        "dendritic_smoothness": 1.285490332754592e-05,
+        "weight_l1": 0.03587134825004084,
+        "weight_l2": 0.00197303345122588,
+        "mean_rate": 0.1082550757578513
+      },
+      "after": {
+        "total": 2.516940210143413e-05,
+        "task": 2.192832128758376e-05,
+        "homeostatic": 0.00015227104505149272,
+        "adaptation_smoothness": 1.0583960294351614e-05,
+        "dendritic_smoothness": 1.3043808004557434e-05,
+        "weight_l1": 0.03993952301000263,
+        "weight_l2": 0.0024601269854210594,
+        "mean_rate": 0.10519378077686575
+      },
+      "eval_after": {
+        "total": 2.132615117308501e-05,
+        "task": 1.8401870765508705e-05,
+        "homeostatic": 0.00013764160835851215,
+        "adaptation_smoothness": 7.924372810261143e-06,
+        "dendritic_smoothness": 1.3520648489848834e-05,
+        "weight_l1": 0.03993952301000263,
+        "weight_l2": 0.0024601269854210594,
+        "mean_rate": 0.09762247280683006
+      },
+      "phase_shifted_test_minus_train_task_mse": -3.5264505220750563e-06,
+      "history": [
+        {
+          "total": 3.8979539142942795e-05,
+          "task": 3.614243482936371e-05,
+          "homeostatic": 0.00013214404381775718,
+          "adaptation_smoothness": 1.1021858607394789e-05,
+          "dendritic_smoothness": 1.285490332754592e-05,
+          "weight_l1": 0.03587134825004084,
+          "weight_l2": 0.00197303345122588,
+          "mean_rate": 0.1082550757578513
+        },
+        {
+          "total": 7.333235710862287e-05,
+          "task": 6.970292271134563e-05,
+          "homeostatic": 0.0001725027731521962,
+          "adaptation_smoothness": 9.820943032903742e-06,
+          "dendritic_smoothness": 1.1587918268401287e-05,
+          "weight_l1": 0.038411130469978225,
+          "weight_l2": 0.0023229912562284195,
+          "mean_rate": 0.10115133369143028
+        },
+        {
+          "total": 4.040958835627092e-05,
+          "task": 3.6455854739557496e-05,
+          "homeostatic": 0.00018838537320429706,
+          "adaptation_smoothness": 1.0144216518851815e-05,
+          "dendritic_smoothness": 1.2435169485521785e-05,
+          "weight_l1": 0.0385723395628749,
+          "weight_l2": 0.002240814001135115,
+          "mean_rate": 0.1027931165678665
+        },
+        {
+          "total": 4.07317204747635e-05,
+          "task": 3.6545905482672115e-05,
+          "homeostatic": 0.00019944894642003345,
+          "adaptation_smoothness": 1.073712754323116e-05,
+          "dendritic_smoothness": 1.3544574343297476e-05,
+          "weight_l1": 0.03853663747754377,
+          "weight_l2": 0.0021741916541913936,
+          "mean_rate": 0.10607090647556888
+        },
+        {
+          "total": 4.921419870561277e-05,
+          "task": 4.5233721278481866e-05,
+          "homeostatic": 0.00018897637430517303,
+          "adaptation_smoothness": 1.1026293629218813e-05,
+          "dendritic_smoothness": 1.3825514334592544e-05,
+          "weight_l1": 0.038552506818369976,
+          "weight_l2": 0.0021559433062288995,
+          "mean_rate": 0.10781394557299902
+        },
+        {
+          "total": 3.916684995290624e-05,
+          "task": 3.5847553059968764e-05,
+          "homeostatic": 0.00015612848311368624,
+          "adaptation_smoothness": 1.093103224261101e-05,
+          "dendritic_smoothness": 1.322560444008132e-05,
+          "weight_l1": 0.03861522070798137,
+          "weight_l2": 0.002128888603723054,
+          "mean_rate": 0.1074844665723943
+        },
+        {
+          "total": 3.145287390766531e-05,
+          "task": 2.8544447840742775e-05,
+          "homeostatic": 0.00013590134336235367,
+          "adaptation_smoothness": 1.0653746565060169e-05,
+          "dendritic_smoothness": 1.2518772068367729e-05,
+          "weight_l1": 0.03861545226044527,
+          "weight_l2": 0.002126787368302671,
+          "mean_rate": 0.10601897146968951
+        },
+        {
+          "total": 3.375130415180869e-05,
+          "task": 3.0829457936684204e-05,
+          "homeostatic": 0.00013677794535320255,
+          "adaptation_smoothness": 1.040629331066027e-05,
+          "dendritic_smoothness": 1.2136650044515522e-05,
+          "weight_l1": 0.03857447894132095,
+          "weight_l2": 0.0021541124731257657,
+          "mean_rate": 0.10458626834784635
+        },
+        {
+          "total": 3.695732357757181e-05,
+          "task": 3.3827033671423404e-05,
+          "homeostatic": 0.00014724805555610228,
+          "adaptation_smoothness": 1.0290938437240537e-05,
+          "dendritic_smoothness": 1.2125377969793432e-05,
+          "weight_l1": 0.03848442545021217,
+          "weight_l2": 0.002179252080499324,
+          "mean_rate": 0.10383465396352941
+        },
+        {
+          "total": 3.470797961508225e-05,
+          "task": 3.1397973285350403e-05,
+          "homeostatic": 0.00015616084698582986,
+          "adaptation_smoothness": 1.0316611193633548e-05,
+          "dendritic_smoothness": 1.2353172294295001e-05,
+          "weight_l1": 0.038508695113708795,
+          "weight_l2": 0.0021857416607442117,
+          "mean_rate": 0.10388334697946375
+        },
+        {
+          "total": 3.0515577854452068e-05,
+          "task": 2.7073504467722325e-05,
+          "homeostatic": 0.0001626137047373987,
+          "adaptation_smoothness": 1.0440490885292242e-05,
+          "dendritic_smoothness": 1.2712081892016143e-05,
+          "weight_l1": 0.038525633143280114,
+          "weight_l2": 0.002183397366876603,
+          "mean_rate": 0.10450264831823165
+        },
+        {
+          "total": 2.866857941210393e-05,
+          "task": 2.5140274890538432e-05,
+          "homeostatic": 0.00016674988283971084,
+          "adaptation_smoothness": 1.0603087503607174e-05,
+          "dendritic_smoothness": 1.3080568551633631e-05,
+          "weight_l1": 0.0385877732414519,
+          "weight_l2": 0.002187314697704233,
+          "mean_rate": 0.10536696704675824
+        },
+        {
+          "total": 2.9373515230645537e-05,
+          "task": 2.581285572377096e-05,
+          "homeostatic": 0.00016823025992339445,
+          "adaptation_smoothness": 1.073647660136293e-05,
+          "dendritic_smoothness": 1.3334225834722069e-05,
+          "weight_l1": 0.03871275182516544,
+          "weight_l2": 0.0022018413219448366,
+          "mean_rate": 0.10609952348321015
+        },
+        {
+          "total": 2.9651365729204945e-05,
+          "task": 2.6158272211839796e-05,
+          "homeostatic": 0.0001647990711904885,
+          "adaptation_smoothness": 1.0795338666073122e-05,
+          "dendritic_smoothness": 1.3390285548549758e-05,
+          "weight_l1": 0.03875310467116942,
+          "weight_l2": 0.002220727915189885,
+          "mean_rate": 0.10644328886740294
+        },
+        {
+          "total": 2.881935539199578e-05,
+          "task": 2.5447894801807298e-05,
+          "homeostatic": 0.00015874744003703685,
+          "adaptation_smoothness": 1.077076902483028e-05,
+          "dendritic_smoothness": 1.3274875300609624e-05,
+          "weight_l1": 0.038767597530025365,
+          "weight_l2": 0.002242972269639556,
+          "mean_rate": 0.10633081828758921
+        },
+        {
+          "total": 2.7478702126810696e-05,
+          "task": 2.423419588299186e-05,
+          "homeostatic": 0.00015247601677703085,
+          "adaptation_smoothness": 1.0693693583605472e-05,
+          "dendritic_smoothness": 1.3073628097006546e-05,
+          "weight_l1": 0.038876930282563504,
+          "weight_l2": 0.0022680831957134994,
+          "mean_rate": 0.10592239250345128
+        },
+        {
+          "total": 2.6579776599026556e-05,
+          "task": 2.341742892209038e-05,
+          "homeostatic": 0.0001484467845757942,
+          "adaptation_smoothness": 1.060049396370163e-05,
+          "dendritic_smoothness": 1.2887228863042242e-05,
+          "weight_l1": 0.038921239988276596,
+          "weight_l2": 0.002297090146806695,
+          "mean_rate": 0.10540165624282222
+        },
+        {
+          "total": 2.6268370160922947e-05,
+          "task": 2.313759545426905e-05,
+          "homeostatic": 0.00014691199960134926,
+          "adaptation_smoothness": 1.053297610145927e-05,
+          "dendritic_smoothness": 1.2778078551358269e-05,
+          "weight_l1": 0.039134118569455104,
+          "weight_l2": 0.00233145608555258,
+          "mean_rate": 0.1050110471534245
+        },
+        {
+          "total": 2.6249290620285563e-05,
+          "task": 2.3108171547354253e-05,
+          "homeostatic": 0.00014742031025847773,
+          "adaptation_smoothness": 1.0510938981388077e-05,
+          "dendritic_smoothness": 1.2779343300902626e-05,
+          "weight_l1": 0.0393690412650997,
+          "weight_l2": 0.0023706761443361753,
+          "mean_rate": 0.1048612344314678
+        },
+        {
+          "total": 2.5731071912246684e-05,
+          "task": 2.2543045190819922e-05,
+          "homeostatic": 0.00014970593918046252,
+          "adaptation_smoothness": 1.0534359379553407e-05,
+          "dendritic_smoothness": 1.2885340349412e-05,
+          "weight_l1": 0.03966774400142115,
+          "weight_l2": 0.002413764227491703,
+          "mean_rate": 0.10495441348815965
+        }
+      ],
+      "learned_parameter_means": {
+        "alpha": 0.72,
+        "gain": 0.8,
+        "dendrite_decay": 0.7788007830714049,
+        "adaptation_decay": 0.951229424500714,
+        "coupling": 0.5,
+        "adaptation_strength": 0.2
+      },
+      "state_ranges": {
+        "soma": [
+          0.03553726496263976,
+          0.17422050634630165
+        ],
+        "dendrite": [
+          -0.08083987450684757,
+          0.06733619077159435
+        ],
+        "adaptation": [
+          0.0017331728638985528,
+          0.10402519074598399
+        ],
+        "all_finite": true
+      }
+    },
+    {
+      "name": "joint_synapse_and_dynamics",
+      "seed": 17,
+      "config": {
+        "train_dynamics": true,
+        "optimizer": "adamw",
+        "learning_rate": 0.02,
+        "target_rate": 0.10633092449711053
+      },
+      "before": {
+        "total": 3.896374772291282e-05,
+        "task": 3.6126710272868806e-05,
+        "homeostatic": 0.000132139248968662,
+        "adaptation_smoothness": 1.1024600608028521e-05,
+        "dendritic_smoothness": 1.2855226015646751e-05,
+        "weight_l1": 0.03587134825004084,
+        "weight_l2": 0.00197303345122588,
+        "mean_rate": 0.10825437387636638
+      },
+      "after": {
+        "total": 7.2814883638445985e-06,
+        "task": 4.000766911508318e-06,
+        "homeostatic": 0.00015362559801713034,
+        "adaptation_smoothness": 1.1965326042440516e-05,
+        "dendritic_smoothness": 1.3201149335468046e-05,
+        "weight_l1": 0.03900109060482622,
+        "weight_l2": 0.002255048489192856,
+        "mean_rate": 0.10661340565209751
+      },
+      "eval_after": {
+        "total": 8.7244721620579e-06,
+        "task": 6.078481459751981e-06,
+        "homeostatic": 0.0001232801299255796,
+        "adaptation_smoothness": 8.615523862436469e-06,
+        "dendritic_smoothness": 1.4336476055606819e-05,
+        "weight_l1": 0.03900109060482622,
+        "weight_l2": 0.002255048489192856,
+        "mean_rate": 0.09854924594032466
+      },
+      "phase_shifted_test_minus_train_task_mse": 2.077714548243663e-06,
+      "history": [
+        {
+          "total": 3.896374772291282e-05,
+          "task": 3.6126710272868806e-05,
+          "homeostatic": 0.000132139248968662,
+          "adaptation_smoothness": 1.1024600608028521e-05,
+          "dendritic_smoothness": 1.2855226015646751e-05,
+          "weight_l1": 0.03587134825004084,
+          "weight_l2": 0.00197303345122588,
+          "mean_rate": 0.10825437387636638
+        },
+        {
+          "total": 8.200094247047013e-05,
+          "task": 7.799812779500117e-05,
+          "homeostatic": 0.00019106958557709008,
+          "adaptation_smoothness": 9.979315941261413e-06,
+          "dendritic_smoothness": 1.167998373822013e-05,
+          "weight_l1": 0.03841109085781865,
+          "weight_l2": 0.0023229885823444346,
+          "mean_rate": 0.1004813468781592
+        },
+        {
+          "total": 3.3380889133455734e-05,
+          "task": 2.9183854455327763e-05,
+          "homeostatic": 0.00020032351762886764,
+          "adaptation_smoothness": 1.0554636133923621e-05,
+          "dendritic_smoothness": 1.2595471815361764e-05,
+          "weight_l1": 0.0384361054177737,
+          "weight_l2": 0.0022040605134579535,
+          "mean_rate": 0.10325840260431801
+        },
+        {
+          "total": 3.20570592952792e-05,
+          "task": 2.7795427003945942e-05,
+          "homeostatic": 0.00020295311568800108,
+          "adaptation_smoothness": 1.1310257927585082e-05,
+          "dendritic_smoothness": 1.3593125929320028e-05,
+          "weight_l1": 0.0385511705024721,
+          "weight_l2": 0.0021501768650779144,
+          "mean_rate": 0.10734403840495632
+        },
+        {
+          "total": 3.9628581161685013e-05,
+          "task": 3.5766536341478564e-05,
+          "homeostatic": 0.0001827701290927144,
+          "adaptation_smoothness": 1.1670952192000825e-05,
+          "dendritic_smoothness": 1.3653966434199575e-05,
+          "weight_l1": 0.03887551551694515,
+          "weight_l2": 0.0021662884261158333,
+          "mean_rate": 0.10910316778848286
+        },
+        {
+          "total": 2.3960897070481362e-05,
+          "task": 2.0824509891565838e-05,
+          "homeostatic": 0.000146689201020808,
+          "adaptation_smoothness": 1.1595177966831976e-05,
+          "dendritic_smoothness": 1.2982494000097888e-05,
+          "weight_l1": 0.0389703657804265,
+          "weight_l2": 0.002173890883055898,
+          "mean_rate": 0.10820185167591634
+        },
+        {
+          "total": 1.3048481800457096e-05,
+          "task": 1.0201969123996305e-05,
+          "homeostatic": 0.0001324414577235678,
+          "adaptation_smoothness": 1.138366007258895e-05,
+          "dendritic_smoothness": 1.238112989851442e-05,
+          "weight_l1": 0.038834222557425996,
+          "weight_l2": 0.002194127177097427,
+          "mean_rate": 0.10633212214342615
+        },
+        {
+          "total": 1.6442441255727072e-05,
+          "task": 1.3391426729881602e-05,
+          "homeostatic": 0.00014276234730934502,
+          "adaptation_smoothness": 1.126317777043119e-05,
+          "dendritic_smoothness": 1.2180739000268415e-05,
+          "weight_l1": 0.03856929920527902,
+          "weight_l2": 0.002223210695291861,
+          "mean_rate": 0.10490797616565259
+        },
+        {
+          "total": 2.0459630325735643e-05,
+          "task": 1.711919692780796e-05,
+          "homeostatic": 0.00015717522087037417,
+          "adaptation_smoothness": 1.1306348183471053e-05,
+          "dendritic_smoothness": 1.2293579350803448e-05,
+          "weight_l1": 0.03842423692163724,
+          "weight_l2": 0.0022397601931469437,
+          "mean_rate": 0.10450697099260797
+        },
+        {
+          "total": 1.7395985780858623e-05,
+          "task": 1.3937085321506695e-05,
+          "homeostatic": 0.0001629533418263954,
+          "adaptation_smoothness": 1.1476012688738772e-05,
+          "dendritic_smoothness": 1.2542549267985068e-05,
+          "weight_l1": 0.03843282955218225,
+          "weight_l2": 0.002236074959671147,
+          "mean_rate": 0.10498906029170624
+        },
+        {
+          "total": 1.1953660820147121e-05,
+          "task": 8.503942630639218e-06,
+          "homeostatic": 0.0001622996853879622,
+          "adaptation_smoothness": 1.172139899310872e-05,
+          "dendritic_smoothness": 1.2849190399059242e-05,
+          "weight_l1": 0.03864739491951032,
+          "weight_l2": 0.002226453982227708,
+          "mean_rate": 0.10604804011345567
+        },
+        {
+          "total": 1.0383321834276962e-05,
+          "task": 6.955160383178345e-06,
+          "homeostatic": 0.00016102760225516455,
+          "adaptation_smoothness": 1.1962417792678884e-05,
+          "dendritic_smoothness": 1.3149257438000697e-05,
+          "weight_l1": 0.038866119248094674,
+          "weight_l2": 0.002223894087853301,
+          "mean_rate": 0.10717182653064808
+        },
+        {
+          "total": 1.2526535421443683e-05,
+          "task": 9.11386952701836e-06,
+          "homeostatic": 0.00016011562278859867,
+          "adaptation_smoothness": 1.2135231457527278e-05,
+          "dendritic_smoothness": 1.3342084164413957e-05,
+          "weight_l1": 0.03900008765654314,
+          "weight_l2": 0.0022290703256006724,
+          "mean_rate": 0.1079600588470697
+        },
+        {
+          "total": 1.3968631302579585e-05,
+          "task": 1.062972816849031e-05,
+          "homeostatic": 0.00015639844175439885,
+          "adaptation_smoothness": 1.2189783984939242e-05,
+          "dendritic_smoothness": 1.3338924342013741e-05,
+          "weight_l1": 0.03897601734334672,
+          "weight_l2": 0.0022341837441835215,
+          "mean_rate": 0.1081160666241836
+        },
+        {
+          "total": 1.2510026604106561e-05,
+          "task": 9.303555087093485e-06,
+          "homeostatic": 0.00014985186672342448,
+          "adaptation_smoothness": 1.2128093989484223e-05,
+          "dendritic_smoothness": 1.3156505042442248e-05,
+          "weight_l1": 0.03880195607735105,
+          "weight_l2": 0.0022370717437534527,
+          "mean_rate": 0.107640840606666
+        },
+        {
+          "total": 1.0152729521802155e-05,
+          "task": 7.052658429781932e-06,
+          "homeostatic": 0.00014464733545096472,
+          "adaptation_smoothness": 1.2008504514277807e-05,
+          "dendritic_smoothness": 1.292429828970814e-05,
+          "weight_l1": 0.03863562359990539,
+          "weight_l2": 0.002241784640960799,
+          "mean_rate": 0.10685042761401471
+        },
+        {
+          "total": 9.194298507505461e-06,
+          "task": 6.12550810188717e-06,
+          "homeostatic": 0.00014317846904142863,
+          "adaptation_smoothness": 1.1892743815654296e-05,
+          "dendritic_smoothness": 1.2752906227923831e-05,
+          "weight_l1": 0.038572517490383526,
+          "weight_l2": 0.002252905549355705,
+          "mean_rate": 0.1061074774438314
+        },
+        {
+          "total": 9.627417359497647e-06,
+          "task": 6.516503062783824e-06,
+          "homeostatic": 0.0001453167229487583,
+          "adaptation_smoothness": 1.1831265715537986e-05,
+          "dendritic_smoothness": 1.2720363616922545e-05,
+          "weight_l1": 0.03867498965472677,
+          "weight_l2": 0.0022665362498666534,
+          "mean_rate": 0.10570992836265045
+        },
+        {
+          "total": 9.941154040782774e-06,
+          "task": 6.744117857259644e-06,
+          "homeostatic": 0.0001495891720811693,
+          "adaptation_smoothness": 1.183582545038279e-05,
+          "dendritic_smoothness": 1.283155479430638e-05,
+          "weight_l1": 0.038823821244822906,
+          "weight_l2": 0.0022736713424384167,
+          "mean_rate": 0.10573119397937861
+        },
+        {
+          "total": 8.922595054079733e-06,
+          "task": 5.661343477172142e-06,
+          "homeostatic": 0.00015272761305204027,
+          "adaptation_smoothness": 1.1892297062229322e-05,
+          "dendritic_smoothness": 1.301738270010402e-05,
+          "weight_l1": 0.038962990740192036,
+          "weight_l2": 0.002268943174397266,
+          "mean_rate": 0.10610158778089296
+        }
+      ],
+      "learned_parameter_means": {
+        "alpha": 0.6864647789856324,
+        "gain": 0.8217796736914422,
+        "dendrite_decay": 0.7529065708995268,
+        "adaptation_decay": 0.9489321480578331,
+        "coupling": 0.5428240026293598,
+        "adaptation_strength": 0.21665409389135945
+      },
+      "state_ranges": {
+        "soma": [
+          0.0399696110985441,
+          0.1766572855010657
+        ],
+        "dendrite": [
+          -0.08077823724661151,
+          0.06284868693205709
+        ],
+        "adaptation": [
+          0.0020098542209611666,
+          0.10605164041263683
+        ],
+        "all_finite": true
+      }
+    },
+    {
+      "name": "synapse_only",
+      "seed": 23,
+      "config": {
+        "train_dynamics": false,
+        "optimizer": "adamw",
+        "learning_rate": 0.02,
+        "target_rate": 0.10756659464055851
+      },
+      "before": {
+        "total": 4.0151331197216485e-05,
+        "task": 3.7033464236912187e-05,
+        "homeostatic": 0.00014596766608386964,
+        "adaptation_smoothness": 1.127488466950029e-05,
+        "dendritic_smoothness": 1.3285071743027987e-05,
+        "weight_l1": 0.03507712583165066,
+        "weight_l2": 0.0019339433216764147,
+        "mean_rate": 0.10954936563704488
+      },
+      "after": {
+        "total": 2.405023487261415e-05,
+        "task": 2.0459362818979276e-05,
+        "homeostatic": 0.00016929741097126071,
+        "adaptation_smoothness": 1.0877802455838317e-05,
+        "dendritic_smoothness": 1.3721736027860373e-05,
+        "weight_l1": 0.04201135490096742,
+        "weight_l2": 0.0027537129511975835,
+        "mean_rate": 0.10656242388252063
+      },
+      "eval_after": {
+        "total": 2.105346668514954e-05,
+        "task": 1.7863795242999546e-05,
+        "homeostatic": 0.00015059326019401428,
+        "adaptation_smoothness": 8.154571456681888e-06,
+        "dendritic_smoothness": 1.3744678838182434e-05,
+        "weight_l1": 0.04201135490096742,
+        "weight_l2": 0.0027537129511975835,
+        "mean_rate": 0.09896658353580742
+      },
+      "phase_shifted_test_minus_train_task_mse": -2.59556757597973e-06,
+      "history": [
+        {
+          "total": 4.0151331197216485e-05,
+          "task": 3.7033464236912187e-05,
+          "homeostatic": 0.00014596766608386964,
+          "adaptation_smoothness": 1.127488466950029e-05,
+          "dendritic_smoothness": 1.3285071743027987e-05,
+          "weight_l1": 0.03507712583165066,
+          "weight_l2": 0.0019339433216764147,
+          "mean_rate": 0.10954936563704488
+        },
+        {
+          "total": 6.916927861197461e-05,
+          "task": 6.517676806266657e-05,
+          "homeostatic": 0.00019051667088498112,
+          "adaptation_smoothness": 9.953563844028321e-06,
+          "dendritic_smoothness": 1.2037785080394756e-05,
+          "weight_l1": 0.037636798891925845,
+          "weight_l2": 0.0022452567766161825,
+          "mean_rate": 0.10171770834011969
+        },
+        {
+          "total": 4.314191754715302e-05,
+          "task": 3.859242755693704e-05,
+          "homeostatic": 0.0002179769528928926,
+          "adaptation_smoothness": 1.0304853229558348e-05,
+          "dendritic_smoothness": 1.2903912333911199e-05,
+          "weight_l1": 0.03837349429593272,
+          "weight_l2": 0.0022382838392990237,
+          "mean_rate": 0.10343158845973284
+        },
+        {
+          "total": 3.763579851063076e-05,
+          "task": 3.307312729875182e-05,
+          "homeostatic": 0.0002180628307706221,
+          "adaptation_smoothness": 1.0990472554313403e-05,
+          "dendritic_smoothness": 1.3888965972571573e-05,
+          "weight_l1": 0.039167829719081906,
+          "weight_l2": 0.002206504106050543,
+          "mean_rate": 0.10730817895085745
+        },
+        {
+          "total": 4.563894267273778e-05,
+          "task": 4.151261390033567e-05,
+          "homeostatic": 0.00019601539837626995,
+          "adaptation_smoothness": 1.1350912560472683e-05,
+          "dendritic_smoothness": 1.4116415535627475e-05,
+          "weight_l1": 0.039501520819377134,
+          "weight_l2": 0.002192960159384654,
+          "mean_rate": 0.1095402904149128
+        },
+        {
+          "total": 3.884361576993833e-05,
+          "task": 3.5382704123994084e-05,
+          "homeostatic": 0.00016294119094757524,
+          "adaptation_smoothness": 1.1242873560260375e-05,
+          "dendritic_smoothness": 1.3618085287359632e-05,
+          "weight_l1": 0.03929319562303659,
+          "weight_l2": 0.0021568664953334118,
+          "mean_rate": 0.1091241985728984
+        },
+        {
+          "total": 3.132355244055262e-05,
+          "task": 2.817031710472326e-05,
+          "homeostatic": 0.00014788461734005043,
+          "adaptation_smoothness": 1.0905401758639501e-05,
+          "dendritic_smoothness": 1.3021555529732377e-05,
+          "weight_l1": 0.03896452170593348,
+          "weight_l2": 0.0021381193793290135,
+          "mean_rate": 0.10725572328923827
+        },
+        {
+          "total": 3.256721540450405e-05,
+          "task": 2.9263077629367948e-05,
+          "homeostatic": 0.00015564388001215366,
+          "adaptation_smoothness": 1.0605790809045441e-05,
+          "dendritic_smoothness": 1.2721156726232118e-05,
+          "weight_l1": 0.03877158860892242,
+          "weight_l2": 0.0021596483171412296,
+          "mean_rate": 0.10545951718692895
+        },
+        {
+          "total": 3.537743279002979e-05,
+          "task": 3.176118889441622e-05,
+          "homeostatic": 0.00017128642289189946,
+          "adaptation_smoothness": 1.0474932922236122e-05,
+          "dendritic_smoothness": 1.2744625688499982e-05,
+          "weight_l1": 0.03884362934122889,
+          "weight_l2": 0.0022042980110721796,
+          "mean_rate": 0.10457715818806967
+        },
+        {
+          "total": 3.3755430034139576e-05,
+          "task": 2.9931425630496978e-05,
+          "homeostatic": 0.00018157082600694067,
+          "adaptation_smoothness": 1.0525877495393488e-05,
+          "dendritic_smoothness": 1.2973327858418709e-05,
+          "weight_l1": 0.03915824629475147,
+          "weight_l2": 0.002246246925775526,
+          "mean_rate": 0.10476330499576078
+        },
+        {
+          "total": 2.97350870465071e-05,
+          "task": 2.5858435483750263e-05,
+          "homeostatic": 0.0001840274802783884,
+          "adaptation_smoothness": 1.069181106018823e-05,
+          "dendritic_smoothness": 1.3274542796977279e-05,
+          "weight_l1": 0.03959606682647754,
+          "weight_l2": 0.002281113260229903,
+          "mean_rate": 0.10566061691843752
+        },
+        {
+          "total": 2.7778147609521537e-05,
+          "task": 2.3939707423016615e-05,
+          "homeostatic": 0.00018191995053468032,
+          "adaptation_smoothness": 1.089837364162304e-05,
+          "dendritic_smoothness": 1.358017763522856e-05,
+          "weight_l1": 0.040013938802425,
+          "weight_l2": 0.0023156551218940003,
+          "mean_rate": 0.1068306592302207
+        },
+        {
+          "total": 2.8640005045932446e-05,
+          "task": 2.485881275535476e-05,
+          "homeostatic": 0.00017891451359798642,
+          "adaptation_smoothness": 1.1044336963944967e-05,
+          "dendritic_smoothness": 1.3786310834748926e-05,
+          "weight_l1": 0.04033541685842041,
+          "weight_l2": 0.002352709480476091,
+          "mean_rate": 0.10766479843446564
+        },
+        {
+          "total": 2.9324383327258582e-05,
+          "task": 2.5630425826796794e-05,
+          "homeostatic": 0.0001745060106924138,
+          "adaptation_smoothness": 1.1081769662885352e-05,
+          "dendritic_smoothness": 1.3831708044751234e-05,
+          "weight_l1": 0.04050380333024145,
+          "weight_l2": 0.0023861049760899805,
+          "mean_rate": 0.10788282263144716
+        },
+        {
+          "total": 2.7876616765553914e-05,
+          "task": 2.4279242038160594e-05,
+          "homeostatic": 0.00016971851533625313,
+          "adaptation_smoothness": 1.101787684793244e-05,
+          "dendritic_smoothness": 1.3738121397966186e-05,
+          "weight_l1": 0.04048482244656818,
+          "weight_l2": 0.00241350451990976,
+          "mean_rate": 0.10751349364685847
+        },
+        {
+          "total": 2.6086206784716253e-05,
+          "task": 2.2521806731546464e-05,
+          "homeostatic": 0.00016814437105752038,
+          "adaptation_smoothness": 1.0904653846436249e-05,
+          "dendritic_smoothness": 1.360345964752525e-05,
+          "weight_l1": 0.04050973649832236,
+          "weight_l2": 0.0024448795317393393,
+          "mean_rate": 0.10684171180757068
+        },
+        {
+          "total": 2.5549706243915416e-05,
+          "task": 2.196213714340666e-05,
+          "homeostatic": 0.00016936081851275447,
+          "adaptation_smoothness": 1.079913530975225e-05,
+          "dendritic_smoothness": 1.3496453830523088e-05,
+          "weight_l1": 0.040590469588818685,
+          "weight_l2": 0.0024879108003525345,
+          "mean_rate": 0.1061995802144336
+        },
+        {
+          "total": 2.5873154919143985e-05,
+          "task": 2.2252598184615092e-05,
+          "homeostatic": 0.00017101974193182399,
+          "adaptation_smoothness": 1.0743296344816422e-05,
+          "dendritic_smoothness": 1.3457693956841803e-05,
+          "weight_l1": 0.04081377143304114,
+          "weight_l2": 0.002544046266003755,
+          "mean_rate": 0.10584656971614072
+        },
+        {
+          "total": 2.5650625167387818e-05,
+          "task": 2.2021528480181998e-05,
+          "homeostatic": 0.0001714052168231735,
+          "adaptation_smoothness": 1.0747146040871029e-05,
+          "dendritic_smoothness": 1.3486907385359993e-05,
+          "weight_l1": 0.041142404119818114,
+          "weight_l2": 0.0026086353406838472,
+          "mean_rate": 0.10584526240071745
+        },
+        {
+          "total": 2.47513605514113e-05,
+          "task": 2.1145568333226077e-05,
+          "homeostatic": 0.00017015252901390372,
+          "adaptation_smoothness": 1.080323653246351e-05,
+          "dendritic_smoothness": 1.358423585838531e-05,
+          "weight_l1": 0.04156676165510965,
+          "weight_l2": 0.002678809329058312,
+          "mean_rate": 0.10615452442009848
+        }
+      ],
+      "learned_parameter_means": {
+        "alpha": 0.72,
+        "gain": 0.8,
+        "dendrite_decay": 0.7788007830714049,
+        "adaptation_decay": 0.951229424500714,
+        "coupling": 0.5,
+        "adaptation_strength": 0.2
+      },
+      "state_ranges": {
+        "soma": [
+          0.03553726496263976,
+          0.1814504606295111
+        ],
+        "dendrite": [
+          -0.08070587171004684,
+          0.07586196292490575
+        ],
+        "adaptation": [
+          0.0017331728638985528,
+          0.10579499895978445
+        ],
+        "all_finite": true
+      }
+    },
+    {
+      "name": "joint_synapse_and_dynamics",
+      "seed": 23,
+      "config": {
+        "train_dynamics": true,
+        "optimizer": "adamw",
+        "learning_rate": 0.02,
+        "target_rate": 0.10756659464055851
+      },
+      "before": {
+        "total": 4.0135034560214304e-05,
+        "task": 3.701723665618417e-05,
+        "homeostatic": 0.0001459627315004594,
+        "adaptation_smoothness": 1.1277682822379285e-05,
+        "dendritic_smoothness": 1.328540251607801e-05,
+        "weight_l1": 0.03507712583165066,
+        "weight_l2": 0.0019339433216764147,
+        "mean_rate": 0.10954865389466005
+      },
+      "after": {
+        "total": 7.6158113597286205e-06,
+        "task": 4.109443459322517e-06,
+        "homeostatic": 0.00016468493863319055,
+        "adaptation_smoothness": 1.221051201916683e-05,
+        "dendritic_smoothness": 1.3698885506151357e-05,
+        "weight_l1": 0.039033824879971646,
+        "weight_l2": 0.0022069580019867725,
+        "mean_rate": 0.1083496002977273
+      },
+      "eval_after": {
+        "total": 9.226349859043486e-06,
+        "task": 6.406600690375805e-06,
+        "homeostatic": 0.00013185884129399258,
+        "adaptation_smoothness": 8.826295087346404e-06,
+        "dendritic_smoothness": 1.4447962378899527e-05,
+        "weight_l1": 0.039033824879971646,
+        "weight_l2": 0.0022069580019867725,
+        "mean_rate": 0.10025049504007201
+      },
+      "phase_shifted_test_minus_train_task_mse": 2.297157231053288e-06,
+      "history": [
+        {
+          "total": 4.0135034560214304e-05,
+          "task": 3.701723665618417e-05,
+          "homeostatic": 0.0001459627315004594,
+          "adaptation_smoothness": 1.1277682822379285e-05,
+          "dendritic_smoothness": 1.328540251607801e-05,
+          "weight_l1": 0.03507712583165066,
+          "weight_l2": 0.0019339433216764147,
+          "mean_rate": 0.10954865389466005
+        },
+        {
+          "total": 8.144001669173857e-05,
+          "task": 7.704465924380412e-05,
+          "homeostatic": 0.00021057932710409112,
+          "adaptation_smoothness": 1.0069161222677843e-05,
+          "dendritic_smoothness": 1.212563544784768e-05,
+          "weight_l1": 0.03763475204602297,
+          "weight_l2": 0.002245111638661298,
+          "mean_rate": 0.10081867384124071
+        },
+        {
+          "total": 3.57977140096846e-05,
+          "task": 3.116849841742734e-05,
+          "homeostatic": 0.00022174729003197424,
+          "adaptation_smoothness": 1.0713030538640732e-05,
+          "dendritic_smoothness": 1.305476279527538e-05,
+          "weight_l1": 0.03823943129484214,
+          "weight_l2": 0.0021865672254986262,
+          "mean_rate": 0.10400210704853807
+        },
+        {
+          "total": 2.940883934124706e-05,
+          "task": 2.4804797656588067e-05,
+          "homeostatic": 0.00021979426848429831,
+          "adaptation_smoothness": 1.1592451633566335e-05,
+          "dendritic_smoothness": 1.410493895884379e-05,
+          "weight_l1": 0.03903615050686309,
+          "weight_l2": 0.0021707103843141653,
+          "mean_rate": 0.10891096443056696
+        },
+        {
+          "total": 3.881598783230193e-05,
+          "task": 3.469932476301071e-05,
+          "homeostatic": 0.00019517793549799417,
+          "adaptation_smoothness": 1.2022858937904251e-05,
+          "dendritic_smoothness": 1.4248599264407426e-05,
+          "weight_l1": 0.039240380001967015,
+          "weight_l2": 0.0021632773630264764,
+          "mean_rate": 0.11116320784344749
+        },
+        {
+          "total": 2.2767810114271676e-05,
+          "task": 1.9399358945850817e-05,
+          "homeostatic": 0.00015800401594927917,
+          "adaptation_smoothness": 1.1902441009824932e-05,
+          "dendritic_smoothness": 1.3610722413691791e-05,
+          "weight_l1": 0.03893438850991716,
+          "weight_l2": 0.0021292827268570838,
+          "mean_rate": 0.11000794669859046
+        },
+        {
+          "total": 1.215320643853139e-05,
+          "task": 9.034951198785117e-06,
+          "homeostatic": 0.00014581324028158996,
+          "adaptation_smoothness": 1.1585679674507012e-05,
+          "dendritic_smoothness": 1.2965014863593389e-05,
+          "weight_l1": 0.038504121901492126,
+          "weight_l2": 0.002130856305143625,
+          "mean_rate": 0.1075112072413584
+        },
+        {
+          "total": 1.741239775980506e-05,
+          "task": 1.399866617461043e-05,
+          "homeostatic": 0.00016072551372069293,
+          "adaptation_smoothness": 1.1378509429649095e-05,
+          "dendritic_smoothness": 1.2723727507743572e-05,
+          "weight_l1": 0.03830625946563444,
+          "weight_l2": 0.002181757894556244,
+          "mean_rate": 0.10557698549919436
+        },
+        {
+          "total": 2.1077082131126785e-05,
+          "task": 1.736169587655453e-05,
+          "homeostatic": 0.00017576277231533532,
+          "adaptation_smoothness": 1.138691486170605e-05,
+          "dendritic_smoothness": 1.2796521360185303e-05,
+          "weight_l1": 0.038378397347495055,
+          "weight_l2": 0.0022279052847562148,
+          "mean_rate": 0.10501077311048401
+        },
+        {
+          "total": 1.6019386088546198e-05,
+          "task": 1.2239294545328323e-05,
+          "homeostatic": 0.00017882916451968,
+          "adaptation_smoothness": 1.1591664838395586e-05,
+          "dendritic_smoothness": 1.3044252597486147e-05,
+          "weight_l1": 0.038641288443186414,
+          "weight_l2": 0.0022370341452889785,
+          "mean_rate": 0.10576610857720395
+        },
+        {
+          "total": 1.0422876250844753e-05,
+          "task": 6.700716316775863e-06,
+          "homeostatic": 0.0001756942691233043,
+          "adaptation_smoothness": 1.1911175836172125e-05,
+          "dendritic_smoothness": 1.338630905551424e-05,
+          "weight_l1": 0.03894153771522168,
+          "weight_l2": 0.0022231247963510827,
+          "mean_rate": 0.10732135917813987
+        },
+        {
+          "total": 1.119368812569332e-05,
+          "task": 7.494628484760671e-06,
+          "homeostatic": 0.00017430224642339012,
+          "adaptation_smoothness": 1.2227470545639142e-05,
+          "dendritic_smoothness": 1.3728896008096492e-05,
+          "weight_l1": 0.03912975020056445,
+          "weight_l2": 0.0022095526967970663,
+          "mean_rate": 0.10891812933007411
+        },
+        {
+          "total": 1.4468029975734713e-05,
+          "task": 1.0775960890067319e-05,
+          "homeostatic": 0.0001738133823174968,
+          "adaptation_smoothness": 1.2417625572862324e-05,
+          "dendritic_smoothness": 1.3922109374799505e-05,
+          "weight_l1": 0.0391434169136862,
+          "weight_l2": 0.002201463671483662,
+          "mean_rate": 0.10981002170793401
+        },
+        {
+          "total": 1.3940701592914655e-05,
+          "task": 1.0309393883519688e-05,
+          "homeostatic": 0.00017078069232425862,
+          "adaptation_smoothness": 1.2427898278752305e-05,
+          "dendritic_smoothness": 1.3891024515145323e-05,
+          "weight_l1": 0.03899581752748658,
+          "weight_l2": 0.002195975754654381,
+          "mean_rate": 0.10968295431145407
+        },
+        {
+          "total": 1.0930544459748954e-05,
+          "task": 7.394845600931445e-06,
+          "homeostatic": 0.0001661160755384114,
+          "adaptation_smoothness": 1.2297113683673643e-05,
+          "dendritic_smoothness": 1.3687586502911824e-05,
+          "weight_l1": 0.03878961615336504,
+          "weight_l2": 0.002196827869798442,
+          "mean_rate": 0.10877328356084358
+        },
+        {
+          "total": 9.951432322300892e-06,
+          "task": 6.463768026459142e-06,
+          "homeostatic": 0.0001638492743749851,
+          "adaptation_smoothness": 1.2126488877190397e-05,
+          "dendritic_smoothness": 1.3465119772448492e-05,
+          "weight_l1": 0.03867226191741519,
+          "weight_l2": 0.0022088320707899897,
+          "mean_rate": 0.10767001254012912
+        },
+        {
+          "total": 1.089605354184828e-05,
+          "task": 7.4211087483174366e-06,
+          "homeostatic": 0.00016331103243680253,
+          "adaptation_smoothness": 1.1995668751604559e-05,
+          "dendritic_smoothness": 1.330291214829958e-05,
+          "weight_l1": 0.038633603808438326,
+          "weight_l2": 0.002225289653724937,
+          "mean_rate": 0.10685751563403706
+        },
+        {
+          "total": 1.0859542981925588e-05,
+          "task": 7.405413724653611e-06,
+          "homeostatic": 0.00016229817397264422,
+          "adaptation_smoothness": 1.1957088566943067e-05,
+          "dendritic_smoothness": 1.3252014830699665e-05,
+          "weight_l1": 0.03872079039594531,
+          "weight_l2": 0.00223348179961651,
+          "mean_rate": 0.10664379040865637
+        },
+        {
+          "total": 9.319597625890185e-06,
+          "task": 5.883567189530742e-06,
+          "homeostatic": 0.00016135234545041873,
+          "adaptation_smoothness": 1.2008115910246734e-05,
+          "dendritic_smoothness": 1.3322441208815551e-05,
+          "weight_l1": 0.03885389240585944,
+          "weight_l2": 0.0022290162204523737,
+          "mean_rate": 0.10699832519827185
+        },
+        {
+          "total": 7.955432654118418e-06,
+          "task": 4.503997504990344e-06,
+          "homeostatic": 0.00016203363465988675,
+          "adaptation_smoothness": 1.2111851473731478e-05,
+          "dendritic_smoothness": 1.3493414858606352e-05,
+          "weight_l1": 0.03897323424380413,
+          "weight_l2": 0.0022176866899992877,
+          "mean_rate": 0.10768411687438925
+        }
+      ],
+      "learned_parameter_means": {
+        "alpha": 0.6868632787434873,
+        "gain": 0.8218821397086531,
+        "dendrite_decay": 0.7537763968170941,
+        "adaptation_decay": 0.9493356020027846,
+        "coupling": 0.5399448145695261,
+        "adaptation_strength": 0.21471270217773739
+      },
+      "state_ranges": {
+        "soma": [
+          0.038969994966145,
+          0.1875689496181598
+        ],
+        "dendrite": [
+          -0.07703459677351612,
+          0.077315276587106
+        ],
+        "adaptation": [
+          0.0019383520689569694,
+          0.10779387714436822
+        ],
+        "all_finite": true
+      }
+    },
+    {
+      "name": "synapse_only",
+      "seed": 31,
+      "config": {
+        "train_dynamics": false,
+        "optimizer": "adamw",
+        "learning_rate": 0.02,
+        "target_rate": 0.10662230967458913
+      },
+      "before": {
+        "total": 4.085384034938619e-05,
+        "task": 3.695842512702242e-05,
+        "homeostatic": 0.000184778637392527,
+        "adaptation_smoothness": 1.1159622241672187e-05,
+        "dendritic_smoothness": 1.3904780208516807e-05,
+        "weight_l1": 0.034925822404317325,
+        "weight_l2": 0.0018722351053926816,
+        "mean_rate": 0.1085793002715162
+      },
+      "after": {
+        "total": 2.5305389393543057e-05,
+        "task": 2.1068126883135003e-05,
+        "homeostatic": 0.00020170650422741883,
+        "adaptation_smoothness": 1.0713472993515002e-05,
+        "dendritic_smoothness": 1.4132787221547346e-05,
+        "weight_l1": 0.03983321214052055,
+        "weight_l2": 0.002533375981679134,
+        "mean_rate": 0.10538628408254286
+      },
+      "eval_after": {
+        "total": 2.06952535541794e-05,
+        "task": 1.7427765969099455e-05,
+        "homeostatic": 0.0001545797413155135,
+        "adaptation_smoothness": 7.98667619511359e-06,
+        "dendritic_smoothness": 1.413844740034916e-05,
+        "weight_l1": 0.03983321214052055,
+        "weight_l2": 0.002533375981679134,
+        "mean_rate": 0.09789732673531254
+      },
+      "phase_shifted_test_minus_train_task_mse": -3.6403609140355476e-06,
+      "history": [
+        {
+          "total": 4.085384034938619e-05,
+          "task": 3.695842512702242e-05,
+          "homeostatic": 0.000184778637392527,
+          "adaptation_smoothness": 1.1159622241672187e-05,
+          "dendritic_smoothness": 1.3904780208516807e-05,
+          "weight_l1": 0.034925822404317325,
+          "weight_l2": 0.0018722351053926816,
+          "mean_rate": 0.1085793002715162
+        },
+        {
+          "total": 6.889060316496823e-05,
+          "task": 6.413588785141986e-05,
+          "homeostatic": 0.00022854712638163325,
+          "adaptation_smoothness": 9.866514213229651e-06,
+          "dendritic_smoothness": 1.2585215598726908e-05,
+          "weight_l1": 0.038275038770021114,
+          "weight_l2": 0.0022181565789784166,
+          "mean_rate": 0.10092320821997808
+        },
+        {
+          "total": 4.409656577426125e-05,
+          "task": 3.87830063141533e-05,
+          "homeostatic": 0.00025609483220541624,
+          "adaptation_smoothness": 1.0204504582495365e-05,
+          "dendritic_smoothness": 1.35745588316688e-05,
+          "weight_l1": 0.03803078100146369,
+          "weight_l2": 0.0021744976016326674,
+          "mean_rate": 0.10256057415341577
+        },
+        {
+          "total": 3.8699581468504134e-05,
+          "task": 3.320182583266752e-05,
+          "homeostatic": 0.0002647043426562902,
+          "adaptation_smoothness": 1.0898151320504805e-05,
+          "dendritic_smoothness": 1.4751793483468753e-05,
+          "weight_l1": 0.03780472650578022,
+          "weight_l2": 0.0020928302088411756,
+          "mean_rate": 0.10639238104724373
+        },
+        {
+          "total": 4.782820861036863e-05,
+          "task": 4.274634360839331e-05,
+          "homeostatic": 0.000243701494956353,
+          "adaptation_smoothness": 1.1257014605416388e-05,
+          "dendritic_smoothness": 1.4945284910162237e-05,
+          "weight_l1": 0.03765843737685287,
+          "weight_l2": 0.0020538532243285727,
+          "mean_rate": 0.1086051881993193
+        },
+        {
+          "total": 4.055956146144437e-05,
+          "task": 3.626695771933548e-05,
+          "homeostatic": 0.0002044798118143901,
+          "adaptation_smoothness": 1.1147007799931533e-05,
+          "dendritic_smoothness": 1.4268477939984057e-05,
+          "weight_l1": 0.037650774194801416,
+          "weight_l2": 0.002019503812186286,
+          "mean_rate": 0.1082429942650604
+        },
+        {
+          "total": 3.1381320071713616e-05,
+          "task": 2.7538029559825222e-05,
+          "homeostatic": 0.0001823801314169072,
+          "adaptation_smoothness": 1.080255811937173e-05,
+          "dendritic_smoothness": 1.3498011888178755e-05,
+          "weight_l1": 0.03771275707422476,
+          "weight_l2": 0.0020172242915636467,
+          "mean_rate": 0.10640333435643075
+        },
+        {
+          "total": 3.3442140459693866e-05,
+          "task": 2.9452881488998258e-05,
+          "homeostatic": 0.0001898925848103938,
+          "adaptation_smoothness": 1.0496116029127886e-05,
+          "dendritic_smoothness": 1.3159956983615259e-05,
+          "weight_l1": 0.03795748377654561,
+          "weight_l2": 0.002064632927837678,
+          "mean_rate": 0.10458487328474095
+        },
+        {
+          "total": 3.765000963781752e-05,
+          "task": 3.328240569987979e-05,
+          "homeostatic": 0.00020883126782941382,
+          "adaptation_smoothness": 1.0357802105023129e-05,
+          "dendritic_smoothness": 1.3235769463785707e-05,
+          "weight_l1": 0.038202676547637725,
+          "weight_l2": 0.002122171298029602,
+          "mean_rate": 0.10363809582465155
+        },
+        {
+          "total": 3.5564070483372015e-05,
+          "task": 3.094558564430887e-05,
+          "homeostatic": 0.00022126629330087555,
+          "adaptation_smoothness": 1.0398385081099582e-05,
+          "dendritic_smoothness": 1.3528860786545014e-05,
+          "weight_l1": 0.0383614316005772,
+          "weight_l2": 0.002153081830190697,
+          "mean_rate": 0.10373713542488991
+        },
+        {
+          "total": 3.018595493581476e-05,
+          "task": 2.5506733534146313e-05,
+          "homeostatic": 0.00022412968027723834,
+          "adaptation_smoothness": 1.0557916814503462e-05,
+          "dendritic_smoothness": 1.3886917828640798e-05,
+          "weight_l1": 0.03840588994852491,
+          "weight_l2": 0.002161403883543946,
+          "mean_rate": 0.10457715913615366
+        },
+        {
+          "total": 2.818485191887968e-05,
+          "task": 2.35277180280858e-05,
+          "homeostatic": 0.0002228206841838658,
+          "adaptation_smoothness": 1.0771504786106705e-05,
+          "dendritic_smoothness": 1.4263303367723605e-05,
+          "weight_l1": 0.03832198326793952,
+          "weight_l2": 0.0021688642416876633,
+          "mean_rate": 0.1057664448548984
+        },
+        {
+          "total": 3.025659583732992e-05,
+          "task": 2.5613876931704505e-05,
+          "homeostatic": 0.0002219366955302288,
+          "adaptation_smoothness": 1.094056588641483e-05,
+          "dendritic_smoothness": 1.45430739040828e-05,
+          "weight_l1": 0.03823297789369883,
+          "weight_l2": 0.0021863966636280047,
+          "mean_rate": 0.10671500762617278
+        },
+        {
+          "total": 3.1345945352153464e-05,
+          "task": 2.6739701386238344e-05,
+          "homeostatic": 0.00022004067970997473,
+          "adaptation_smoothness": 1.1012185824503895e-05,
+          "dendritic_smoothness": 1.4643955103991622e-05,
+          "weight_l1": 0.03818049318494801,
+          "weight_l2": 0.002208873795062857,
+          "mean_rate": 0.10711621147521302
+        },
+        {
+          "total": 2.9226408357060254e-05,
+          "task": 2.4674691862376087e-05,
+          "homeostatic": 0.00021735085033862205,
+          "adaptation_smoothness": 1.0963250797530984e-05,
+          "dendritic_smoothness": 1.4541734266168945e-05,
+          "weight_l1": 0.03818785242156802,
+          "weight_l2": 0.0022358308605573505,
+          "mean_rate": 0.10682866281131177
+        },
+        {
+          "total": 2.6889415779269564e-05,
+          "task": 2.239932580947662e-05,
+          "homeostatic": 0.00021435690279293572,
+          "adaptation_smoothness": 1.0852999116074324e-05,
+          "dendritic_smoothness": 1.433902730162199e-05,
+          "weight_l1": 0.03837311189299862,
+          "weight_l2": 0.002272678626537893,
+          "mean_rate": 0.10619444496367514
+        },
+        {
+          "total": 2.6409848669239157e-05,
+          "task": 2.1959141891744086e-05,
+          "homeostatic": 0.00021248148831491903,
+          "adaptation_smoothness": 1.0726244894973294e-05,
+          "dendritic_smoothness": 1.4122462881215507e-05,
+          "weight_l1": 0.038626425055593494,
+          "weight_l2": 0.0023202247840876087,
+          "mean_rate": 0.10546462333162498
+        },
+        {
+          "total": 2.7010626049952934e-05,
+          "task": 2.2614293101676658e-05,
+          "homeostatic": 0.00020981404671436733,
+          "adaptation_smoothness": 1.0643540295484672e-05,
+          "dendritic_smoothness": 1.397637286040655e-05,
+          "weight_l1": 0.03897092241959682,
+          "weight_l2": 0.0023734746732048556,
+          "mean_rate": 0.10499657319169785
+        },
+        {
+          "total": 2.723138557486789e-05,
+          "task": 2.292752077853393e-05,
+          "homeostatic": 0.00020520011767369926,
+          "adaptation_smoothness": 1.0610006416677397e-05,
+          "dendritic_smoothness": 1.3898921977289905e-05,
+          "weight_l1": 0.03927338228173872,
+          "weight_l2": 0.002426776880674931,
+          "mean_rate": 0.10482171148637653
+        },
+        {
+          "total": 2.6413201961379738e-05,
+          "task": 2.2179918764851822e-05,
+          "homeostatic": 0.00020161312341756478,
+          "adaptation_smoothness": 1.0643418500505729e-05,
+          "dendritic_smoothness": 1.3959473746188496e-05,
+          "weight_l1": 0.03954044272637529,
+          "weight_l2": 0.0024789174440619788,
+          "mean_rate": 0.10501491253758614
+        }
+      ],
+      "learned_parameter_means": {
+        "alpha": 0.72,
+        "gain": 0.8,
+        "dendrite_decay": 0.7788007830714049,
+        "adaptation_decay": 0.951229424500714,
+        "coupling": 0.5,
+        "adaptation_strength": 0.2
+      },
+      "state_ranges": {
+        "soma": [
+          0.03553726496263976,
+          0.18761449612659958
+        ],
+        "dendrite": [
+          -0.07608452972591792,
+          0.08411639266640648
+        ],
+        "adaptation": [
+          0.0017331728638985528,
+          0.10849972144611365
+        ],
+        "all_finite": true
+      }
+    },
+    {
+      "name": "joint_synapse_and_dynamics",
+      "seed": 31,
+      "config": {
+        "train_dynamics": true,
+        "optimizer": "adamw",
+        "learning_rate": 0.02,
+        "target_rate": 0.10662230967458913
+      },
+      "before": {
+        "total": 4.0837630544726345e-05,
+        "task": 3.6942298551474686e-05,
+        "homeostatic": 0.00018477299953869556,
+        "adaptation_smoothness": 1.1162400440198284e-05,
+        "dendritic_smoothness": 1.3905129404369146e-05,
+        "weight_l1": 0.034925822404317325,
+        "weight_l2": 0.0018722351053926816,
+        "mean_rate": 0.10857859468213364
+      },
+      "after": {
+        "total": 7.469381876974552e-06,
+        "task": 3.184642731315935e-06,
+        "homeostatic": 0.00020352412890066977,
+        "adaptation_smoothness": 1.2120986349502294e-05,
+        "dendritic_smoothness": 1.4316239072107375e-05,
+        "weight_l1": 0.038292600347100726,
+        "weight_l2": 0.002146550878966197,
+        "mean_rate": 0.10712319247998126
+      },
+      "eval_after": {
+        "total": 8.204128502324875e-06,
+        "task": 5.320904252224766e-06,
+        "homeostatic": 0.00013499447131425557,
+        "adaptation_smoothness": 8.688143589454133e-06,
+        "dendritic_smoothness": 1.4997575826158756e-05,
+        "weight_l1": 0.038292600347100726,
+        "weight_l2": 0.002146550878966197,
+        "mean_rate": 0.09908748909883237
+      },
+      "phase_shifted_test_minus_train_task_mse": 2.136261520908831e-06,
+      "history": [
+        {
+          "total": 4.0837630544726345e-05,
+          "task": 3.6942298551474686e-05,
+          "homeostatic": 0.00018477299953869556,
+          "adaptation_smoothness": 1.1162400440198284e-05,
+          "dendritic_smoothness": 1.3905129404369146e-05,
+          "weight_l1": 0.034925822404317325,
+          "weight_l2": 0.0018722351053926816,
+          "mean_rate": 0.10857859468213364
+        },
+        {
+          "total": 7.592015617972774e-05,
+          "task": 7.071657620124799e-05,
+          "homeostatic": 0.00025087889618575024,
+          "adaptation_smoothness": 1.0031857985787998e-05,
+          "dendritic_smoothness": 1.2700040500079536e-05,
+          "weight_l1": 0.038277333910937114,
+          "weight_l2": 0.0022183272406466497,
+          "mean_rate": 0.10025721334295835
+        },
+        {
+          "total": 3.715529660166982e-05,
+          "task": 3.1678261760997905e-05,
+          "homeostatic": 0.00026404168455463375,
+          "adaptation_smoothness": 1.0647661590068396e-05,
+          "dendritic_smoothness": 1.3685018414490373e-05,
+          "weight_l1": 0.03795134620964321,
+          "weight_l2": 0.002129944160610493,
+          "mean_rate": 0.10323699386260717
+        },
+        {
+          "total": 2.8435661687519827e-05,
+          "task": 2.31799190663147e-05,
+          "homeostatic": 0.00025237727480759717,
+          "adaptation_smoothness": 1.1464369240178342e-05,
+          "dendritic_smoothness": 1.4613177862194181e-05,
+          "weight_l1": 0.03775107362052381,
+          "weight_l2": 0.0020487543340431103,
+          "mean_rate": 0.10773901351759996
+        },
+        {
+          "total": 3.729411019316587e-05,
+          "task": 3.248758129035059e-05,
+          "homeostatic": 0.000229682749768253,
+          "adaptation_smoothness": 1.1891027198109276e-05,
+          "dendritic_smoothness": 1.4726261136694756e-05,
+          "weight_l1": 0.0378468111711585,
+          "weight_l2": 0.0020332329785655557,
+          "mean_rate": 0.10990361163814469
+        },
+        {
+          "total": 2.3313605158368117e-05,
+          "task": 1.9046798140223902e-05,
+          "homeostatic": 0.00020285988813209006,
+          "adaptation_smoothness": 1.1838129948850379e-05,
+          "dendritic_smoothness": 1.419294136476187e-05,
+          "weight_l1": 0.03798914142698705,
+          "weight_l2": 0.0020263249190102094,
+          "mean_rate": 0.10907518082790603
+        },
+        {
+          "total": 1.2332011564968341e-05,
+          "task": 8.22232360320012e-06,
+          "homeostatic": 0.00019526023294135208,
+          "adaptation_smoothness": 1.1581902236170989e-05,
+          "dendritic_smoothness": 1.36311504278568e-05,
+          "weight_l1": 0.038052304329157016,
+          "weight_l2": 0.0020508528440186372,
+          "mean_rate": 0.10689699474210024
+        },
+        {
+          "total": 1.739814372254561e-05,
+          "task": 1.3058469084665508e-05,
+          "homeostatic": 0.00020689202631960757,
+          "adaptation_smoothness": 1.1386611708403409e-05,
+          "dendritic_smoothness": 1.3378230778672671e-05,
+          "weight_l1": 0.038063121833572584,
+          "weight_l2": 0.0021076840510548377,
+          "mean_rate": 0.10502862525834929
+        },
+        {
+          "total": 2.111399243724369e-05,
+          "task": 1.6667050790671095e-05,
+          "homeostatic": 0.0002122639039465201,
+          "adaptation_smoothness": 1.1355663188841148e-05,
+          "dendritic_smoothness": 1.3332411134727912e-05,
+          "weight_l1": 0.03793452773298901,
+          "weight_l2": 0.0021444880080138465,
+          "mean_rate": 0.10425833450868024
+        },
+        {
+          "total": 1.642823359533727e-05,
+          "task": 1.205706502551576e-05,
+          "homeostatic": 0.00020836101999514224,
+          "adaptation_smoothness": 1.1513062359771465e-05,
+          "dendritic_smoothness": 1.3481738712553195e-05,
+          "weight_l1": 0.03784208963121115,
+          "weight_l2": 0.0021408852758183932,
+          "mean_rate": 0.10473185476187859
+        },
+        {
+          "total": 1.1048068390610517e-05,
+          "task": 6.741631119003904e-06,
+          "homeostatic": 0.00020490606232585369,
+          "adaptation_smoothness": 1.1805144058144479e-05,
+          "dendritic_smoothness": 1.3818866463341824e-05,
+          "weight_l1": 0.03780948386501667,
+          "weight_l2": 0.002117025219138394,
+          "mean_rate": 0.10607561174739744
+        },
+        {
+          "total": 1.1236560531088054e-05,
+          "task": 6.819941090429026e-06,
+          "homeostatic": 0.00021014510349511562,
+          "adaptation_smoothness": 1.2132822424271406e-05,
+          "dendritic_smoothness": 1.4275362383755847e-05,
+          "weight_l1": 0.03783372243207596,
+          "weight_l2": 0.00210123345952208,
+          "mean_rate": 0.10765506474088726
+        },
+        {
+          "total": 1.4510679279719282e-05,
+          "task": 9.912321707849433e-06,
+          "homeostatic": 0.00021902489062987428,
+          "adaptation_smoothness": 1.2367135586004843e-05,
+          "dendritic_smoothness": 1.4635109047868388e-05,
+          "weight_l1": 0.037921345793161344,
+          "weight_l2": 0.0021012858172975452,
+          "mean_rate": 0.1087319609981384
+        },
+        {
+          "total": 1.4969274306922325e-05,
+          "task": 1.0315255486525936e-05,
+          "homeostatic": 0.00022175881942363535,
+          "adaptation_smoothness": 1.2422902813802164e-05,
+          "dendritic_smoothness": 1.4703447641282582e-05,
+          "weight_l1": 0.03800344780404222,
+          "weight_l2": 0.002109616557924746,
+          "mean_rate": 0.10884901066411372
+        },
+        {
+          "total": 1.213128416925199e-05,
+          "task": 7.60425650235311e-06,
+          "homeostatic": 0.0002155128732150832,
+          "adaptation_smoothness": 1.2314334525736087e-05,
+          "dendritic_smoothness": 1.4482853367756403e-05,
+          "weight_l1": 0.038058210716824484,
+          "weight_l2": 0.002121259050107443,
+          "mean_rate": 0.10810278556414878
+        },
+        {
+          "total": 1.00068346986648e-05,
+          "task": 5.677167377543919e-06,
+          "homeostatic": 0.0002058124350482334,
+          "adaptation_smoothness": 1.2133038070197494e-05,
+          "dendritic_smoothness": 1.4146702416570387e-05,
+          "weight_l1": 0.038085236648774494,
+          "weight_l2": 0.002135472737138545,
+          "mean_rate": 0.10700447253840464
+        },
+        {
+          "total": 1.0367484473502346e-05,
+          "task": 6.188994711558463e-06,
+          "homeostatic": 0.00019839191570669614,
+          "adaptation_smoothness": 1.1978529963361703e-05,
+          "dendritic_smoothness": 1.3876498970598115e-05,
+          "weight_l1": 0.03809451534562939,
+          "weight_l2": 0.0021483653323352988,
+          "mean_rate": 0.10610373196988018
+        },
+        {
+          "total": 1.1397104591077736e-05,
+          "task": 7.296396386820694e-06,
+          "homeostatic": 0.00019456298625721453,
+          "adaptation_smoothness": 1.1907086389845557e-05,
+          "dendritic_smoothness": 1.3765979845218939e-05,
+          "weight_l1": 0.0381006843273914,
+          "weight_l2": 0.0021547715988201725,
+          "mean_rate": 0.10571452662242214
+        },
+        {
+          "total": 1.0909302020633953e-05,
+          "task": 6.809627433112737e-06,
+          "homeostatic": 0.0001944813795233802,
+          "adaptation_smoothness": 1.1931817463977333e-05,
+          "dendritic_smoothness": 1.383949853393761e-05,
+          "weight_l1": 0.03813360493639591,
+          "weight_l2": 0.002153132974414889,
+          "mean_rate": 0.10589978684314696
+        },
+        {
+          "total": 8.886279113857685e-06,
+          "task": 4.721770142543613e-06,
+          "homeostatic": 0.00019762889547367838,
+          "adaptation_smoothness": 1.2020473179322822e-05,
+          "dendritic_smoothness": 1.4049696372403727e-05,
+          "weight_l1": 0.038203414919425104,
+          "weight_l2": 0.0021477848185256637,
+          "mean_rate": 0.10647056717576442
+        }
+      ],
+      "learned_parameter_means": {
+        "alpha": 0.6880941414803635,
+        "gain": 0.8236115056823636,
+        "dendrite_decay": 0.7535492249372518,
+        "adaptation_decay": 0.9491503602703542,
+        "coupling": 0.54157504522453,
+        "adaptation_strength": 0.21579705926939796
+      },
+      "state_ranges": {
+        "soma": [
+          0.03848012500255373,
+          0.19665874441093278
+        ],
+        "dendrite": [
+          -0.07653529805331391,
+          0.08866925173314681
+        ],
+        "adaptation": [
+          0.0019427070748346488,
+          0.11045358698316529
+        ],
+        "all_finite": true
+      }
+    }
+  ],
+  "aggregates": {
+    "synapse_only": {
+      "train_after_total_mean": 2.484167545586378e-05,
+      "train_after_total_std": 5.623799329721641e-07,
+      "train_after_task_mean": 2.1151936996566014e-05,
+      "train_after_task_std": 6.026208575636912e-07,
+      "train_after_mean_rate_mean": 0.10571416291397641,
+      "train_after_mean_rate_std": 0.0006049376737818157,
+      "heldout_after_total_mean": 2.1024957137471318e-05,
+      "heldout_after_total_std": 2.58350597853389e-07,
+      "heldout_after_task_mean": 1.789781065920257e-05,
+      "heldout_after_task_std": 3.9840333415729597e-07,
+      "heldout_after_mean_rate_mean": 0.09816212769265001,
+      "heldout_after_mean_rate_std": 0.0005797977079367956,
+      "phase_shifted_test_minus_train_task_mse_mean": -3.2541263373634445e-06,
+      "phase_shifted_test_minus_train_task_mse_std": 4.679876251893758e-07
+    },
+    "joint_synapse_and_dynamics": {
+      "train_after_total_mean": 7.455560533515924e-06,
+      "train_after_total_std": 1.368362489631749e-07,
+      "train_after_task_mean": 3.7649510340489233e-06,
+      "train_after_task_std": 4.1273150487682613e-07,
+      "train_after_mean_rate_mean": 0.1073620661432687,
+      "train_after_mean_rate_std": 0.0007286464310110277,
+      "heldout_after_total_mean": 8.718316841142087e-06,
+      "heldout_after_total_std": 4.173428179283724e-07,
+      "heldout_after_task_mean": 5.935328800784184e-06,
+      "heldout_after_task_std": 4.5464543091705065e-07,
+      "heldout_after_mean_rate_mean": 0.09929574335974302,
+      "heldout_after_mean_rate_std": 0.0007099715969616302,
+      "phase_shifted_test_minus_train_task_mse_mean": 2.1703777667352606e-06,
+      "phase_shifted_test_minus_train_task_mse_std": 9.277827127669656e-08
+    }
+  },
+  "paired_phase_shifted_test": {
+    "matched_seeds": [
+      17,
+      23,
+      31
+    ],
+    "joint_lower_mse_seed_count": 3,
+    "joint_relative_task_mse_reduction_mean": 0.6685778004404321,
+    "joint_relative_task_mse_reduction_std": 0.021783469345741716
+  }
+}

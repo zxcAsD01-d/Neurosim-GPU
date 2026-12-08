@@ -25,18 +25,45 @@ simulator, not claims of calibration to a biological cell type.
 
 ## Reproducible protocol
 
-`benchmarks/dendritic_training.py` generates a teacher trajectory from the same
+`benchmarks/dendritic_training.py` generates teacher trajectories from the same
 soma--dendrite--adaptation model family and compares `synapse_only` with
-`joint_synapse_and_dynamics`. It records the seed, graph size, target summary,
-optimizer configuration, source SHA256 values, loss history and state ranges.
+`joint_synapse_and_dynamics`. `synapse_only` is the fixed-dynamics baseline:
+the soma, dendrite and adaptation parameters remain at their initial values,
+while canonical sparse synapses are trainable. The joint variant additionally
+trains the constrained compartment parameters. Each replicate uses a distinct
+graph/training seed; evaluation changes the deterministic input phase while
+holding that replicate's graph and teacher parameters fixed. This is a
+phase-shifted teacher-trace test, not independent biological data. The JSON
+records per-seed and aggregate losses, source SHA256 values, loss histories and
+state ranges.
 
-```powershell
-python benchmarks/dendritic_training.py --device cpu --epochs 20 `
-  --output runs/mainline/dendritic-training.json
-```
+~~~powershell
+python benchmarks/dendritic_training.py --device cpu --epochs 20 --seeds 17,23,31 --output runs/mainline/dendritic-training-heldout.json
+~~~
 
-For CUDA, use the same command with `--device cuda`. This is a training-method
-study, not a language-model or task-accuracy result.
+The default protocol uses three CPU seeds. For the CUDA replication, use a
+separate output path:
+
+~~~powershell
+python benchmarks/dendritic_training.py --device cuda --epochs 20 --seeds 17,23,31 --output runs/mainline/dendritic-training-heldout-cuda.json
+~~~
+
+The three-seed CUDA run lowered phase-shifted test task MSE in all seeds versus
+the fixed-dynamics baseline (mean paired reduction 70.6%, population SD 1.8
+percentage points). Its tracked raw output and source hashes are in
+[the CUDA JSON](../results/raw/mainline/dendritic_training_heldout_cuda.json).
+CPU and CUDA use different dtypes (float64 vs. float32) and learning rates
+(0.02 vs. 0.01), so report the two device results separately rather than
+pooling them. A prior four-epoch CUDA smoke did not improve loss; the longer
+protocol is the relevant multi-seed result. This is a training-method study,
+not a language-model, biological-fit or task-accuracy result.
+
+In the recorded three-seed CPU run, joint training lowered the phase-shifted
+test task MSE in all seeds versus the fixed-dynamics baseline (mean paired
+reduction 66.9%, population SD 2.2 percentage points). The [raw per-seed output
+and source hashes](../results/raw/mainline/dendritic_training_heldout_cpu.json)
+are tracked. The independent CUDA result is documented above. Treat both as
+small synthetic-method results, not evidence of biological generalization.
 
 ## Boundaries
 
