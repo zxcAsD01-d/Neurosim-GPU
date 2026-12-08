@@ -201,6 +201,25 @@ python benchmarks/plot_precision_drift.py --input runs/mainline/precision-drift.
 
 ## Activity comparison
 
+## Activity-aware research protocol
+
+The calibrated activity study is kept separate from the historical fixed-threshold
+benchmark. `benchmarks/activity_rate_sweep.py` first measures exact matrix state
+deltas, maps target active-edge fractions to thresholds by quantile, and then
+reports the actual emitted fraction, native matrix/event latency and three-state
+trajectory error against the exact matrix path. It does not treat a threshold as
+an error bound.
+
+```powershell
+scripts\native_env.bat python benchmarks/activity_rate_sweep.py `
+  --neurons 4096 --edges 65536 --batch 1 --repeats 3 `
+  --output runs/mainline/activity-rate-sweep.json
+```
+
+The reported rates are target calibration points; the measured fraction can
+differ because PELS emission history changes after thresholding. Report both.
+Use a new device-isolated run before replacing the accepted performance tables.
+
 The [six-panel figure](../results/compartmental_brainwaves.png) plots measured soma activity
 under continued and withdrawn synthetic input using the same graph and warmed state.
 The power spectrum uses a 512-tick Hann window with 256 ticks of overlap. The Hann window

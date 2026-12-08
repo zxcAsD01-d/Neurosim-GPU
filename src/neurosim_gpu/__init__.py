@@ -97,6 +97,7 @@ from .topology_io import (
     save_topology,
     single_weight_inference_view,
 )
+from .training import DendriticTrainer, DendriticTrainingConfig
 
 __all__ = [
     "DenseOracle",
@@ -182,4 +183,6 @@ __all__ = [
     "update_eligibility_trace",
     "uniform_error_budget",
     "estimate_cost",
+    "DendriticTrainer",
+    "DendriticTrainingConfig",
 ]

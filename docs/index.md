@@ -12,6 +12,8 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | Install it and run a first tick | [getting-started](getting-started.md) |
 | Use the public API | [api](api.md) |
 | Run the recommended complete core | [mainline guide](mainline.md) → [research and model](neuron-research-2026.md) |
+| Train the biological mainline | [training](training.md) → [mainline guide](mainline.md) |
+| Measure activity-aware PELS routing | `benchmarks/activity_rate_sweep.py` → [mainline guide](mainline.md) |
 | Check the 0.2.0 CUDA optimization | [performance and validation](performance-0.2.0.md) |
 | Understand the runtime and state ownership | [design](design.md) → [architecture](architecture.md) |
 | Build the CUDA/HIP kernels | [native-build](native-build.md) |
@@ -32,6 +34,7 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | [scope](scope.md) | everyone | Project scope, non-goals, claim boundaries |
 | [getting-started](getting-started.md) | new users | Install, first run, troubleshooting |
 | [mainline](mainline.md) | users, maintainers | Recommended three-state core, execution paths, checkpoint workflow and integration boundaries |
+| [training](training.md) | researchers, maintainers | Constrained synapse/dynamics training and biological regularizers |
 | [performance-0.2.0](performance-0.2.0.md) | performance work | Three-state model measurements, source hashes and numerical limits |
 | [design](design.md) | core developers | Fixed-topology numerical and runtime contract |
 | [architecture](architecture.md) | core developers | State ownership, runtime modes, multi-rate schedule, integration status |

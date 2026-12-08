@@ -146,8 +146,11 @@ shared with an unrelated GPU workload during the 2026-09-27 session; correctness
 and native/reference comparisons passed under that contention.
 
 Mainline priorities are joint dendritic/chemistry/plasticity validation, measured
-activity-aware routing, training optimization and the 125M-edge scale point. The
-historical 1.075x training ratio is a point-neuron target, not a three-state result.
+activity-aware routing, training optimization and the 125M-edge scale point. A
+constrained three-state trainer and calibrated activity-rate harness now exist
+on the research branch; their first smoke runs are method checks, not accepted
+paper measurements. The historical 1.075x training ratio is a point-neuron
+target, not a three-state result.
 
 ---
 

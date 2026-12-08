@@ -78,7 +78,7 @@ efficiency, not about throughput.
 
 ## Status
 
-Version 0.1.0, research prototype. The milestone scorecard, what is integrated
+Version 0.2.0, research prototype. The milestone scorecard, what is integrated
 and what remains standalone are in [status](status.md). Release verification is
 recorded in [verification](verification.md).
 

@@ -19,11 +19,14 @@ falsify it.
 | Runtime/communication checkpoints, deterministic replay | `checkpoint.py`, `continual.py` | `test_checkpoint.py`, `test_continual.py` |
 | Delayed communication, migration, structural plasticity primitives | `communication.py`, `development.py` | `test_communication.py`, `test_development.py` |
 | Device-agnostic performance harness | `benchmarks/performance_suite.py` | `results/performance_cpu.json` |
+| Constrained three-state training API and protocol | `training.py`, `benchmarks/dendritic_training.py` | `tests/test_training.py`, smoke runs under `runs/mainline/` |
+| Calibrated activity-rate study | `benchmarks/activity_rate_sweep.py` | smoke run; full device-isolated sweep pending |
 | Task-level experiment grid (105 runs) with raw payloads | `experiments/` | `results/raw/`, `results/REPORT.md` |
 
 "Implemented" means the code exists, is tested on CPU, and the CUDA paths have a
-validation script. It does not mean the CUDA paths were validated on this machine
-(there is no CUDA device here — see [verification](verification.md)).
+validation script. The current research workstation has an RTX 5070 Laptop GPU;
+the native compartment suite has been executed here, while claims outside those
+tests remain unverified.
 
 ## 2. What is new, and what is not
 
@@ -84,6 +87,7 @@ the strong form).
 | K12 | Dopamine-gated online plasticity adapts a cloned controller | **refuted in our testbed** | 129.1 vs 130.3 steps; ablation 193.8/200 without recurrence | a testbed where the plastic synapses carry behaviour |
 | K13 | The 125M-synapse configuration runs end to end | unverified (projection only) | `docs/results.md` | a successful run, or a run that does not fit |
 | K14 | The simulator is faster than existing simulators | unverified | — | a head-to-head benchmark |
+| K15 | Jointly training synapses and compartment parameters can reduce a controlled three-state trace loss | partial (method smoke test) | `benchmarks/dendritic_training.py` | a multi-seed study where joint training fails to improve or destabilizes the trace |
 
 ### The denominator caveat (K3)
 
