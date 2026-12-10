@@ -33,6 +33,8 @@ _TENSOR_FIELDS = (
     "pre_trace",
     "post_trace",
     "eligibility",
+    "homeostatic_mean",
+    "synapse_polarity",
     "_rpe_accumulator",
     "_source_release_accumulator",
     "_rpe_delay",
@@ -110,6 +112,8 @@ def _runtime_signature(runtime: Any) -> str:
         add_value(runtime.neuron_region)
     if hasattr(runtime, "config"):
         add_value(runtime.config)
+    if hasattr(runtime, "synapse_polarity"):
+        add_value(runtime.synapse_polarity)
     if hasattr(runtime, "theta"):
         add_value(runtime.theta)
     precision = _precision(runtime)
@@ -212,17 +216,28 @@ def restore_runtime(
     target_precision = _precision(runtime)
     if saved_precision != target_precision:
         raise ValueError("checkpoint precision does not match target runtime")
+    validate_tensors = getattr(runtime, "_validate_checkpoint_tensors", None)
+    if validate_tensors is not None:
+        validate_tensors(payload["tensors"])
     # Reject incomplete compartment checkpoints before mutating topology/state.
     if hasattr(runtime, "compartment_dynamics"):
         if payload.get("runtime_type") != type(runtime).__name__:
             raise ValueError("compartment checkpoint runtime type must match target runtime")
-        for name in ("state", "dendritic_state", "adaptation_state"):
+        required = ("state", "dendritic_state", "adaptation_state")
+        if hasattr(runtime, "homeostatic_mean"):
+            required += ("homeostatic_mean",)
+        for name in required:
             value = payload["tensors"].get(name)
             target = getattr(runtime, name)
             if not isinstance(value, torch.Tensor):
                 raise ValueError(f"checkpoint is missing tensor {name}")
             if value.shape != target.shape or value.dtype != target.dtype:
                 raise ValueError(f"checkpoint tensor {name} shape or dtype mismatch")
+            if name == "homeostatic_mean" and (
+                not bool(torch.isfinite(value).all())
+                or bool(((value < 0) | (value > 1)).any())
+            ):
+                raise ValueError("checkpoint homeostatic_mean must be finite in [0,1]")
     if strict_runtime_type and payload.get("runtime_type") != type(runtime).__name__:
         raise ValueError("checkpoint runtime type does not match target runtime")
     saved_signature = payload.get("runtime_signature")

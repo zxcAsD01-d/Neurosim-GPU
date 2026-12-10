@@ -1,0 +1,302 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype,caption,placeins,float}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=7pt}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1em}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\floatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+\hypersetup{pdftitle={Activity Baselines and Soft Efficacy Bounds in a Compartmental Rate Model: A Synthetic Assay of Acquisition, Retention, and Background Drift},pdfauthor={Liu Running}}
+\title{Activity Baselines and Soft Efficacy Bounds\\in a Compartmental Rate Model:\\[0.3em]\large A Synthetic Assay of Acquisition, Retention, and Background Drift}
+\author{Liu Running\thanks{Independent Researcher, Zhejiang, China. Email: \texttt{zxcAsDcn@gmail.com}}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Background activity can create eligibility at uncued synapses in local three-factor learning rules. We examine how activity centering and efficacy bounds redistribute these changes in a 32-unit, 272-edge soma--dendrite--adaptation rate model. A five-seed factorial characterizes local activity baselines; a separate dose calibration precedes 1,920 repeated-learning trajectories on 30 fresh weight/input seeds with fixed wiring. With covariance induction and activity scaling of 0.02, dose-matched soft bounds increase mean acquisition contrast by 11.6\% and absolute retention-contrast drift by 57.0\%, while reducing untrained-edge drift by 54.0\%. All 30 paired differences agree in direction for each endpoint; separately Holm-adjusted Wilcoxon and exact sign-test p-values are $2.24\times10^{-8}$. Without activity scaling, the untrained-edge benefit reverses. Post hoc retention-only interventions identify activity scaling as the main source of retention-contrast drift in this condition. An exploratory noisy-cue decoder reaches approximately 59\% acquisition accuracy; its acquisition-fitted readout has negative mean signed cue separation after reversal. Independent numerical formulations reproduce the archived endpoints, primary tests, and decoder fits. The assay therefore distinguishes competing stability objectives rather than identifying a universally superior rule. Its dimensionless dynamics, fixed topology, and artificial readout do not establish a biological mechanism or behavioral learning.
+\end{abstract}
+\noindent\textbf{Keywords:} three-factor plasticity; local activity baseline; eligibility trace; soft efficacy bound; synaptic drift; compartmental rate model
+
+\section{Introduction}
+Three-factor plasticity combines local eligibility with a modulatory signal, providing a way to link synaptic activity to delayed outcomes without differentiating a task loss through the neural trajectory \citep{abbott2000,fremaux2016,gerstner2018}. Dendritic formulations further separate synaptic computations from somatic signals \citep{urbanczik2014,guerguiev2017,richards2019}. Experiments establish preparation-dependent timing windows and eligibility processes \citep{yagishita2014,he2015,bittner2017}, while homeostatic and consolidation models address constraints on accumulated change \citep{turrigiano2008,zenke2017,benna2016}.
+
+A persistent modeling problem is that background activity can generate local eligibility even at uncued edges. Subtracting an activity baseline may suppress this component, but it can also reduce cue-linked updates. Efficacy bounds introduce another trade-off: less movement at untrained edges need not preserve a previously measured response contrast. Acquisition, retention, and untrained-edge drift thus measure different objectives. Their relationship must be tested rather than inferred from a single summary of weight change.
+
+We study these objectives in a small compartmental rate surrogate. The analysis proceeds from a local-factor grid and an activity-baseline factorial to a repeated-learning comparison with an independently calibrated first-acquisition proposal dose. It then asks whether the resulting weight changes preserve a noisy cue-identity readout. The contribution is a reproducible assay that separates response-contrast drift from efficacy drift, demonstrates a scaling-dependent reversal under a specified dose convention, and tests the retention explanation by selectively disabling update components. The functional question is whether reducing changes at uncued synapses also preserves an acquired population response contrast through contingency reversal and subsequent retention. The components themselves are established modeling ingredients. We distinguish numerical verification, task interpretation, and biological mechanism, consistent with the need to specify separate modeling desiderata \citep{normative2023}.
+
+\section{Model}
+\subsection{Fixed topology and neural transition}
+The network contains 32 units and 272 fixed edges (Fig.~\ref{fig:protocol}A). Sources 0--7 and 24--31 project to recipients 8--23, forming 256 edges; a unidirectional 16-edge ring follows $8\to9\to\cdots\to23\to8$. Sources 0--3 and 4--7 define cues A and B. Sources 24--31 receive background but no cue. Initial efficacy magnitudes are uniform on $[0.02,0.06]$; sources 28--31 have negative weights. Recipients 8--15 and 16--23 are assigned opposite D1- and D2-like modulatory responses. The ring edges are initially positive with the same uniform magnitude range. They receive the same three-factor updates and, while positive, activity scaling as other edges; their recipient determines the modulatory gate. The ring is therefore recurrent and plastic, rather than a fixed background connection. Seeds vary initial weights and synthetic inputs, while wiring remains identical.
+
+Each unit has soma activity $s_t$, a dendritic filter $d_t$, and adaptation $a_t$. With external soma and dendritic drives $x_t^s,x_t^d$, one synchronous tick is
+\begin{equation}\label{eq:neural}
+\begin{aligned}
+j_t &= W_t s_t,\\
+d_{t+1} &= \rho_d d_t+(1-\rho_d)\tanh(j_t+x_t^d),\\
+u_t &= (1-c)j_t+c d_{t+1}-k a_t,\\
+s_{t+1} &= \operatorname{clip}_{[0,1]}\{\alpha s_t+(1-\alpha)g\tanh(u_t+x_t^s)\},\\
+a_{t+1} &= \rho_a a_t+(1-\rho_a)s_{t+1}.
+\end{aligned}
+\end{equation}
+Adaptation feedback uses $a_t$ before the adaptation state is updated. All activities, efficacies, and ticks are dimensionless; numerical parameters are given in Appendix~\ref{sec:parameters}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/model_protocol.pdf}
+\caption{Model and repeated-learning assay. \textbf{A}, Fixed source and recipient groups; arrows denote dense source-to-recipient projections. \textbf{B}, Update order: neural transition, local eligibility, outcome chemistry, efficacy update, and activity scaling. The outcome cannot change the neural transition that produced the current eligibility. \textbf{C}, Four learning/retention phases after warm-up. Dots mark frozen-weight probes; $c_k$ is the D1 A-minus-B response contrast at probe $P_k$. Retention drift spans both retention phases. The final untrained-edge endpoint compares $P_4$ efficacies with the initial weights.}
+\label{fig:protocol}
+\end{figure}
+
+\subsection{Local eligibility and outcome chemistry}
+For edge $i\to j$, the centered-rule comparison uses presynaptic activity $p_{i,t}=s_{i,t}$ and the positive updated dendritic factor $q_{j,t}=\max(d_{j,t+1},0)$. Its local products are
+\begin{equation}\label{eq:local}
+\begin{aligned}
+L^{\mathrm{instant}}_{ij,t}&=p_{i,t}q_{j,t},\\
+L^{\mathrm{cov}}_{ij,t}&=(p_{i,t}-\mu^p_{i,t})(q_{j,t}-\mu^q_{j,t}),\\
+L^{+\mathrm{cov}}_{ij,t}&=\max(p_{i,t}-\mu^p_{i,t},0)\max(q_{j,t}-\mu^q_{j,t},0).
+\end{aligned}
+\end{equation}
+The eligibility trace and running means obey
+\begin{equation}\label{eq:eligibility}
+\begin{aligned}
+e_{ij,t+1}&=\operatorname{clip}_{[-1,1]}\!\left[\rho_e e_{ij,t}+(1-\rho_e)\operatorname{clip}_{[-1,1]}(L_{ij,t})\right],\\
+\mu^p_{i,t+1}&=\rho_p\mu^p_{i,t}+(1-\rho_p)p_{i,t},\\
+\mu^q_{j,t+1}&=\rho_q\mu^q_{j,t}+(1-\rho_q)q_{j,t}.
+\end{aligned}
+\end{equation}
+Local products use the stored means before those means incorporate the current sample. The name \emph{covariance} describes this causal centered product, not an unbiased statistical estimator. For the baseline's zero-depression legacy trace rule, $L^{\mathrm{trace}}_{ij,t}=\tilde p_{i,t+1}q_{j,t}$, where $\tilde p_{t+1}=\rho_f\tilde p_t+(1-\rho_f)p_t$ and $\rho_f=\exp(-1/4)$. All centered-study depression coefficients are zero, although a signed centered product can still generate negative eligibility. The separate local-factor grid also tests soma and soma--dendrite coincidence factors.
+
+For an outcome $r_t\in\{-1,0,1\}$, concentration is updated after the neural and eligibility transitions:
+\begin{equation}\label{eq:chemistry}
+C_{t+1}=\max\{0,\,0.8C_t+0.1[1-\min(1,\max(0,-r_t))]+0.8\max(0,r_t)\}.
+\end{equation}
+The D1-like gate is $m_{j,t}=C_{t+1}/(0.5+C_{t+1})-0.5$; the D2-like gate has the opposite configured sign. The raw magnitude proposal is $\delta_{ij,t}=\eta m_{j,t}e_{ij,t+1}$. These receptor signs and concentration parameters are assumptions of the assay. Circuit plasticity includes no critic, reward-prediction model, or supervised task loss.
+
+\subsection{Efficacy bounds and activity scaling}
+We compare four variants: legacy, fixed-sign additive, soft bound at the native rate, and soft bound at the dose-matched rate. The native rate is $\eta=0.2$; the matched rate is $0.4008063$. For $v_{ij,t}=|w_{ij,t}|/w_{\max}$ and $w_{\max}=0.2$, the soft-bound proposal is
+\begin{equation}\label{eq:soft}
+\delta^{\mathrm{soft}}_{ij,t}=\begin{cases}
+\delta_{ij,t}(1-v_{ij,t}),&\delta_{ij,t}\geq0,\\
+\delta_{ij,t}v_{ij,t},&\delta_{ij,t}<0,
+\end{cases}.
+\end{equation}
+Projection bounds magnitude and preserves the configured source sign. The legacy variant uses the current weight sign and cannot revive a zero weight; the other variants use the initial sign.
+
+After efficacy plasticity, positive weights receive the multiplicative activity-scaling factor
+\begin{equation}\label{eq:scaling}
+\exp\!\left(\operatorname{clip}_{[-0.002,0.002]}[\kappa(0.04-\bar s_{j,t+1})]\right),
+\end{equation}
+followed by clipping at 0.2, where $\bar s$ tracks updated soma activity with decay $\exp(-1/256)$. Scaling strengths are $\kappa=0$ and $0.02$. Thus final efficacy drift can include both outcome-gated updates and activity scaling.
+
+\input{architecture_context}
+\FloatBarrier
+
+\section{Experimental design}
+\begin{table}[!htbp]
+\centering\small
+\caption{Learning experiments. Runs per seed include the complete factorial and outcome controls. Tick counts exclude subsequent frozen-weight probes and readout trials. Topology is identical in all runs.}
+\label{tab:design}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Study & Seeds & Runs/seed & Total runs & Ticks/run\\\midrule
+Local-factor grid & 3 & 144 & 432 & 224\\
+Activity-baseline factorial & 5 & 720 & 3,600 & 640\\
+Dose-matched replication & 30 & 64 & 1,920 & 15,872\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Local-factor and activity-baseline studies}
+The local-factor grid crossed three seeds, backgrounds 0 and 0.04, three postsynaptic factors (soma, positive dendrite, and their product), eligibility time constants 1, 16, and 64 ticks, delays 0, 8, 32, and 96 ticks, and learning/frozen controls. Cues and postsynaptic drives preceded a single broadcast outcome. Coefficients were held fixed across factors, so absolute changes do not constitute a dose-matched efficiency ranking.
+
+The baseline factorial used seeds 71--75; backgrounds 0, 0.04, and 0.12; zero or random initial neural states; trace, instantaneous, covariance, and positive-covariance rules; eligibility time constants 16 and 64 ticks; delays 8, 32, and 96 ticks; and paired, none, reversed, shuffled, and frozen outcome controls. Random initial $s,d,a$ values were uniform on $[0,0.15]$, with zero initial running means and eligibility. Each trajectory included 256 warm-up ticks. The native learning rate was 0.02, the baseline time constant 64 ticks, and the legacy fast-pair time constant 4 ticks. Here reversed places a positive outcome before the cue; shuffled randomizes its time, none removes it, and frozen holds weights fixed. No activity scaling is applied in this factorial.
+
+For the main baseline display, each seed/background/rule is first averaged across the 12 initial-state, eligibility-time-constant, and delay settings. The figure shows all five resulting seed trajectories, their mean, and population SD. An illustrative fixed slice (background 0.12, zero state, time constant 16, delay 32) is tabulated separately. Cue change is signed mean $\Delta|w|$ on cue-group D1 edges; uncued change is mean absolute per-edge $\bigl|\Delta |w|\bigr|$ on D1 controls. Signed cue-minus-control contrast uses signed changes in both groups.
+
+\subsection{Calibration and held-out repeated learning}
+A calibration on seeds 71--75, backgrounds 0.04 and 0.12, and both centered induction rules set one shared matched soft-bound learning rate. It equated the aggregate sum of absolute receptor-gated eligibility proposals over the first acquisition phase on shared, frozen-weight trajectories. Calibration applied no efficacy updates, clipping, or scaling. It therefore matches a specified initial proposal dose, not later realized weight changes or task performance.
+
+Pilot seeds 81--85 informed endpoint selection and are excluded from the replication. A local protocol lock then fixed the 12 primary comparisons before generating seeds 86--115; no public preregistration is claimed. The 30-seed factorial crossed two induction rules, four efficacy variants, two scaling strengths, and four outcome controls at background 0.12 (64 trajectories per seed).
+
+Each trajectory starts with zero neural states, eligibility, and activity means, and concentration 0.5. For each source, $z_{t+1}=0.95z_t+\sqrt{1-0.95^2}\,\epsilon_t$, with $z_0=0$ and independent standard normal innovations. Its soma background is $\max[0,0.12(1+0.5z_{t+1})]$. Weights are held fixed during warm-up; dynamic states and traces continue to evolve. Following 512 warm-up ticks, acquisition, reversal, cued retention, and uncued retention contain 36, 36, 24, and 24 episodes of 128 ticks (Fig.~\ref{fig:protocol}C). A/B cues alternate, occupying episode ticks 16--31. During acquisition and reversal, teaching drives occupy ticks 20--35 and the outcome occurs at tick 64. Acquisition associates A with $+1$ and B with $-1$; reversal swaps these signs. Retention has no outcome or teaching drive, with cues present only during the first retention phase.
+
+The no-outcome control sets $r_t=0$ throughout. With $C_0=0.5$, this keeps the gate at zero while retaining activity scaling. Shuffled controls permute outcomes within each phase. Frozen controls disable efficacy plasticity and scaling while retaining neural and chemical evolution. At $P_0$ (end of warm-up) and each subsequent phase boundary, deterministic probes reset neural states and evaluate the current frozen weights for 128 ticks. They apply background 0.12 to all 16 sources, add 0.4 to the four A or B sources on ticks 16--31, and use no teaching drive. Probe response is the mean updated D1 soma activity on ticks 16--79. A no-cue probe is subtracted from each cue response before taking A minus B; this shared baseline cancels algebraically.
+
+\subsection{Endpoints and locked statistical family}
+Let $c_k$ denote mean D1 A-minus-B probe response at the five stage snapshots $P_0,\ldots,P_4$. The three endpoints are
+\begin{equation}\label{eq:endpoints}
+\begin{aligned}
+G&=c_1-c_0 &&\text{(acquisition gain)},\\
+R&=|c_4-c_2| &&\text{(absolute retention-contrast drift)},\\
+U&=\frac{1}{|\mathcal U|}\sum_{e\in\mathcal U}\bigl||w_{e,4}|-|w_{e,\mathrm{init}}|\bigr|
+&&\text{(untrained-edge drift)}.
+\end{aligned}
+\end{equation}
+Here $\mathcal U$ contains positive edges from uncued sources 24--27. Absolute retention drift measures the size of contrast change after reversal, rather than its direction or memory accuracy. It is a difference between two endpoints, not accumulated path length; intermediate excursions or recovery can cancel. It is distinct from efficacy drift $U$.
+
+The locked family compares matched soft bounds against legacy for three endpoints, two induction rules, and two scaling strengths (12 paired comparisons). The unit is one weight/input seed, with identical wiring across seeds. We use two-sided Wilcoxon signed-rank tests with Holm adjustment across the family, and an exact two-sided sign-test sensitivity analysis with its own Holm adjustment. A location interpretation of Wilcoxon assumes symmetric paired differences. Descriptive mean-difference intervals use 10,000 seed-paired percentile-bootstrap resamples (RNG seed 20261210); they are not simultaneous and do not quantify biological uncertainty. Additional variant and control displays introduce no new confirmatory tests.
+
+\subsection{Exploratory noisy-cue readout}
+The decoder protocol was designed after viewing the 30-seed primary summary and locked before generating its trials. It selects learning and frozen conditions for two induction rules, two efficacy variants, and two scaling strengths: 480 condition tuples across 30 seeds, each evaluated at five frozen-weight stages. Each stage uses 32 training and 64 test trials per class, with 128 ticks per trial, giving 58,982,400 response ticks in total.
+
+Background is constant within a trial and sampled independently for 16 sources as $\max(0,0.12+0.16Z)$; cue amplitude is $0.4\exp(0.25Z-0.25^2/2)$, with standard normal draws $Z$. Features are mean soma activities of units 8--15 over ticks 16--79, plus independent Gaussian observation noise of SD 0.01. Every trial resets neural states to zero. Training and test draws use separate random streams; within a seed, trials and noise are shared across variants and stages.
+
+Training-only feature means and sample SDs standardize the eight features. A ridge decoder with fixed penalty 0.1 uses balanced $\pm1$ labels and a zero fitted intercept. We report both stage-specific refitting and transfer of the acquisition-stage decoder without refitting. No test labels enter fitting or parameter selection. Curves and SD bands describe variation across seeds; stages remain paired. No confirmatory decoder tests are performed.
+
+\subsection{Post-review exploratory diagnostics}\label{sec:diagnosticmethods}
+After receiving the supplied review, we added two descriptive checks without altering the locked family. First, for covariance induction, both compared variants and both scaling strengths, 120 full baseline trajectories were regenerated across the same 30 seeds. All complete-state hashes and archived phase arrays matched exactly. In the 60 trajectories trained with $\kappa=0.02$, two additional interventions began at $P_2$: disable efficacy proposals but retain scaling, or disable scaling but retain efficacy proposals. All drives and the neural, chemical, eligibility, mean-activity, and weight states at $P_2$ were preserved. These 120 intervention trajectories therefore isolate retention-phase components without changing acquisition or reversal.
+
+Second, the fixed acquisition decoder's signed held-out score separation was computed as the class-mean score difference divided by the pooled within-class sample SD. Labels retain cue A/B identity at every stage. We also removed the known additive observation noise from the archived features to describe their class-mean separation; stochastic input variation remains. These post-review analyses are exploratory and introduce no significance tests.
+
+\subsection{Numerical verification}
+Separately implemented NumPy replays cover all 432 local-factor trajectories, 3,600 baseline trajectories, and 1,920 replication trajectories. The replication replay checked 30,474,240 neural ticks and 4,915,200 probe ticks, with maximum state disagreement of \mbox{$2.78\times10^{-16}$}. Causal prefixes, frozen weights, and phase snapshots were also checked. Separate dense recurrences and least-squares formulations checked 4,800 readout responses and 2,400 decoder fits.
+
+The manuscript self-check recomputed all primary endpoints from archived NPZs, the 12 exact comparisons and intervals, and all decoder fits/predictions. It also freshly regenerated all 64 seed-86 trajectories, reproducing archived state hashes and arrays bitwise; its independent replay had maximum state error $2.22\times10^{-16}$. These computational consistency checks are separate from biological validation and from the decoder's exploratory status.
+
+\section{Results}
+\subsection{Activity centering changes cue-linked and uncued updates}
+At nonzero background, trace and instantaneous rules produce larger uncued absolute changes than the centered rules in the paired baseline grid (Fig.~\ref{fig:baseline}B). The same centering reduces cue-group change (Fig.~\ref{fig:baseline}A). Showing the five seed trajectories makes clear that a lower mean is not uniform elimination of background modification.
+
+In the specified background-0.12 slice, positive covariance has mean cue change $7.231\times10^{-5}$ versus $2.239\times10^{-4}$ for trace, a ratio of 0.323. Its uncued mean absolute change is $2.813\times10^{-6}$ versus $8.718\times10^{-5}$, a ratio of 0.0323. The positive-covariance control change still ranges from $1.26\times10^{-7}$ to $8.97\times10^{-6}$ across seeds. Appendix~\ref{sec:baseline} reports signed and absolute quantities together to distinguish suppression from cancellation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/baseline_factorial.pdf}
+\caption{Activity-baseline factorial, paired outcome condition. Thin curves and small markers show five weight/input seed means; each averages 12 initial-state, eligibility-time-constant, and delay combinations. Large markers and bars show their mean and population SD. \textbf{A}, Signed cue-group D1 efficacy change. \textbf{B}, Mean absolute per-edge change on uncued D1 controls. Axis multipliers are explicit; these are descriptive finite-seed summaries.}
+\label{fig:baseline}
+\end{figure}
+
+The separate local-factor grid provides a negative case. With background 0.04, a dendritic postsynaptic factor, time constant 1 tick, and delay 32 ticks, mean cue and control D1 excitatory magnitude changes are $3.759\times10^{-6}$ and $4.833\times10^{-6}$. Cue minus control is negative in all three seeds (mean $-1.074\times10^{-6}$, population SD $3.43\times10^{-8}$). A dendritic factor alone therefore does not ensure cue specificity in this selected condition; unequal proposal doses preclude ranking factors by efficiency.
+\FloatBarrier
+
+\subsection{Dose-matched bounds redistribute drift across objectives}
+With covariance induction and $\kappa=0.02$, matched soft bounds increase mean acquisition from 0.006261 to 0.006984, increase absolute retention drift from 0.002224 to 0.003493, and decrease untrained-edge drift from 0.05807 to 0.02674. These changes correspond to $+11.6\%$, $+57.0\%$, and $-54.0\%$, respectively (Fig.~\ref{fig:dose}A--C). All 30 paired differences agree in direction for every endpoint. Both separately Holm-adjusted test families give $p=2.24\times10^{-8}$ for each of these comparisons.
+
+Mean paired differences are $7.240\times10^{-4}$ for acquisition and $1.268\times10^{-3}$ for retention drift. For untrained edges the difference is \mbox{$-3.134\times10^{-2}$}. Figure~\ref{fig:dose}D--F shows descriptive paired bootstrap intervals and all seed differences. These effects prevent a general stability ranking: lower efficacy drift at uncued edges does not imply less change in the post-reversal response contrast.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dose_matched_tradeoff.pdf}
+\caption{Primary legacy-versus-matched comparison for covariance induction, background 0.12, and $\kappa=0.02$. \textbf{A--C}, All 30 paired seed observations; lines preserve seed identity and diamonds mark means. Percentages are ratios of means relative to legacy. \textbf{D--F}, The same matched-minus-legacy differences; vertical jitter only separates points. Black diamonds and capped bars show mean differences and descriptive paired 95\% bootstrap intervals. Dashed lines mark zero. Endpoint scales differ and are indicated on each axis. The three objectives do not share a single direction of improvement.}
+\label{fig:dose}
+\end{figure}
+\FloatBarrier
+
+\subsection{The trade-off depends on scaling and the rate convention}
+Removing activity scaling reverses the matched rule's untrained-edge benefit for both centered induction rules (Fig.~\ref{fig:scaling} and Table~\ref{tab:alltests}). In the covariance condition without scaling, retention-drift medians are only $6.28\times10^{-11}$ and $6.35\times10^{-11}$. Although the adjusted Wilcoxon p-value is 0.000345, that negligible scale does not demonstrate practical memory deterioration.
+
+The native-rate soft bound also differs from the matched comparison. At $\eta=0.2$ with covariance and $\kappa=0.02$, its mean acquisition and retention drift are 0.003986 and 0.001724, both lower than legacy; the matched rate of 0.4008063 yields the opposite directions (Table~\ref{tab:variants}). Higher retention drift thus describes the calibrated rule-and-rate comparison, rather than an intrinsic property of every soft-bound update. The primary contrast also changes zero-weight revival from the legacy sign convention to the configured initial sign. The fixed-sign additive control in Table~\ref{tab:variants} shows why the comparison cannot isolate the boundary function alone. No structural Pareto frontier is established.
+
+\input{main_outcomes}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/scaling_context.pdf}
+\caption{Untrained-edge drift across all four variants under covariance induction. \textbf{A}, No activity scaling. \textbf{B}, Scaling strength 0.02. Dots are the same 30 weight/input seeds in each condition; diamonds and thick bars mark medians and interquartile ranges. Panels use different vertical ranges to resolve within-condition variation; both state the same $10^{-2}$ efficacy multiplier. Matched soft bounds have greater drift than legacy without scaling and smaller drift with scaling. This display adds no tests beyond the locked family.}
+\label{fig:scaling}
+\end{figure}
+
+Outcome controls clarify the composition of drift. Without outcome modulation but with scaling enabled, all variants have mean untrained drift 0.03685. Fully frozen controls have zero drift. The endpoint therefore captures activity scaling as well as outcome-gated plasticity. Appendix~\ref{sec:controls} reports learning, shuffled, no-outcome, and frozen conditions descriptively.
+\FloatBarrier
+
+\subsection{Retention drift is driven primarily by continued scaling}\label{sec:retentiondiagnostic}
+The post-review intervention separates continued three-factor plasticity from activity scaling during retention (Fig.~\ref{fig:retentionintervention}). With efficacy proposals disabled only after reversal, mean retention drift is 0.002224342 for legacy and 0.003492577 for matched soft bounds, essentially the original values. The largest paired change in this endpoint is below $2\times10^{-10}$. Disabling only retention-phase scaling instead gives means $5.90\times10^{-11}$ and $7.32\times10^{-11}$, respectively; every resulting endpoint is below $1.14\times10^{-10}$. The learned networks therefore drift under continued scaling even when retention-phase eligibility proposals are removed. This conditional intervention supports a scaling-driven explanation of the reported retention effect, rather than a substantial residual negative soft-bound update.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/retention_interventions.pdf}
+\caption{Post-review retention-only interventions for covariance induction, trained with $\kappa=0.02$. Acquisition, reversal, and all states at $P_2$ are preserved. \textbf{A}, Original retention versus disabling efficacy proposals after $P_2$; continuing scaling retains the original drift. \textbf{B}, Disabling scaling after $P_2$ while retaining efficacy proposals leaves negligible drift. Dots and connecting lines are the 30 paired weight/input seeds; diamonds show means. The vertical multipliers differ by seven orders of magnitude and are stated on each panel. These exploratory interventions add no confirmatory tests.}
+\label{fig:retentionintervention}
+\end{figure}
+\FloatBarrier
+
+\subsection{Acquisition decoding does not imply stable decoder transfer}
+For covariance induction and $\kappa=0.02$, acquisition-stage held-out accuracy is 58.8\% for legacy and 59.2\% for the matched soft bound (Fig.~\ref{fig:readout}). Refitting the decoder at each stage asks a different question from preserving one readout: with the acquisition decoder fixed, accuracy falls after reversal to 48.2\% and 45.6\%, and is 49.3\% and 47.2\% after cued retention. Frozen controls remain unchanged across stages at a mean of 53.1\%.
+
+At zero scaling, acquisition accuracies are 59.6\% and 58.5\%; acquisition-decoder transfer after reversal is 51.6\% and 49.5\%. These exploratory seed means provide no stable matched-soft-bound transfer advantage. Shared trials make stage comparisons paired, and the SD bands describe seed dispersion rather than confidence intervals or biological variability.
+
+Accuracy is measured in a deliberately noisy assay: 16 independently perturbed background sources, four cued sources, random cue amplitude, and observation-noise SD 0.01. At acquisition, the post-review mean absolute class difference across the eight features, after removing only observation noise, is 0.00616 for legacy and 0.00689 for matched bounds. These values provide scale context for the modest accuracy; no noise ablation identifies each source's causal contribution.
+
+Below-chance transfer is compatible with a reversal of cue orientation along the acquisition readout, rather than complete loss of cue information. The post-review signed held-out score separation averages $-0.097$ and $-0.252$ after reversal, with negative signs in 22/30 and 27/30 seeds. After cued retention it remains negative in 21/30 and 29/30 seeds, so near-50\% accuracy alone does not establish a return to an uninformative representation. This is a descriptive orientation diagnostic, not a test of successful behavioral reversal or a significant below-chance effect.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/noisy_readout.pdf}
+\caption{Exploratory noisy-cue decoding for covariance induction and $\kappa=0.02$. \textbf{A}, A separate ridge decoder is fitted at each stage. \textbf{B}, The acquisition decoder is evaluated at all stages without refitting. Lines show means over 30 seeds and bands show $\pm1$ sample SD. The frozen-control mean and chance level are shown separately; the frozen-control SD is omitted for clarity. Training/test streams are independent, with common trials/noise across variants and stages within each seed. Accuracy concerns synthetic A/B identity under artificial noise; no confirmatory decoder inference is made.}
+\label{fig:readout}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion}
+The assay separates three outcomes that are often conflated: acquisition of a probe contrast, subsequent movement of that contrast, and efficacy drift at uncued edges. Activity centering reduces uncued modification in the illustrated conditions while also changing cue-linked updates. First-acquisition dose matching removes a defined proposal-amplitude difference, but does not align all later outcomes. The scaling-dependent reversal and the native-versus-matched comparison identify two conditions needed to interpret the main result: the surrounding stabilization mechanism and the learning-rate convention.
+
+\subsection{Why the comparison depends on scaling and dose}
+The update equations clarify the limits of a simple saturation account. Initially $v\in[0.1,0.3]$, so the matched rule's positive-proposal coefficient $\eta(1-v)$ ranges from 0.281 to 0.361, above the additive coefficient 0.2, whereas its negative-proposal coefficient $\eta v$ ranges from 0.040 to 0.120. Even a symmetric raw proposal would not produce an unbiased walk at a fixed $v$. Writing $z=me$, $z_+=\max(z,0)$, and $z_-=\max(-z,0)$ gives
+\begin{equation}\label{eq:conditional}
+\mathbb{E}[\delta^{\mathrm{soft}}\mid v]=\eta\bigl[(1-v)\mathbb{E}[z_+\mid v]-v\mathbb{E}[z_-\mid v]\bigr].
+\end{equation}
+Under the additional assumption of equal conditional positive and negative proposal means $A$, this becomes $\eta A(1-2v)$ before clipping. Symmetry is illustrative, not established for the assay. The coefficient asymmetry and doubled calibrated rate can thus favor upward movement at small magnitudes; without scaling the mean untrained-edge fraction at $P_4$ is 0.200 for legacy and 0.241 for the matched rule.
+
+With no outcome, Equation~\ref{eq:chemistry} gives $C_{t+1}-0.5=0.8(C_t-0.5)$, so outcome-related gating rapidly relaxes to zero. Scaling acts separately from the soft-bound proposal. Equation~\ref{eq:scaling} increases a positive efficacy when mean postsynaptic activity is below 0.04 and decreases it when activity is above 0.04. Because the rule also changes neural activity, these multiplicative updates follow different paths in the two learned networks. With scaling, mean untrained-edge fractions at $P_4$ are 0.482 and 0.313; a claim that these edges universally approach saturation is unnecessary and unsupported. The interventions in Section~\ref{sec:retentiondiagnostic} show that continued scaling, acting on different post-reversal networks, explains essentially all retention-contrast drift in the tested condition. They do not provide a complete decomposition of the acquisition/reversal contributions to untrained-edge drift. Smaller uncued efficacy drift and larger response-contrast drift can consequently coexist without an intrinsic soft-bound memory penalty.
+
+\subsection{Relation to plasticity and readout models}
+This distinction is consistent with the separate roles of eligibility, reward prediction, and timing in three-factor formulations \citep{fremaux2010,fremaux2016,izhikevich2007}. Experimental retroactive plasticity, sequential neuromodulation, and distinct cortical eligibility traces illustrate why one centered rate product cannot represent all preparations \citep{brzosko2015,brzosko2017,he2015,shindou2019,milstein2021}. Calcium-based plasticity operates at a mechanistic level absent here \citep{graupner2012}. The results concern a specified surrogate, rather than reproduction of those experiments.
+
+Weight dependence and bounded efficacy have an established modeling history \citep{vanrossum2000,gutig2003,morrison2008,fusi2007}. Here the soft boundary is a controlled ingredient, not a newly proposed principle. Fast stabilization and slower homeostasis can serve different purposes \citep{zenke2013,zenke2017}; smaller changes in some weights consequently need not preserve a response readout. Consolidation and protection of task-relevant parameters address additional retention objectives \citep{benna2016,kirkpatrick2017}.
+
+The decoder makes this interpretive limit visible. Refitting asks whether cue identity remains decodable from the current representation; transfer asks whether the acquisition readout remains usable. A fixed readout can become oppositely oriented after contingency reversal, so transfer accuracy and retained information are distinct. Neither readout is a behavioral task with an independently specified reward objective. Reward-trained recurrent networks and e-prop connect eligibility rules to task outputs more directly \citep{miconi2017,bellec2020}, while dendritic and burst-based models address credit assignment in richer architectures \citep{guerguiev2017,payeur2021}. This study neither implements those algorithms nor benchmarks their task performance. Outcome reversal here is also insufficient to establish catastrophic forgetting.
+
+\subsection{Scope and limitations}
+The model uses 32 units with fixed wiring and arbitrary units. One dendritic filter and one adaptation state do not implement morphology, action potentials, active dendritic conductances, calcium, or identified receptor kinetics. Thirty weight/input seeds quantify variation conditional on one topology, not biological replication or graph generalization. Dose calibration equalizes only the specified first-acquisition proposal sum. Endpoint selection used an earlier pilot, and the decoder was designed after the primary summary; these dependencies remain explicit in the protocol record.
+
+The paper's evidence is limited to this synthetic rate model. Separate conductance, recorded-cell calibration, and GPU timing studies in the project do not support its plasticity claims. Numerical agreement verifies implementation consistency. An experimentally calibrated mechanism, broader topologies, and an independently specified learning task remain necessary for biological or task-level conclusions.
+
+\section{Reproducibility and availability}
+The arXiv source package contains the TeX inputs, compiled bibliography, and six vector figures. Ancillary files provide frozen seed-level JSON summaries, protocols, diagnostic summaries, selected source, licensing notices, and a statistical-summary audit. This compact audit recomputes the 12 paired comparisons, separate Holm adjustments, and descriptive bootstrap intervals from archived endpoint values; it does not recompute endpoints from probe observations or refit decoders.
+
+A separate, locally prepared full reproducibility archive supplies lossless endpoint observations for all 30 seeds, noisy-readout features, frozen source, hashes, and validation logs. Its endpoint/test/decoder audit runs without the approximately 1.9~GiB full primary NPZs. Primary extracts retain the exact D1 probe windows and phase arrays used by that audit, with original hashes and extraction manifests; they are not complete trajectories. Omitted probe windows and input fixtures can be regenerated. Full per-tick learning states were checked in memory and then released; their hashes remain.
+
+The full observation and code archive is distributed with \href{https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.3.0}{GitHub release v0.3.0}, together with SHA256 checksums. It is separate from the compact arXiv ancillary files. Release assets identify the evaluated snapshots; the repository base commit alone does not. No persistent DOI has been assigned. Retention interventions and decoder diagnostics are exploratory. All data are synthetic; no animal or human-subject recordings were analyzed.
+
+\section*{Funding}
+The author received no funding for this work.
+
+\input{ai_assistance}
+\FloatBarrier
+\clearpage
+\appendix
+\section{Parameters and additional descriptive results}
+\subsection{Repeated-learning parameters}\label{sec:parameters}
+\input{parameters}
+\subsection{Signed and absolute baseline changes}\label{sec:baseline}
+Table~\ref{tab:baseline} displays both signed and absolute control changes. Their difference matters when positive and negative modifications cancel: for covariance, the signed control mean is $-1.926\times10^{-6}$, whereas the mean absolute per-edge change is $2.521\times10^{-5}$.
+\input{baseline_slice}
+\FloatBarrier
+\clearpage
+\section{Complete locked comparison family}
+Table~\ref{tab:alltests} includes both induction rules and scaling strengths. The distinct $10^{-12}$ scale for zero-scaling retention differences preserves their numerical size rather than equating statistical consistency with a material retention effect.
+\input{all_comparisons}
+\FloatBarrier
+\section{Descriptive outcome controls}\label{sec:controls}
+Table~\ref{tab:controls} retains all efficacy variants and control types. Identical control rows are pooled only in the display, after checking equality of the underlying seed records. No outcomes from these controls were added to the locked statistical family.
+\input{control_summary}
+\FloatBarrier
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

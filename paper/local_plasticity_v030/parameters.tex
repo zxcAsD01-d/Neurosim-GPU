@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering\small
+\caption{Dimensionless repeated-learning parameters. Decays apply per arbitrary tick. The baseline factorial uses its separate learning rate and eligibility-time-constant grid, as stated in the main text.}
+\label{tab:parameters}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule Parameter & Value\\\midrule
+Soma retention $\alpha$; gain $g$ & 0.7; 0.8\\
+Dendrite decay $\rho_d$; adaptation decay $\rho_a$ & $\exp(-1/4)$; $\exp(-1/25)$\\
+Coupling $c$; adaptation strength $k$ & 0.5; 0.3\\
+Centered baseline decays $\rho_p,\rho_q$ & $\exp(-1/64)$ each\\
+Eligibility decay $\rho_e$; maximum efficacy $w_{\max}$ & $\exp(-1/32)$; 0.2\\
+Native rate; calibrated matched rate & 0.2; 0.4008063\\
+Activity-mean decay; target activity & $\exp(-1/256)$; 0.04\\
+Scaling strengths $\kappa$; maximum log-scale per tick & 0 or 0.02; 0.002\\
+Background level; AR(1) coefficient & 0.12; 0.95\\
+Cue amplitude; soma/dendrite teaching drive & 0.4; 0.18/0.3\\
+Concentration uptake; tonic release; positive-outcome coefficient & 0.2; 0.1; 0.8\\
+Receptor half-saturation; tonic occupancy & 0.5; 0.5\\
+Initial concentration; initial neural states & 0.5; zero\\
+Warm-up ticks; episode ticks & 512; 128\\
+Acquisition/reversal/cued/uncued episode counts & 36/36/24/24\\
+\bottomrule\end{tabularx}\end{table}

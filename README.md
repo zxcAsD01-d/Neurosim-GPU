@@ -15,8 +15,8 @@ NeuroLM 在独立的 `llm/neurolm/` 中提供三状态皮层、海马启发记�
 Label Core 在独立的 `emotion/label_core/` 中发布仅推理代码与三份随仓库分发的权重。
 各路线独立安装；引擎、Label Core 及旧 Cortex-LM 保留 CC BY-NC 4.0 范围，NeuroLM 代码、文档和本次发布权重采用 MIT。
 
-引擎稳定版本：[v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0)。
-统一命令行入口和低精度支持随 v0.2.0 之后的主线源码提供。请安装当前源码 checkout。
+引擎稳定版本：[v0.3.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.3.0)，含统一命令行、低精度推理与局部可塑性研究组件。
+本版提供[审定论文源码与复现说明](paper/local_plasticity_v030/README.md)，完整观测数据和 Python 发行包见 Release 附件。
 
 > 仿真引擎采用未经生物数据拟合的速率代理模型，不是全脑、脉冲或多离子通道仿真。
 > “最优主线”指优先采用当前已验证的完整神经核与优化实现，不意味着所有硬件、图、

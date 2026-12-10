@@ -10,3 +10,6 @@
 *.gz binary
 
 *.safetensors binary
+
+# The ancillary manifest hashes exact historical bytes, including line endings.
+paper/local_plasticity_v030/anc/** binary

@@ -49,6 +49,9 @@ from .compartmental import (
     DendriticPELSRuntime,
 )
 from .native_compartmental import NativeDendriticMatrixRuntime, NativeDendriticPELSRuntime
+from .dendritic_plasticity import (
+    DendriticPlasticityConfig, DendriticDopamineMatrixRuntime, DendriticDopaminePELSRuntime,
+)
 from .gomoku import (
     BLACK,
     EMPTY,
@@ -118,6 +121,9 @@ __all__ = [
     "DendriticPELSRuntime",
     "NativeDendriticMatrixRuntime",
     "NativeDendriticPELSRuntime",
+    "DendriticPlasticityConfig",
+    "DendriticDopamineMatrixRuntime",
+    "DendriticDopaminePELSRuntime",
     "BLACK",
     "EMPTY",
     "WHITE",

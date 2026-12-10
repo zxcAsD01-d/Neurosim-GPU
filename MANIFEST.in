@@ -51,3 +51,10 @@ include paper/main.pdf
 
 global-exclude __pycache__/*
 global-exclude *.py[cod]
+
+recursive-include paper/local_plasticity_v030 *.tex *.bib *.bbl *.pdf *.json *.py *.md
+
+include paper/local_plasticity_v030/anc/LICENSE
+include paper/local_plasticity_v030/anc/NOTICE
+include paper/local_plasticity_v030/anc/licensing-notices.zip
+recursive-include paper/local_plasticity_v030/anc/licenses *.txt

@@ -59,6 +59,8 @@ class DendriticTrainingConfig:
     homeostatic_loss_weight: float = 0.02
     adaptation_smoothness_weight: float = 0.01
     dendritic_smoothness_weight: float = 0.005
+    dendritic_loss_weight: float = 0.0
+    adaptation_loss_weight: float = 0.0
     weight_l1: float = 0.0
     weight_l2: float = 1e-5
 
@@ -69,7 +71,8 @@ class DendriticTrainingConfig:
                      "parameter_epsilon", "weight_l1", "weight_l2",
                      "task_loss_weight", "homeostatic_loss_weight",
                      "adaptation_smoothness_weight",
-                     "dendritic_smoothness_weight"):
+                     "dendritic_smoothness_weight", "dendritic_loss_weight",
+                     "adaptation_loss_weight"):
             value = float(getattr(self, name))
             if not math.isfinite(value) or value < 0:
                 raise ValueError(f"{name} must be finite and non-negative")
@@ -288,7 +291,16 @@ class DendriticTrainer:
         dendrites: torch.Tensor,
         adaptations: torch.Tensor,
         targets: torch.Tensor,
+        *,
+        dendritic_targets: torch.Tensor | None = None,
+        adaptation_targets: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
+        """Fit soma traces and explicitly supplied optional state observations.
+
+        Hidden-state loss weights default to zero. A positive weight requires
+        an observed target; the trainer never invents latent observations.
+        All targets are dimensionless model states, not membrane voltages.
+        """
         if states.shape != targets.shape:
             raise ValueError("targets must have the same shape as simulated states")
         if states.device != targets.device or states.dtype != targets.dtype:
@@ -300,8 +312,30 @@ class DendriticTrainer:
         homeostatic = (mean_rate - self.config.target_rate).square().mean()
         adaptation_smoothness = (adaptations[1:] - adaptations[:-1]).square().mean() if len(adaptations) > 1 else states.new_zeros(())
         dendritic_smoothness = (dendrites[1:] - dendrites[:-1]).square().mean() if len(dendrites) > 1 else states.new_zeros(())
-        l1 = self.weight.abs().mean()
-        l2 = self.weight.square().mean()
+        # An isolated cell has no synaptic parameters to regularize. Taking
+        # mean() over its empty vector yields NaN even with coefficient zero.
+        l1 = self.weight.abs().mean() if self.weight.numel() else states.new_zeros(())
+        l2 = self.weight.square().mean() if self.weight.numel() else states.new_zeros(())
+
+        def observed_loss(actual, target, weight, label):
+            if target is None:
+                if weight > 0:
+                    raise ValueError(f"{label} required when its loss weight is positive")
+                return states.new_zeros(())
+            if target.shape != actual.shape:
+                raise ValueError(f"{label} must have the same shape as its state trace")
+            if target.device != actual.device or target.dtype != actual.dtype:
+                raise ValueError(f"{label} must match state device and dtype")
+            if not bool(torch.isfinite(target).all()):
+                raise ValueError(f"{label} must be finite")
+            return torch.nn.functional.mse_loss(actual, target)
+
+        dendritic_task = observed_loss(
+            dendrites, dendritic_targets, self.config.dendritic_loss_weight, "dendritic_targets"
+        )
+        adaptation_task = observed_loss(
+            adaptations, adaptation_targets, self.config.adaptation_loss_weight, "adaptation_targets"
+        )
         total = (
             self.config.task_loss_weight * task
             + self.config.homeostatic_loss_weight * homeostatic
@@ -309,10 +343,14 @@ class DendriticTrainer:
             + self.config.dendritic_smoothness_weight * dendritic_smoothness
             + self.config.weight_l1 * l1
             + self.config.weight_l2 * l2
+            + self.config.dendritic_loss_weight * dendritic_task
+            + self.config.adaptation_loss_weight * adaptation_task
         )
         return {
             "total": total,
             "task": task,
+            "dendritic_task": dendritic_task,
+            "adaptation_task": adaptation_task,
             "homeostatic": homeostatic,
             "adaptation_smoothness": adaptation_smoothness,
             "dendritic_smoothness": dendritic_smoothness,
@@ -338,12 +376,17 @@ class DendriticTrainer:
         dendritic_drive: torch.Tensor | float = 0.0,
         *,
         initial_state: torch.Tensor | None = None,
+        dendritic_targets: torch.Tensor | None = None,
+        adaptation_targets: torch.Tensor | None = None,
     ) -> dict[str, float]:
         self.optimizer.zero_grad(set_to_none=True)
         states, dendrites, adaptations = self.rollout(
             drive, dendritic_drive, initial_state=initial_state, steps=targets.shape[0]
         )
-        terms = self.loss(states, dendrites, adaptations, targets)
+        terms = self.loss(
+            states, dendrites, adaptations, targets,
+            dendritic_targets=dendritic_targets, adaptation_targets=adaptation_targets,
+        )
         if not bool(torch.isfinite(terms["total"])):
             raise FloatingPointError("non-finite training loss; optimizer was not updated")
         terms["total"].backward()
@@ -369,11 +412,16 @@ class DendriticTrainer:
         dendritic_drive: torch.Tensor | float = 0.0,
         *,
         epochs: int,
+        dendritic_targets: torch.Tensor | None = None,
+        adaptation_targets: torch.Tensor | None = None,
     ) -> list[dict[str, float]]:
         if epochs <= 0:
             raise ValueError("epochs must be positive")
         return [
-            self.train_step(drive, targets, dendritic_drive)
+            self.train_step(
+                drive, targets, dendritic_drive,
+                dendritic_targets=dendritic_targets, adaptation_targets=adaptation_targets,
+            )
             for _ in range(epochs)
         ]
 

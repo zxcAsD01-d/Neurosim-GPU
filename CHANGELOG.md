@@ -6,6 +6,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+### Local plasticity and reproducible research
+
+- Publish dendritic three-factor, centered, homeostatic and typed/soft-bound
+  runtimes with checkpoint and regression coverage, plus a separate conductance
+  reference module. No calibrated biological mechanism or CUDA plasticity-training
+  acceleration is claimed.
+- Add optional observed dendritic/adaptation training losses and fix empty-edge
+  regularization NaNs.
+- Archive a reviewed 19-page manuscript and compact/full reproduction assets.
+- Record fixed-topology, dose/scaling and exploratory-decoder limitations;
+  retain AI-assistance disclosures and existing license boundaries.
+- Update package, lock and citation metadata to 0.3.0.
+
+### Earlier mainline changes since 0.2.0
+
+
 ### Label Core inference publication — 2026-11-30
 
 - Publish the archived, maintained NeuroSim Label Core route under emotion/label_core:

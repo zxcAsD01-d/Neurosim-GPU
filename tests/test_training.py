@@ -123,6 +123,67 @@ class DendriticTrainingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             trainer.train_step(0.2, torch.full((2, 2, 10), float("nan"), dtype=initial.dtype))
 
+    def test_isolated_neuron_training_has_no_empty_synapse_nan(self):
+        from neurosim_gpu import SparseTopology
+        _, model, initial, config = self.make()
+        indices = torch.empty(0, dtype=torch.long)
+        graph = SparseTopology.from_edges(10, indices, indices, torch.empty(0, dtype=initial.dtype))
+        trainer = DendriticTrainer(graph, model, initial, config)
+        before = trainer.raw_gain.detach().clone()
+        row = trainer.train_step(0.2, torch.full((8, 2, 10), 0.15, dtype=initial.dtype))
+        self.assertEqual(row["weight_l1"], 0.0)
+        self.assertEqual(row["weight_l2"], 0.0)
+        self.assertTrue(all(torch.isfinite(torch.tensor(value)) for value in row.values()))
+        self.assertFalse(torch.equal(before, trainer.raw_gain.detach()))
+
+    def test_latent_observations_have_explicit_weights_and_gradients(self):
+        from dataclasses import replace
+        graph, model, initial, config = self.make()
+        config = replace(config, dendritic_loss_weight=2.0, adaptation_loss_weight=3.0)
+        trainer = DendriticTrainer(graph, model, initial, config)
+        traces = trainer.rollout(0.2, dendritic_drive=0.1, steps=6)
+        targets = [trace.detach().clone() for trace in traces]
+        targets[1] += 0.1
+        targets[2] += 0.2
+        terms = trainer.loss(*traces, targets[0], dendritic_targets=targets[1], adaptation_targets=targets[2])
+        self.assertAlmostEqual(float(terms["dendritic_task"].detach()), 0.01)
+        self.assertAlmostEqual(float(terms["adaptation_task"].detach()), 0.04)
+        expected = (terms["task"] + 2 * terms["dendritic_task"] + 3 * terms["adaptation_task"]
+                    + config.homeostatic_loss_weight * terms["homeostatic"]
+                    + config.adaptation_smoothness_weight * terms["adaptation_smoothness"]
+                    + config.dendritic_smoothness_weight * terms["dendritic_smoothness"]
+                    + config.weight_l1 * terms["weight_l1"] + config.weight_l2 * terms["weight_l2"])
+        torch.testing.assert_close(terms["total"], expected)
+        latent_loss = 2 * terms["dendritic_task"] + 3 * terms["adaptation_task"]
+        latent_loss.backward()
+        for name in ("raw_dendrite_decay", "raw_adaptation_decay"):
+            grad = getattr(trainer, name).grad
+            self.assertIsNotNone(grad)
+            self.assertGreater(float(grad.abs().sum()), 0.0)
+        history = trainer.fit(0.2, targets[0], 0.1, epochs=2, dendritic_targets=targets[1], adaptation_targets=targets[2])
+        self.assertEqual(len(history), 2)
+
+    def test_positive_latent_weight_requires_a_valid_observation(self):
+        from dataclasses import replace
+        graph, model, initial, config = self.make()
+        trainer = DendriticTrainer(graph, model, initial, replace(config, dendritic_loss_weight=1.0))
+        traces = trainer.rollout(0.2, steps=4)
+        targets = traces[0].detach()
+        with self.assertRaisesRegex(ValueError, "dendritic_targets required"):
+            trainer.loss(*traces, targets)
+        with self.assertRaisesRegex(ValueError, "same shape"):
+            trainer.loss(*traces, targets, dendritic_targets=targets[:1])
+        with self.assertRaisesRegex(ValueError, "finite"):
+            trainer.loss(*traces, targets, dendritic_targets=torch.full_like(targets, float("nan")))
+        with self.assertRaisesRegex(ValueError, "dtype"):
+            trainer.loss(*traces, targets, dendritic_targets=targets.float())
+
+    def test_latent_loss_coefficients_are_checked(self):
+        for name in ("dendritic_loss_weight", "adaptation_loss_weight"):
+            for value in (-1.0, float("nan"), float("inf")):
+                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                    DendriticTrainingConfig(**{name: value})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,9 +9,9 @@ abstract: >-
   multi-rate scheduler, with native fused CUDA kernels and measured performance
   and accuracy reports.
 type: software
-version: 0.2.0
-date-released: 2026-11-17
-license: Apache-2.0
+version: 0.3.0
+date-released: 2026-12-10
+license: CC-BY-NC-4.0
 keywords:
   - computational neuroscience
   - sparse neural simulation

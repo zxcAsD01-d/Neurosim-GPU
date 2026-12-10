@@ -1,0 +1,5590 @@
+{
+  "status": "passed",
+  "scope": "Post-review descriptive diagnostic; no significance tests or noise ablation. Labels retain A/B identity across stages.",
+  "readout_groups": [
+    {
+      "control": "learning",
+      "variant": "legacy",
+      "stage": 0,
+      "mean_signed_dprime": 0.08431126425020971,
+      "negative_signed_dprime_seeds": 11,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.5130208333333334
+    },
+    {
+      "control": "learning",
+      "variant": "legacy",
+      "stage": 1,
+      "mean_signed_dprime": 0.47952402069498173,
+      "negative_signed_dprime_seeds": 1,
+      "mean_absolute_noiseless_feature_class_gap": 0.006158997848494648,
+      "mean_accuracy": 0.58828125
+    },
+    {
+      "control": "learning",
+      "variant": "legacy",
+      "stage": 2,
+      "mean_signed_dprime": -0.0973193565893846,
+      "negative_signed_dprime_seeds": 22,
+      "mean_absolute_noiseless_feature_class_gap": 0.00239552681580586,
+      "mean_accuracy": 0.48151041666666666
+    },
+    {
+      "control": "learning",
+      "variant": "legacy",
+      "stage": 3,
+      "mean_signed_dprime": -0.12263114444321505,
+      "negative_signed_dprime_seeds": 21,
+      "mean_absolute_noiseless_feature_class_gap": 0.004260503077716583,
+      "mean_accuracy": 0.49322916666666666
+    },
+    {
+      "control": "learning",
+      "variant": "legacy",
+      "stage": 4,
+      "mean_signed_dprime": -0.12739279492732405,
+      "negative_signed_dprime_seeds": 21,
+      "mean_absolute_noiseless_feature_class_gap": 0.004985692692855504,
+      "mean_accuracy": 0.4981770833333333
+    },
+    {
+      "control": "learning",
+      "variant": "soft_matched",
+      "stage": 0,
+      "mean_signed_dprime": 0.05982756547450708,
+      "negative_signed_dprime_seeds": 11,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.5166666666666667
+    },
+    {
+      "control": "learning",
+      "variant": "soft_matched",
+      "stage": 1,
+      "mean_signed_dprime": 0.46697676359160256,
+      "negative_signed_dprime_seeds": 2,
+      "mean_absolute_noiseless_feature_class_gap": 0.006893694962085265,
+      "mean_accuracy": 0.5921875
+    },
+    {
+      "control": "learning",
+      "variant": "soft_matched",
+      "stage": 2,
+      "mean_signed_dprime": -0.2522709598547091,
+      "negative_signed_dprime_seeds": 27,
+      "mean_absolute_noiseless_feature_class_gap": 0.004364213115767772,
+      "mean_accuracy": 0.4557291666666667
+    },
+    {
+      "control": "learning",
+      "variant": "soft_matched",
+      "stage": 3,
+      "mean_signed_dprime": -0.30674245815270207,
+      "negative_signed_dprime_seeds": 29,
+      "mean_absolute_noiseless_feature_class_gap": 0.006879736728709183,
+      "mean_accuracy": 0.47239583333333335
+    },
+    {
+      "control": "learning",
+      "variant": "soft_matched",
+      "stage": 4,
+      "mean_signed_dprime": -0.3208900569206309,
+      "negative_signed_dprime_seeds": 29,
+      "mean_absolute_noiseless_feature_class_gap": 0.007990925880158416,
+      "mean_accuracy": 0.484375
+    },
+    {
+      "control": "frozen",
+      "variant": "legacy",
+      "stage": 0,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "legacy",
+      "stage": 1,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "legacy",
+      "stage": 2,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "legacy",
+      "stage": 3,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "legacy",
+      "stage": 4,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "soft_matched",
+      "stage": 0,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "soft_matched",
+      "stage": 1,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "soft_matched",
+      "stage": 2,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "soft_matched",
+      "stage": 3,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    },
+    {
+      "control": "frozen",
+      "variant": "soft_matched",
+      "stage": 4,
+      "mean_signed_dprime": 0.1814107204278624,
+      "negative_signed_dprime_seeds": 5,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017850046491991512,
+      "mean_accuracy": 0.53125
+    }
+  ],
+  "records": [
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.3692031217270129,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.00650860318077316,
+      "mean_absolute_noiseless_feature_class_gap": 0.00392623618600317,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.5161848079359868,
+      "mean_absolute_noiseless_feature_class_gap": 0.004361843500276243,
+      "accuracy": 0.4140625
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.5540699859564473,
+      "mean_absolute_noiseless_feature_class_gap": 0.006664431958366089,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.5480896062172541,
+      "mean_absolute_noiseless_feature_class_gap": 0.007387822996441138,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.47828202192369856,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": -0.043618855081337185,
+      "mean_absolute_noiseless_feature_class_gap": 0.00453272826309238,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.6749758100263822,
+      "mean_absolute_noiseless_feature_class_gap": 0.006739381573301577,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.7556740663408414,
+      "mean_absolute_noiseless_feature_class_gap": 0.009880354888723287,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.7639434979939725,
+      "mean_absolute_noiseless_feature_class_gap": 0.011014245801731748,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 86,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.31663125589329855,
+      "mean_absolute_noiseless_feature_class_gap": 0.002457588194704833,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.3353389018298194,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7503745557901481,
+      "mean_absolute_noiseless_feature_class_gap": 0.008194490586123725,
+      "accuracy": 0.65625
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.1489534667535278,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008068550482756135,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.1100192722012254,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014993582174552197,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.09145897384746406,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019618616067794796,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.2990271217875384,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7359864052614744,
+      "mean_absolute_noiseless_feature_class_gap": 0.009324102902123536,
+      "accuracy": 0.6640625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.013472116682630007,
+      "mean_absolute_noiseless_feature_class_gap": 0.0016189594019636626,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.08310019750337862,
+      "mean_absolute_noiseless_feature_class_gap": 0.0033118293463974243,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.11123866451832622,
+      "mean_absolute_noiseless_feature_class_gap": 0.004275925988228303,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 87,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.38581274021105005,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020074526855222413,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.3414489471925891,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.2134738331571669,
+      "mean_absolute_noiseless_feature_class_gap": 0.004654454750242391,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.4649687778172914,
+      "mean_absolute_noiseless_feature_class_gap": 0.003179362928696876,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.40346384356878234,
+      "mean_absolute_noiseless_feature_class_gap": 0.005255581739378275,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3867005938995858,
+      "mean_absolute_noiseless_feature_class_gap": 0.006073920897005805,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.3524791300409749,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.21745250739705954,
+      "mean_absolute_noiseless_feature_class_gap": 0.005241522998595508,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.5947910788788509,
+      "mean_absolute_noiseless_feature_class_gap": 0.005332129402734907,
+      "accuracy": 0.3984375
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.5552396815800014,
+      "mean_absolute_noiseless_feature_class_gap": 0.008123357902193002,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.5416348508377724,
+      "mean_absolute_noiseless_feature_class_gap": 0.009381464100359366,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 88,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.3184066768052989,
+      "mean_absolute_noiseless_feature_class_gap": 0.001856131955599181,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.23306634165373508,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": -0.02125375491110542,
+      "mean_absolute_noiseless_feature_class_gap": 0.0035033416146623628,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.3598572538144639,
+      "mean_absolute_noiseless_feature_class_gap": 0.004779161462634667,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.3596651061606636,
+      "mean_absolute_noiseless_feature_class_gap": 0.007376618206848156,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3617697698842352,
+      "mean_absolute_noiseless_feature_class_gap": 0.008455882983940618,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.23894947863536933,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": -0.03802777050448849,
+      "mean_absolute_noiseless_feature_class_gap": 0.0037928362750412835,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.5022357617501689,
+      "mean_absolute_noiseless_feature_class_gap": 0.007591462083084751,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.5586584384288366,
+      "mean_absolute_noiseless_feature_class_gap": 0.010885010890411134,
+      "accuracy": 0.4140625
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.5794287922685825,
+      "mean_absolute_noiseless_feature_class_gap": 0.012448387251238612,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 89,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.023916336965233938,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030566377264019083,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.3437282796985628,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5980087103121602,
+      "mean_absolute_noiseless_feature_class_gap": 0.00835162877477921,
+      "accuracy": 0.609375
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.09807099524579108,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006678800437558987,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.14026438883289916,
+      "mean_absolute_noiseless_feature_class_gap": 0.0016163336926481552,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.14696997166141162,
+      "mean_absolute_noiseless_feature_class_gap": 0.001877783850335683,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.3270018205939358,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5930586114575672,
+      "mean_absolute_noiseless_feature_class_gap": 0.00930559089831225,
+      "accuracy": 0.609375
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.09323302798029967,
+      "mean_absolute_noiseless_feature_class_gap": 0.0018708532778724104,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.1247122600823154,
+      "mean_absolute_noiseless_feature_class_gap": 0.0036518358062170003,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.1306607861532017,
+      "mean_absolute_noiseless_feature_class_gap": 0.004231805929219139,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 90,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2926728923867969,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019184380194026086,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.2448230576624171,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.5859375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6429723231317419,
+      "mean_absolute_noiseless_feature_class_gap": 0.00738271172716176,
+      "accuracy": 0.6953125
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.07276940402078894,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012002874936274948,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.04057288695624619,
+      "mean_absolute_noiseless_feature_class_gap": 0.0034311226935583817,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.06722700175087827,
+      "mean_absolute_noiseless_feature_class_gap": 0.004138842108983756,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.25043310809524727,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6479469111924785,
+      "mean_absolute_noiseless_feature_class_gap": 0.008055448911131436,
+      "accuracy": 0.671875
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.07520715226990073,
+      "mean_absolute_noiseless_feature_class_gap": 0.0033668080191238373,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.20953092385447333,
+      "mean_absolute_noiseless_feature_class_gap": 0.00660221738594506,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.24360513940472298,
+      "mean_absolute_noiseless_feature_class_gap": 0.007758437982322957,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 91,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.26309266539830894,
+      "mean_absolute_noiseless_feature_class_gap": 0.001002764927070046,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.39315584226736155,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6328125
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7582303062994259,
+      "mean_absolute_noiseless_feature_class_gap": 0.005729608841684414,
+      "accuracy": 0.6953125
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.10590744818861877,
+      "mean_absolute_noiseless_feature_class_gap": 0.0036390259122310053,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.034030602827995686,
+      "mean_absolute_noiseless_feature_class_gap": 0.006331999830065713,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.018193126953218848,
+      "mean_absolute_noiseless_feature_class_gap": 0.007371975033517725,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.32242134951437434,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7195536770625203,
+      "mean_absolute_noiseless_feature_class_gap": 0.006691296028147277,
+      "accuracy": 0.6875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.19204031192331036,
+      "mean_absolute_noiseless_feature_class_gap": 0.005949576064185795,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.2916476652031418,
+      "mean_absolute_noiseless_feature_class_gap": 0.009272080482391826,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.31881266945197906,
+      "mean_absolute_noiseless_feature_class_gap": 0.01083823534963943,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 92,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.5694191126148039,
+      "mean_absolute_noiseless_feature_class_gap": 0.0023233137026805934,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.08193694013957202,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4956347901677652,
+      "mean_absolute_noiseless_feature_class_gap": 0.004981438754086245,
+      "accuracy": 0.5859375
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.22128583673353433,
+      "mean_absolute_noiseless_feature_class_gap": 0.004435356226898729,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.21362835781258555,
+      "mean_absolute_noiseless_feature_class_gap": 0.006472364837246198,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.20670650613057778,
+      "mean_absolute_noiseless_feature_class_gap": 0.00727668668632254,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.08078581703881345,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.45197852170881975,
+      "mean_absolute_noiseless_feature_class_gap": 0.005614625216667375,
+      "accuracy": 0.5859375
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.4546576726576748,
+      "mean_absolute_noiseless_feature_class_gap": 0.006994857044053979,
+      "accuracy": 0.390625
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.4933903215860488,
+      "mean_absolute_noiseless_feature_class_gap": 0.00988205955859716,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.49817318687244944,
+      "mean_absolute_noiseless_feature_class_gap": 0.01122083096910649,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 93,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.23856359565129753,
+      "mean_absolute_noiseless_feature_class_gap": 0.0022212728633212663,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.179687884469947,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.34765539169919984,
+      "mean_absolute_noiseless_feature_class_gap": 0.006590750976064442,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.08175333742064574,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008453700524137095,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.01404628379137271,
+      "mean_absolute_noiseless_feature_class_gap": 0.0015398855644733816,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.0449701289211362,
+      "mean_absolute_noiseless_feature_class_gap": 0.0018180218797030617,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.1715156776376442,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.31138950746993954,
+      "mean_absolute_noiseless_feature_class_gap": 0.007170566649212073,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.25676319348087767,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025968574900718353,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.2477697380418941,
+      "mean_absolute_noiseless_feature_class_gap": 0.004063618251490721,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2386881462029954,
+      "mean_absolute_noiseless_feature_class_gap": 0.004754525973059335,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 94,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.17037514802340123,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019831262413862755,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.17427776395019864,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5015540481153458,
+      "mean_absolute_noiseless_feature_class_gap": 0.005427644243408187,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.02240349242263844,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017198936689031075,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.0383852391523628,
+      "mean_absolute_noiseless_feature_class_gap": 0.002904479967017106,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.04285311438579521,
+      "mean_absolute_noiseless_feature_class_gap": 0.003400219625032135,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.16253845212926096,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4801422452198338,
+      "mean_absolute_noiseless_feature_class_gap": 0.006117071120439338,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.18052053890048939,
+      "mean_absolute_noiseless_feature_class_gap": 0.0033029262564212027,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.21317113911892935,
+      "mean_absolute_noiseless_feature_class_gap": 0.005032045966987865,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.22277559746012376,
+      "mean_absolute_noiseless_feature_class_gap": 0.0058513312554322105,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 95,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.22407372898336855,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009768571404203024,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.029653684476474644,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.44230225154648206,
+      "mean_absolute_noiseless_feature_class_gap": 0.005310533737754107,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.05913535442245177,
+      "mean_absolute_noiseless_feature_class_gap": 0.002966826884092852,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.18943898395772288,
+      "mean_absolute_noiseless_feature_class_gap": 0.005923361074040656,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2158015598044355,
+      "mean_absolute_noiseless_feature_class_gap": 0.006881533010664013,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.027096863082612097,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4411319841518961,
+      "mean_absolute_noiseless_feature_class_gap": 0.0059617747336874125,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.13367601648846208,
+      "mean_absolute_noiseless_feature_class_gap": 0.005086614082297693,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.2648153613172123,
+      "mean_absolute_noiseless_feature_class_gap": 0.00868442844153847,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2977802477205571,
+      "mean_absolute_noiseless_feature_class_gap": 0.009990773139691109,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 96,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.16464674033736282,
+      "mean_absolute_noiseless_feature_class_gap": 0.001791000431827066,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.040573419320398804,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.377495000422692,
+      "mean_absolute_noiseless_feature_class_gap": 0.006832572121792498,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.136950160351943,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009690734260447849,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.20086669266742518,
+      "mean_absolute_noiseless_feature_class_gap": 0.002564098569913814,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2106731748766076,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030509871503733264,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.0537301053499381,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.3900948760560988,
+      "mean_absolute_noiseless_feature_class_gap": 0.007702558583702182,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.21506939093348296,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025913717173806808,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.2818950677523072,
+      "mean_absolute_noiseless_feature_class_gap": 0.004962538914754805,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2943086397108724,
+      "mean_absolute_noiseless_feature_class_gap": 0.005740869818656095,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 97,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.20742961688379116,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009824198005974763,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.4022601067132146,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.8213389249570111,
+      "mean_absolute_noiseless_feature_class_gap": 0.007613019536179572,
+      "accuracy": 0.640625
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.27387160005025496,
+      "mean_absolute_noiseless_feature_class_gap": 0.002153802476152944,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.12880805205399595,
+      "mean_absolute_noiseless_feature_class_gap": 0.004502362712407313,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.09409340970881784,
+      "mean_absolute_noiseless_feature_class_gap": 0.0053324942026979774,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.39628140012749974,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.84577021039651,
+      "mean_absolute_noiseless_feature_class_gap": 0.008733290552560651,
+      "accuracy": 0.640625
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.11221203291800515,
+      "mean_absolute_noiseless_feature_class_gap": 0.00440576062133266,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.047420282441966735,
+      "mean_absolute_noiseless_feature_class_gap": 0.007601470158032587,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.09246240312770634,
+      "mean_absolute_noiseless_feature_class_gap": 0.00894443727626546,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 98,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.41416300248819954,
+      "mean_absolute_noiseless_feature_class_gap": 0.0006946988455865622,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.08748183967075585,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4405978925076523,
+      "mean_absolute_noiseless_feature_class_gap": 0.003955202862431648,
+      "accuracy": 0.6328125
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.271473443848792,
+      "mean_absolute_noiseless_feature_class_gap": 0.005176119845499181,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.3232033302504216,
+      "mean_absolute_noiseless_feature_class_gap": 0.007621535799971438,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3296356631101086,
+      "mean_absolute_noiseless_feature_class_gap": 0.008351947109208068,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.09432253944340066,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.41276912788198483,
+      "mean_absolute_noiseless_feature_class_gap": 0.004221437019208579,
+      "accuracy": 0.6328125
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.4516688728360723,
+      "mean_absolute_noiseless_feature_class_gap": 0.007978934986642126,
+      "accuracy": 0.421875
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.5110907063060961,
+      "mean_absolute_noiseless_feature_class_gap": 0.011369318406349124,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.519825866596811,
+      "mean_absolute_noiseless_feature_class_gap": 0.01253823773334781,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 99,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.009854437933883678,
+      "mean_absolute_noiseless_feature_class_gap": 0.002925622955306868,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.06964335141894203,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.18157109672222402,
+      "mean_absolute_noiseless_feature_class_gap": 0.005469207549133528,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.04993953164528025,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030316084195457934,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.04312068369933864,
+      "mean_absolute_noiseless_feature_class_gap": 0.0049113338886292435,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.042409901928198095,
+      "mean_absolute_noiseless_feature_class_gap": 0.005562088562183964,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.03277638226348858,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.1411640650367713,
+      "mean_absolute_noiseless_feature_class_gap": 0.006106125801074448,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.17848765649809578,
+      "mean_absolute_noiseless_feature_class_gap": 0.005315820579432704,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.21305152274072017,
+      "mean_absolute_noiseless_feature_class_gap": 0.008008301221285267,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2244941516679009,
+      "mean_absolute_noiseless_feature_class_gap": 0.009064672085555822,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 100,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.12558673235428724,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013611292527087645,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.02921472424008867,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.39621574077748933,
+      "mean_absolute_noiseless_feature_class_gap": 0.004550595872856177,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.20332460288327878,
+      "mean_absolute_noiseless_feature_class_gap": 0.0036180163954491447,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.32508031720100167,
+      "mean_absolute_noiseless_feature_class_gap": 0.00660889675224033,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3667024543661781,
+      "mean_absolute_noiseless_feature_class_gap": 0.008249650337330834,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.03650069107909165,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.38908298854916673,
+      "mean_absolute_noiseless_feature_class_gap": 0.005020424112353887,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.3424303797480928,
+      "mean_absolute_noiseless_feature_class_gap": 0.00592170778994024,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.4728143529810793,
+      "mean_absolute_noiseless_feature_class_gap": 0.009541795049225161,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.5265483225085708,
+      "mean_absolute_noiseless_feature_class_gap": 0.01182491782827637,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 101,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.14396652690651077,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014185650656778747,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.20678332865892074,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5840205873073526,
+      "mean_absolute_noiseless_feature_class_gap": 0.006855747336782268,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.023627148641067755,
+      "mean_absolute_noiseless_feature_class_gap": 0.001962317994681027,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.01050279763539859,
+      "mean_absolute_noiseless_feature_class_gap": 0.0038700684329087557,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.005780049788658831,
+      "mean_absolute_noiseless_feature_class_gap": 0.004543642005010198,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.1603685446003826,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5095037091905574,
+      "mean_absolute_noiseless_feature_class_gap": 0.007398011190423317,
+      "accuracy": 0.609375
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.2831217341825424,
+      "mean_absolute_noiseless_feature_class_gap": 0.0043239722362727676,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.34451016419746333,
+      "mean_absolute_noiseless_feature_class_gap": 0.007526121448697455,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.35548303854260255,
+      "mean_absolute_noiseless_feature_class_gap": 0.00879022370314728,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 102,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.18524545646496354,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012327217898139239,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.012891884295666877,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5491929820818081,
+      "mean_absolute_noiseless_feature_class_gap": 0.0063350305047720126,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.1535039055968636,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012281863748769212,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.2213884384004567,
+      "mean_absolute_noiseless_feature_class_gap": 0.0029405328289793912,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.23029521468794462,
+      "mean_absolute_noiseless_feature_class_gap": 0.0036196093061841364,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.0077830909481298415,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6069063810013495,
+      "mean_absolute_noiseless_feature_class_gap": 0.0073849094628470075,
+      "accuracy": 0.5859375
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.24818060922559435,
+      "mean_absolute_noiseless_feature_class_gap": 0.0026097266036298667,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.32778151984236564,
+      "mean_absolute_noiseless_feature_class_gap": 0.004785521058453983,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3467387313180343,
+      "mean_absolute_noiseless_feature_class_gap": 0.0057909290849527725,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 103,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.008464502068956617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010058329874975988,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.0818117780734332,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4451622562183554,
+      "mean_absolute_noiseless_feature_class_gap": 0.007161448807565904,
+      "accuracy": 0.609375
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.33260126973963233,
+      "mean_absolute_noiseless_feature_class_gap": 0.0015784227701037615,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.3005858024855001,
+      "mean_absolute_noiseless_feature_class_gap": 0.0031320073702331168,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.2894653435722142,
+      "mean_absolute_noiseless_feature_class_gap": 0.0037868986899386187,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.12173947224967,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.43339468112046536,
+      "mean_absolute_noiseless_feature_class_gap": 0.008014926280846879,
+      "accuracy": 0.6171875
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.4347556324005751,
+      "mean_absolute_noiseless_feature_class_gap": 0.003305563132058081,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.41809110321596366,
+      "mean_absolute_noiseless_feature_class_gap": 0.005525511862114112,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.40939789751707384,
+      "mean_absolute_noiseless_feature_class_gap": 0.006590732162478219,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 104,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.045547549533810364,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013229547660762514,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.003990042109029208,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.41103206759095917,
+      "mean_absolute_noiseless_feature_class_gap": 0.005798009701345204,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.19046875233528127,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025832804126862787,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.280997066705803,
+      "mean_absolute_noiseless_feature_class_gap": 0.005630779529699014,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.29840032745581885,
+      "mean_absolute_noiseless_feature_class_gap": 0.006623689687247778,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.0010786415909905748,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.399943859477418,
+      "mean_absolute_noiseless_feature_class_gap": 0.0062197673256333495,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.32655519540711647,
+      "mean_absolute_noiseless_feature_class_gap": 0.00482109849781355,
+      "accuracy": 0.40625
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.42472376251794053,
+      "mean_absolute_noiseless_feature_class_gap": 0.008608653957801936,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.44660200885117135,
+      "mean_absolute_noiseless_feature_class_gap": 0.009981010891140028,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 105,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.12971023564787873,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008232714781941986,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.2394111745347076,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.467141292970121,
+      "mean_absolute_noiseless_feature_class_gap": 0.0065448804836507396,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.3645672325620223,
+      "mean_absolute_noiseless_feature_class_gap": 0.002382455779694214,
+      "accuracy": 0.40625
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.38361758119528305,
+      "mean_absolute_noiseless_feature_class_gap": 0.00431506431346551,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3849597136416877,
+      "mean_absolute_noiseless_feature_class_gap": 0.005069785371347271,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.3127900276997119,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4779265177087714,
+      "mean_absolute_noiseless_feature_class_gap": 0.007793999579587778,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.48482310300309495,
+      "mean_absolute_noiseless_feature_class_gap": 0.0041533032069992065,
+      "accuracy": 0.421875
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.5131312068814857,
+      "mean_absolute_noiseless_feature_class_gap": 0.006512429294947532,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.5198298605424043,
+      "mean_absolute_noiseless_feature_class_gap": 0.007639470790042855,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 106,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.45042751936401043,
+      "mean_absolute_noiseless_feature_class_gap": 0.00169979320001412,
+      "accuracy": 0.6015625
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.06059319616775515,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7074777253095998,
+      "mean_absolute_noiseless_feature_class_gap": 0.007699984691865365,
+      "accuracy": 0.6328125
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.15759429628798957,
+      "mean_absolute_noiseless_feature_class_gap": 0.0021104129712126293,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.19071152654428836,
+      "mean_absolute_noiseless_feature_class_gap": 0.00353932769473675,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.19481353288994555,
+      "mean_absolute_noiseless_feature_class_gap": 0.004019639179713558,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.021640718846833048,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6916322743121157,
+      "mean_absolute_noiseless_feature_class_gap": 0.008569813380418193,
+      "accuracy": 0.6484375
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.34054527070486995,
+      "mean_absolute_noiseless_feature_class_gap": 0.004453385291586055,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.3801938344543412,
+      "mean_absolute_noiseless_feature_class_gap": 0.006907778026777941,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.38667495762908827,
+      "mean_absolute_noiseless_feature_class_gap": 0.00789704445040781,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 107,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.18827981373240613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0010721040416526834,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.44383281232790567,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.4678169746329773,
+      "mean_absolute_noiseless_feature_class_gap": 0.004396214769717422,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.3627083088831757,
+      "mean_absolute_noiseless_feature_class_gap": 0.004156822331713437,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.38130315785199115,
+      "mean_absolute_noiseless_feature_class_gap": 0.0066634607525313016,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.39260658975446533,
+      "mean_absolute_noiseless_feature_class_gap": 0.007601535727680209,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.3538623822302643,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.3957614039849114,
+      "mean_absolute_noiseless_feature_class_gap": 0.005047775081825582,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.24222259549343034,
+      "mean_absolute_noiseless_feature_class_gap": 0.006538952345630024,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.21437490775439966,
+      "mean_absolute_noiseless_feature_class_gap": 0.009811911918006549,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.20603744442575242,
+      "mean_absolute_noiseless_feature_class_gap": 0.011166764949524278,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 108,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.5485038404540978,
+      "mean_absolute_noiseless_feature_class_gap": 0.002668289983781771,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.1655891879239125,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6872821595390918,
+      "mean_absolute_noiseless_feature_class_gap": 0.00903848957711286,
+      "accuracy": 0.6640625
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.04369975927918914,
+      "mean_absolute_noiseless_feature_class_gap": 0.0003573018897121147,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.03294885663663763,
+      "mean_absolute_noiseless_feature_class_gap": 0.0013518545469840462,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.052133660868302525,
+      "mean_absolute_noiseless_feature_class_gap": 0.001839383943432596,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.13105689771356613,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6764357676181862,
+      "mean_absolute_noiseless_feature_class_gap": 0.010011778713302237,
+      "accuracy": 0.65625
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.2124277239049923,
+      "mean_absolute_noiseless_feature_class_gap": 0.0018794885438160416,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.1629185186862942,
+      "mean_absolute_noiseless_feature_class_gap": 0.0018970252843509162,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.147389999601623,
+      "mean_absolute_noiseless_feature_class_gap": 0.0019518659481927488,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 109,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2134486626068467,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025208606012048357,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.026414532405433407,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.3335441431547209,
+      "mean_absolute_noiseless_feature_class_gap": 0.005921511450143531,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.11347074183958487,
+      "mean_absolute_noiseless_feature_class_gap": 0.0017267330370337695,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.12217451229980185,
+      "mean_absolute_noiseless_feature_class_gap": 0.0031960647745122124,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.12593971529259151,
+      "mean_absolute_noiseless_feature_class_gap": 0.003897940041443417,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.0012247083632821734,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.30936688382432875,
+      "mean_absolute_noiseless_feature_class_gap": 0.006499472264762961,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.27131360088055617,
+      "mean_absolute_noiseless_feature_class_gap": 0.0037107300383987314,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.3313012187461429,
+      "mean_absolute_noiseless_feature_class_gap": 0.00592972874576374,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3524175969346603,
+      "mean_absolute_noiseless_feature_class_gap": 0.007139840597685496,
+      "accuracy": 0.46875
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 110,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": -0.016556871357885566,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008581730905811188,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.3617696988779949,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7638577013454504,
+      "mean_absolute_noiseless_feature_class_gap": 0.005991896109330095,
+      "accuracy": 0.6484375
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.21445322621153268,
+      "mean_absolute_noiseless_feature_class_gap": 0.002089637990392286,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.12485502418840375,
+      "mean_absolute_noiseless_feature_class_gap": 0.0029007963999967317,
+      "accuracy": 0.53125
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.10049516576314813,
+      "mean_absolute_noiseless_feature_class_gap": 0.0032079484572135643,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.36642315489666577,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.7523457866177605,
+      "mean_absolute_noiseless_feature_class_gap": 0.006519119332622522,
+      "accuracy": 0.6484375
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.07330317980886122,
+      "mean_absolute_noiseless_feature_class_gap": 0.00433373028987467,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.02192013273373873,
+      "mean_absolute_noiseless_feature_class_gap": 0.006094239111041824,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.05043375012412181,
+      "mean_absolute_noiseless_feature_class_gap": 0.0068502438082147146,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 111,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.5339610467422701,
+      "mean_absolute_noiseless_feature_class_gap": 0.00029550688978638657,
+      "accuracy": 0.5546875
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.11943700547158026,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.15036397349497216,
+      "mean_absolute_noiseless_feature_class_gap": 0.002961335352691956,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.29116777376482705,
+      "mean_absolute_noiseless_feature_class_gap": 0.0057320646838575524,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.36666727754025125,
+      "mean_absolute_noiseless_feature_class_gap": 0.0102258493194404,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.3932439775601123,
+      "mean_absolute_noiseless_feature_class_gap": 0.012375019098325677,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -0.15430725191303835,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.1405365559422674,
+      "mean_absolute_noiseless_feature_class_gap": 0.0035541025702704354,
+      "accuracy": 0.5390625
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.4807578718832213,
+      "mean_absolute_noiseless_feature_class_gap": 0.008281659759712977,
+      "accuracy": 0.4375
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.5997829494155114,
+      "mean_absolute_noiseless_feature_class_gap": 0.01311623877592535,
+      "accuracy": 0.4296875
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.6499367355248742,
+      "mean_absolute_noiseless_feature_class_gap": 0.01589632552519163,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 112,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2369020782527008,
+      "mean_absolute_noiseless_feature_class_gap": 0.00408021044154153,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.21348927969907594,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6354417561184781,
+      "mean_absolute_noiseless_feature_class_gap": 0.010683980330667111,
+      "accuracy": 0.65625
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.15347973305863521,
+      "mean_absolute_noiseless_feature_class_gap": 0.0007923887958143556,
+      "accuracy": 0.4609375
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.05658262759058575,
+      "mean_absolute_noiseless_feature_class_gap": 0.0014397478977136368,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.03064750381980384,
+      "mean_absolute_noiseless_feature_class_gap": 0.00170786233683559,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.2055882180464394,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5703125
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6534976052650509,
+      "mean_absolute_noiseless_feature_class_gap": 0.011557951902668317,
+      "accuracy": 0.65625
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.3281462876533202,
+      "mean_absolute_noiseless_feature_class_gap": 0.0018673124023059137,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.28102318950890437,
+      "mean_absolute_noiseless_feature_class_gap": 0.002660479453605644,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.26036398889179574,
+      "mean_absolute_noiseless_feature_class_gap": 0.0030380824011621167,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 113,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.015718226179899458,
+      "mean_absolute_noiseless_feature_class_gap": 0.004472430106938324,
+      "accuracy": 0.5
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.3469664696108374,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.546875
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6640573396846099,
+      "mean_absolute_noiseless_feature_class_gap": 0.007326167632304297,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": 0.10293466759199539,
+      "mean_absolute_noiseless_feature_class_gap": 0.00038823984169627547,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": 0.14902608207598986,
+      "mean_absolute_noiseless_feature_class_gap": 0.0008036805232912213,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": 0.15676875031826795,
+      "mean_absolute_noiseless_feature_class_gap": 0.0009549315554757687,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.334781469881225,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.5625
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6625628759726419,
+      "mean_absolute_noiseless_feature_class_gap": 0.008301739295910224,
+      "accuracy": 0.609375
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.04579353145965627,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012778054082528858,
+      "accuracy": 0.4453125
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.03369916697585108,
+      "mean_absolute_noiseless_feature_class_gap": 0.001559657188343078,
+      "accuracy": 0.515625
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.030534082936158804,
+      "mean_absolute_noiseless_feature_class_gap": 0.0016799263310293099,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 114,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.2907121939206599,
+      "mean_absolute_noiseless_feature_class_gap": 0.0020063380383302256,
+      "accuracy": 0.578125
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": -5.619672111464916e-05,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.5666499475247819,
+      "mean_absolute_noiseless_feature_class_gap": 0.005581800572527232,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.08779260222582422,
+      "mean_absolute_noiseless_feature_class_gap": 0.0012270558162031367,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.16951299597659658,
+      "mean_absolute_noiseless_feature_class_gap": 0.0025820924427459426,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.18735890055332255,
+      "mean_absolute_noiseless_feature_class_gap": 0.0031311773452966088,
+      "accuracy": 0.5078125
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "legacy",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 0,
+      "signed_margin_dprime": 0.0019653282601533825,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.484375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 1,
+      "signed_margin_dprime": 0.6036135924559597,
+      "mean_absolute_noiseless_feature_class_gap": 0.006346082416089534,
+      "accuracy": 0.59375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 2,
+      "signed_margin_dprime": -0.18021706210123928,
+      "mean_absolute_noiseless_feature_class_gap": 0.0027056453268422755,
+      "accuracy": 0.453125
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 3,
+      "signed_margin_dprime": -0.2535901598802169,
+      "mean_absolute_noiseless_feature_class_gap": 0.004584543064905533,
+      "accuracy": 0.4765625
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "learning",
+      "stage": 4,
+      "signed_margin_dprime": -0.27255554113452807,
+      "mean_absolute_noiseless_feature_class_gap": 0.0054362172794529305,
+      "accuracy": 0.4921875
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 0,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 1,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 2,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 3,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    },
+    {
+      "seed": 115,
+      "variant": "soft_matched",
+      "control": "frozen",
+      "stage": 4,
+      "signed_margin_dprime": 0.1022718819927695,
+      "mean_absolute_noiseless_feature_class_gap": 0.0005146322523477058,
+      "accuracy": 0.5234375
+    }
+  ],
+  "observation_noise_sd": 0.01,
+  "note": "Noiseless here removes only the known additive observation noise; stochastic input variation remains."
+}

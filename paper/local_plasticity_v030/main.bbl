@@ -1,0 +1,311 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abbott and Nelson(2000)]{abbott2000}
+L.~F. Abbott and S.~B. Nelson.
+\newblock Synaptic plasticity: Taming the beast.
+\newblock \emph{Nature Neuroscience}, 3:\penalty0 1178--1183, 2000.
+\newblock \doi{10.1038/81453}.
+
+\bibitem[Baronig et~al.(2025)Baronig, Ferrand, Sabathiel, and
+  Legenstein]{baronig2025}
+Maximilian Baronig, Romain Ferrand, Silvester Sabathiel, and Robert Legenstein.
+\newblock {Advancing spatio-temporal processing through adaptation in spiking
+  neural networks}.
+\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 5776, 2025.
+\newblock \doi{10.1038/s41467-025-60878-z}.
+
+\bibitem[Bellec et~al.(2020)Bellec, Scherr, Subramoney, Hajek, Salaj,
+  Legenstein, and Maass]{bellec2020}
+Guillaume Bellec, Franz Scherr, Anand Subramoney, Elias Hajek, Darjan Salaj,
+  Robert Legenstein, and Wolfgang Maass.
+\newblock {A solution to the learning dilemma for recurrent networks of spiking
+  neurons}.
+\newblock \emph{Nature Communications}, 11\penalty0 (1):\penalty0 3625, 2020.
+\newblock \doi{10.1038/s41467-020-17236-y}.
+
+\bibitem[Benna and Fusi(2016)]{benna2016}
+Marcus~K Benna and Stefano Fusi.
+\newblock {Computational principles of synaptic memory consolidation}.
+\newblock \emph{Nature Neuroscience}, 19\penalty0 (12):\penalty0 1697--1706,
+  2016.
+\newblock \doi{10.1038/nn.4401}.
+
+\bibitem[Bittner et~al.(2017)Bittner, Milstein, Grienberger, Romani, and
+  Magee]{bittner2017}
+Katie~C. Bittner, Aaron~D. Milstein, Christine Grienberger, Sandro Romani, and
+  Jeffrey~C. Magee.
+\newblock {Behavioral time scale synaptic plasticity underlies CA1 place
+  fields}.
+\newblock \emph{Science}, 357\penalty0 (6355):\penalty0 1033--1036, 2017.
+\newblock \doi{10.1126/science.aan3846}.
+
+\bibitem[Bredenberg and Savin(2024)]{normative2023}
+Colin Bredenberg and Cristina Savin.
+\newblock {Desiderata for Normative Models of Synaptic Plasticity}.
+\newblock \emph{Neural Computation}, 36\penalty0 (7):\penalty0 1245--1285,
+  2024.
+\newblock \doi{10.1162/neco_a_01671}.
+
+\bibitem[Brzosko et~al.(2015)Brzosko, Schultz, and Paulsen]{brzosko2015}
+Zuzanna Brzosko, Wolfram Schultz, and Ole Paulsen.
+\newblock {Retroactive modulation of spike timing-dependent plasticity by
+  dopamine}.
+\newblock \emph{eLife}, 4:\penalty0 e09685, 2015.
+\newblock \doi{10.7554/elife.09685}.
+
+\bibitem[Brzosko et~al.(2017)Brzosko, Zannone, Schultz, Clopath, and
+  Paulsen]{brzosko2017}
+Zuzanna Brzosko, Sara Zannone, Wolfram Schultz, Claudia Clopath, and Ole
+  Paulsen.
+\newblock {Sequential neuromodulation of Hebbian plasticity offers mechanism
+  for effective reward-based navigation}.
+\newblock \emph{eLife}, 6:\penalty0 e27756, 2017.
+\newblock \doi{10.7554/elife.27756}.
+
+\bibitem[Fr{\'e}maux and Gerstner(2016)]{fremaux2016}
+Nicolas Fr{\'e}maux and Wulfram Gerstner.
+\newblock Neuromodulated spike-timing-dependent plasticity, and theory of
+  three-factor learning rules.
+\newblock \emph{Frontiers in Neural Circuits}, 9:\penalty0 85, 2016.
+\newblock \doi{10.3389/fncir.2015.00085}.
+
+\bibitem[Fr{\'e}maux et~al.(2010)Fr{\'e}maux, Sprekeler, and
+  Gerstner]{fremaux2010}
+Nicolas Fr{\'e}maux, Henning Sprekeler, and Wulfram Gerstner.
+\newblock Functional requirements for reward-modulated spike-timing-dependent
+  plasticity.
+\newblock \emph{Journal of Neuroscience}, 30\penalty0 (40):\penalty0
+  13326--13337, 2010.
+\newblock \doi{10.1523/JNEUROSCI.6249-09.2010}.
+
+\bibitem[Fusi and Abbott(2007)]{fusi2007}
+Stefano Fusi and L~F Abbott.
+\newblock {Limits on the memory storage capacity of bounded synapses}.
+\newblock \emph{Nature Neuroscience}, 10\penalty0 (4):\penalty0 485--493, 2007.
+\newblock \doi{10.1038/nn1859}.
+
+\bibitem[Gerstner et~al.(2018)Gerstner, Lehmann, Liakoni, Corneil, and
+  Brea]{gerstner2018}
+Wulfram Gerstner, Marco Lehmann, Vasiliki Liakoni, Dane Corneil, and Johanni
+  Brea.
+\newblock {Eligibility Traces and Plasticity on Behavioral Time Scales:
+  Experimental Support of NeoHebbian Three-Factor Learning Rules}.
+\newblock \emph{Frontiers in Neural Circuits}, 12:\penalty0 53, 2018.
+\newblock \doi{10.3389/fncir.2018.00053}.
+
+\bibitem[Graupner and Brunel(2012)]{graupner2012}
+Michael Graupner and Nicolas Brunel.
+\newblock {Calcium-based plasticity model explains sensitivity of synaptic
+  changes to spike pattern, rate, and dendritic location}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 109\penalty0
+  (10):\penalty0 3991--3996, 2012.
+\newblock \doi{10.1073/pnas.1109359109}.
+
+\bibitem[Guerguiev et~al.(2017)Guerguiev, Lillicrap, and
+  Richards]{guerguiev2017}
+Jordan Guerguiev, Timothy~P Lillicrap, and Blake~A Richards.
+\newblock {Towards deep learning with segregated dendrites}.
+\newblock \emph{eLife}, 6:\penalty0 e22901, 2017.
+\newblock \doi{10.7554/elife.22901}.
+
+\bibitem[G{\"u}tig et~al.(2003)G{\"u}tig, Aharonov, Rotter, and
+  Sompolinsky]{gutig2003}
+R.~G{\"u}tig, R.~Aharonov, S.~Rotter, and Haim Sompolinsky.
+\newblock {Learning Input Correlations through Nonlinear Temporally Asymmetric
+  Hebbian Plasticity}.
+\newblock \emph{The Journal of Neuroscience}, 23\penalty0 (9):\penalty0
+  3697--3714, 2003.
+\newblock \doi{10.1523/jneurosci.23-09-03697.2003}.
+
+\bibitem[He et~al.(2015)He, Huertas, Hong, Tie, Hell, Shouval, and
+  Kirkwood]{he2015}
+Kaiwen He, Marco Huertas, Su~Z. Hong, XiaoXiu Tie, Johannes~W. Hell, Harel
+  Shouval, and Alfredo Kirkwood.
+\newblock {Distinct Eligibility Traces for LTP and LTD in Cortical Synapses}.
+\newblock \emph{Neuron}, 88\penalty0 (3):\penalty0 528--538, 2015.
+\newblock \doi{10.1016/j.neuron.2015.09.037}.
+
+\bibitem[Izhikevich(2007)]{izhikevich2007}
+Eugene~M. Izhikevich.
+\newblock Solving the distal reward problem through linkage of {STDP} and
+  dopamine signaling.
+\newblock \emph{Cerebral Cortex}, 17\penalty0 (10):\penalty0 2443--2452, 2007.
+\newblock \doi{10.1093/cercor/bhl152}.
+
+\bibitem[Kirkpatrick et~al.(2017)Kirkpatrick, Pascanu, Rabinowitz, Veness,
+  Desjardins, Rusu, Milan, Quan, Ramalho, Grabska-Barwinska, Hassabis, Clopath,
+  Kumaran, and Hadsell]{kirkpatrick2017}
+James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, Joel Veness, Guillaume
+  Desjardins, Andrei~A. Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka
+  Grabska-Barwinska, Demis Hassabis, Claudia Clopath, Dharshan Kumaran, and
+  Raia Hadsell.
+\newblock {Overcoming catastrophic forgetting in neural networks}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114\penalty0
+  (13):\penalty0 3521--3526, 2017.
+\newblock \doi{10.1073/pnas.1611835114}.
+
+\bibitem[Lagzi et~al.(2026)Lagzi, Bird, Cuntz, Caze, Rosenow, Gidon, Gutkin,
+  and Jedlicka]{lagzi2026}
+Fereshteh Lagzi, Alexander Bird, Hermann Cuntz, Romain Caze, Felix Rosenow,
+  Albert Gidon, Boris Gutkin, and Peter Jedlicka.
+\newblock {Dendrite Control Theory: A Unifying Framework Bridging Neuronal
+  Morphology And Dendritic Voltage Behavior}.
+\newblock bioRxiv preprint, 2026.
+\newblock Not peer reviewed; posted November 5, 2026. DOI:
+  \href{https://doi.org/10.64898/2026.11.04.764328}{\nolinkurl{10.64898/2026.11.04.764328}}.
+
+\bibitem[Miconi(2017)]{miconi2017}
+Thomas Miconi.
+\newblock {Biologically plausible learning in recurrent neural networks
+  reproduces neural dynamics observed during cognitive tasks}.
+\newblock \emph{eLife}, 6:\penalty0 e20899, 2017.
+\newblock \doi{10.7554/elife.20899}.
+
+\bibitem[Milstein et~al.(2021)Milstein, Li, Bittner, Grienberger, Soltesz,
+  Magee, and Romani]{milstein2021}
+Aaron~D Milstein, Yiding Li, Katie~C Bittner, Christine Grienberger, Ivan
+  Soltesz, Jeffrey~C Magee, and Sandro Romani.
+\newblock {Bidirectional synaptic plasticity rapidly modifies hippocampal
+  representations}.
+\newblock \emph{eLife}, 10:\penalty0 e73046, 2021.
+\newblock \doi{10.7554/elife.73046}.
+
+\bibitem[Mondal et~al.(2026)Mondal, Calabrese, and Marder]{mondal2026}
+Yugarshi Mondal, Ronald~L. Calabrese, and Eve Marder.
+\newblock {Persistent adaptation through dual-timescale regulation of ion
+  channel properties}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 123\penalty0
+  (10):\penalty0 e2530340123, 2026.
+\newblock \doi{10.1073/pnas.2530340123}.
+
+\bibitem[Morrison et~al.(2008)Morrison, Diesmann, and Gerstner]{morrison2008}
+Abigail Morrison, Markus Diesmann, and Wulfram Gerstner.
+\newblock {Phenomenological models of synaptic plasticity based on spike
+  timing}.
+\newblock \emph{Biological Cybernetics}, 98\penalty0 (6):\penalty0 459--478,
+  2008.
+\newblock \doi{10.1007/s00422-008-0233-1}.
+
+\bibitem[Onasch et~al.(2026)Onasch, Miehl, Mi{\k{e}}kus, and
+  Gjorgjieva]{onasch2026}
+Sebastian Onasch, Christoph Miehl, M.~Maurycy Mi{\k{e}}kus, and Julijana
+  Gjorgjieva.
+\newblock {Assembly-based computations through contextual dendritic gating of
+  plasticity}.
+\newblock \emph{Neuron}, 2026.
+\newblock \doi{10.1016/j.neuron.2026.07.028}.
+
+\bibitem[Payeur et~al.(2021)Payeur, Guerguiev, Zenke, Richards, and
+  Naud]{payeur2021}
+Alexandre Payeur, Jordan Guerguiev, Friedemann Zenke, Blake~A. Richards, and
+  Richard Naud.
+\newblock {Burst-dependent synaptic plasticity can coordinate learning in
+  hierarchical circuits}.
+\newblock \emph{Nature Neuroscience}, 24\penalty0 (7):\penalty0 1010--1019,
+  2021.
+\newblock \doi{10.1038/s41593-021-00857-x}.
+
+\bibitem[Richards and Lillicrap(2019)]{richards2019}
+Blake~A Richards and Timothy~P Lillicrap.
+\newblock {Dendritic solutions to the credit assignment problem}.
+\newblock \emph{Current Opinion in Neurobiology}, 54:\penalty0 28--36, 2019.
+\newblock \doi{10.1016/j.conb.2018.08.003}.
+
+\bibitem[Shindou et~al.(2019)Shindou, Shindou, Watanabe, and
+  Wickens]{shindou2019}
+Tomomi Shindou, Mayumi Shindou, Sakurako Watanabe, and Jeffery Wickens.
+\newblock {A silent eligibility trace enables dopamine-dependent synaptic
+  plasticity for reinforcement learning in the mouse striatum}.
+\newblock \emph{European Journal of Neuroscience}, 49\penalty0 (5):\penalty0
+  726--736, 2019.
+\newblock \doi{10.1111/ejn.13921}.
+
+\bibitem[Tasciotti et~al.(2026)Tasciotti, Iascone, Chavlis, Hammond, Katz,
+  Losonczy, Polleux, and Poirazi]{tasciotti2026}
+Simone Tasciotti, Daniel~Maxim Iascone, Spyridon Chavlis, Luke~A. Hammond,
+  Yardena Katz, Attila Losonczy, Franck Polleux, and Panayiota Poirazi.
+\newblock {Clustered inputs engage dendritic nonlinearities and calcium
+  signaling to support efficient place-field formation in CA1 pyramidal
+  neurons}.
+\newblock \emph{Cell Reports}, 45\penalty0 (8):\penalty0 117793, 2026.
+\newblock \doi{10.1016/j.celrep.2026.117793}.
+
+\bibitem[Trubitsin(2026)]{trubitsin2026}
+Victor Trubitsin.
+\newblock {Signal propagation and separation in a self-organized
+  three-dimensional neural network with activity-dependent conduction}.
+\newblock Research Square preprint, 2026.
+\newblock Not peer reviewed; version 1. DOI:
+  \href{https://doi.org/10.21203/rs.3.rs-11535023/v1}{\nolinkurl{10.21203/rs.3.rs-11535023/v1}}.
+
+\bibitem[Turrigiano(2008)]{turrigiano2008}
+Gina~G. Turrigiano.
+\newblock {The Self-Tuning Neuron: Synaptic Scaling of Excitatory Synapses}.
+\newblock \emph{Cell}, 135\penalty0 (3):\penalty0 422--435, 2008.
+\newblock \doi{10.1016/j.cell.2008.10.008}.
+
+\bibitem[Urbanczik and Senn(2014)]{urbanczik2014}
+Robert Urbanczik and Walter Senn.
+\newblock {Learning by the Dendritic Prediction of Somatic Spiking}.
+\newblock \emph{Neuron}, 81\penalty0 (3):\penalty0 521--528, 2014.
+\newblock \doi{10.1016/j.neuron.2013.11.030}.
+
+\bibitem[van Rossum et~al.(2000)van Rossum, Bi, and Turrigiano]{vanrossum2000}
+M.~C.~W. van Rossum, G.~Q. Bi, and G.~G. Turrigiano.
+\newblock {Stable Hebbian Learning from Spike Timing-Dependent Plasticity}.
+\newblock \emph{The Journal of Neuroscience}, 20\penalty0 (23):\penalty0
+  8812--8821, 2000.
+\newblock \doi{10.1523/jneurosci.20-23-08812.2000}.
+
+\bibitem[Yagishita et~al.(2014)Yagishita, Hayashi-Takagi, Ellis-Davies,
+  Urakubo, Ishii, and Kasai]{yagishita2014}
+Sho Yagishita, Akiko Hayashi-Takagi, Graham C.~R. Ellis-Davies, Hidetoshi
+  Urakubo, Shin Ishii, and Haruo Kasai.
+\newblock A critical time window for dopamine actions on the structural
+  plasticity of dendritic spines.
+\newblock \emph{Science}, 345\penalty0 (6204):\penalty0 1616--1620, 2014.
+\newblock \doi{10.1126/science.1255514}.
+
+\bibitem[Yao et~al.(2026)Yao, Pan, Zhong, Mei, Qin, Wang, Hu, Ding, Hu, Huang,
+  Xu, Deng, Zheng, Huang, Shen, Xu, Hu, Chou, Zhou, Sun, Qiao, Yan, Xu, and
+  Li]{yao2026}
+Man Yao, Yuqi Pan, Yiran Zhong, Shijie Mei, Zhen Qin, Kexin Wang, Jiakui Hu,
+  Siyu Ding, Tianxiang Hu, Yanbin Huang, Siyuan Xu, Lei Deng, Zhong Zheng,
+  Mingqiang Huang, Xuyang Shen, Ning-long Xu, Yachuang Hu, Yuhong Chou, Peng
+  Zhou, Guoliang Sun, Ning Qiao, Junjie Yan, Bo~Xu, and Guoqi Li.
+\newblock {Dendritic computation bridges neuroscience and foundation models}.
+\newblock \emph{Nature Communications}, 17\penalty0 (1):\penalty0 11654, 2026.
+\newblock \doi{10.1038/s41467-026-77929-8}.
+
+\bibitem[Zenke and Gerstner(2017)]{zenke2017}
+Friedemann Zenke and Wulfram Gerstner.
+\newblock {Hebbian plasticity requires compensatory processes on multiple
+  timescales}.
+\newblock \emph{Philosophical Transactions of the Royal Society B: Biological
+  Sciences}, 372\penalty0 (1715):\penalty0 20160259, 2017.
+\newblock \doi{10.1098/rstb.2016.0259}.
+
+\bibitem[Zenke et~al.(2013)Zenke, Hennequin, and Gerstner]{zenke2013}
+Friedemann Zenke, Guillaume Hennequin, and Wulfram Gerstner.
+\newblock {Synaptic Plasticity in Neural Networks Needs Homeostasis with a Fast
+  Rate Detector}.
+\newblock \emph{PLoS Computational Biology}, 9\penalty0 (11):\penalty0
+  e1003330, 2013.
+\newblock \doi{10.1371/journal.pcbi.1003330}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Liu, Hu, Zhang, Du, Cui, Liu, Zhong, Xin,
+  Chai, Deng, Pan, Schiller, and Xu]{zhang2026}
+Yuan Zhang, Yanhe Liu, Yachuang Hu, Zhenkun Zhang, Jie Du, Lele Cui, Qi~Liu,
+  Lin Zhong, Yu~Xin, Ruiming Chai, Li~Deng, Jingwei Pan, Jackie Schiller, and
+  Ning-long Xu.
+\newblock {Dendritic computation for abstract rule-based flexible
+  decision-making}.
+\newblock \emph{Science}, 394\penalty0 (6821):\penalty0 eadz5323, 2026.
+\newblock \doi{10.1126/science.adz5323}.
+
+\end{thebibliography}

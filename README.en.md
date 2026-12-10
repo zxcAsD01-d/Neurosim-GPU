@@ -15,8 +15,8 @@ The independent `llm/neurolm/` package provides three-state cortex units, hippoc
 The separate `emotion/label_core/` package provides inference-only code and three weights directly in this repository.
 Install each route separately. The engine, Label Core and historical Cortex-LM retain their CC BY-NC 4.0 scope; NeuroLM code, documentation and its published weights use MIT.
 
-Stable engine release: [v0.2.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.2.0).
-The unified CLI and reduced-precision support are available in the post-0.2.0 source checkout.
+Stable engine release: [v0.3.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.3.0), including the unified CLI, reduced-precision inference and local-plasticity research components.
+The [reviewed manuscript source and reproduction guide](paper/local_plasticity_v030/README.md) accompany this release; full observations and Python distributions are Release assets.
 
 > The simulation engine is an uncalibrated rate surrogate, not a whole-brain, spiking or ion-channel model.
 > “Best mainline” means the current verified complete neural core and optimized implementations,
