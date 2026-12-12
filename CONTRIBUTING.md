@@ -9,9 +9,9 @@ documented contract and the measurements honest".
 - Read [docs/scope.md](docs/scope.md) for what the project does and does not claim.
 - Read [docs/architecture.md](docs/architecture.md) for state ownership and the
   multi-rate schedule; most design mistakes are ownership mistakes.
-- For a new measurement or performance claim, read
-  [docs/validation.md](docs/validation.md) first — the acceptance rules matter
-  more than the number.
+- For a new measurement or performance claim, follow
+  [docs/experiment-standard.md](docs/experiment-standard.md) and read
+  [docs/validation.md](docs/validation.md) for acceptance and tolerance rules.
 
 ## Development setup
 
@@ -38,6 +38,9 @@ optional and built lazily; see [docs/native-build.md](docs/native-build.md).
    hardware, graph size, batch, dtype and the command that produced it.
 
 ## Code style
+
+Follow [docs/code-maintenance.md](docs/code-maintenance.md) for module boundaries,
+API compatibility, type annotations, dependency policy and test expectations.
 
 - Python 3.10+, type hints on public functions, `from __future__ import annotations`.
 - Four-space indentation, ~88 column soft limit, no formatter is enforced yet.

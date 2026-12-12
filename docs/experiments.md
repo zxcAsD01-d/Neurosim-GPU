@@ -1,7 +1,8 @@
 # Task-level experiments
 
-`experiments/` contains two self-contained probes that exercise the runtime on
-real tasks rather than microbenchmarks. Both need only PyTorch and the standard
+The task-level experiment directory contains two self-contained probes that
+exercise the runtime on real tasks rather than microbenchmarks. New protocols and
+result archives follow the [experiment standard](experiment-standard.md). Both need only PyTorch and the standard
 library, so they run on a CPU-only install.
 
 | File | Role |

@@ -15,13 +15,9 @@ The independent `llm/neurolm/` package provides three-state cortex units, hippoc
 The separate `emotion/label_core/` package provides inference-only code and three weights directly in this repository.
 Install each route separately. The engine, Label Core and historical Cortex-LM retain their CC BY-NC 4.0 scope; NeuroLM code, documentation and its published weights use MIT.
 
-Stable engine release: [v0.3.0](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.3.0), including the unified CLI, reduced-precision inference and local-plasticity research components.
-The [reviewed manuscript source and reproduction guide](paper/local_plasticity_v030/README.md) accompany this release; full observations and Python distributions are Release assets.
+[v0.4.0 release](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.4.0) · [Study and reproducibility guide](paper/local_plasticity_v040/README.md) · [Reference observations](https://github.com/zxcAsD01-d/Neurosim-GPU/releases/tag/v0.3.0)
 
-> The simulation engine is an uncalibrated rate surrogate, not a whole-brain, spiking or ion-channel model.
-> “Best mainline” means the current verified complete neural core and optimized implementations,
-> not a universal speed winner. Use reference matrix as the numerical baseline and native matrix
-> as the starting point for CUDA FP32 inference. Select PELS using measured activity and error.
+The 32-wiring study compares additive and soft-bound updates at equal learning rates. The pooled effect on uncued drift changes sign with activity scaling. A follow-up analysis replays the same scaling schedule under both rules. Check the archived inputs with `python paper/local_plasticity_v040/audit.py --hashes-only`.
 
 ## Repository map
 

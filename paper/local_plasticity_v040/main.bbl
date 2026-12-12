@@ -1,0 +1,150 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bellec et~al.(2020)Bellec, Scherr, Subramoney, Hajek, Salaj,
+  Legenstein, and Maass]{bellec2020}
+Guillaume Bellec, Franz Scherr, Anand Subramoney, Elias Hajek, Darjan Salaj,
+  Robert Legenstein, and Wolfgang Maass.
+\newblock {A solution to the learning dilemma for recurrent networks of spiking
+  neurons}.
+\newblock \emph{Nature Communications}, 11\penalty0 (1):\penalty0 3625, 2020.
+\newblock \doi{10.1038/s41467-020-17236-y}.
+
+\bibitem[Gerstner et~al.(2018)Gerstner, Lehmann, Liakoni, Corneil, and
+  Brea]{gerstner2018}
+Wulfram Gerstner, Marco Lehmann, Vasiliki Liakoni, Dane Corneil, and Johanni
+  Brea.
+\newblock {Eligibility Traces and Plasticity on Behavioral Time Scales:
+  Experimental Support of NeoHebbian Three-Factor Learning Rules}.
+\newblock \emph{Frontiers in Neural Circuits}, 12:\penalty0 53, 2018.
+\newblock \doi{10.3389/fncir.2018.00053}.
+
+\bibitem[Lowet et~al.(2025)Lowet, Zheng, Meng, Matias, Drugowitsch, and
+  Uchida]{lowet2025}
+Adam~S. Lowet, Qiao Zheng, Melissa Meng, Sara Matias, Jan Drugowitsch, and
+  Naoshige Uchida.
+\newblock {An opponent striatal circuit for distributional reinforcement
+  learning}.
+\newblock \emph{Nature}, 639\penalty0 (8055):\penalty0 717--726, 2025.
+\newblock \doi{10.1038/s41586-024-08488-5}.
+
+\bibitem[Mayzel and Schneidman(2024)]{mayzel2024}
+Jonathan Mayzel and Elad Schneidman.
+\newblock {Homeostatic synaptic normalization optimizes learning in network
+  models of neural population codes}.
+\newblock \emph{eLife}, 13:\penalty0 RP96566, 2024.
+\newblock \doi{10.7554/elife.96566}.
+
+\bibitem[Milstein et~al.(2021)Milstein, Li, Bittner, Grienberger, Soltesz,
+  Magee, and Romani]{milstein2021}
+Aaron~D Milstein, Yiding Li, Katie~C Bittner, Christine Grienberger, Ivan
+  Soltesz, Jeffrey~C Magee, and Sandro Romani.
+\newblock {Bidirectional synaptic plasticity rapidly modifies hippocampal
+  representations}.
+\newblock \emph{eLife}, 10:\penalty0 e73046, 2021.
+\newblock \doi{10.7554/elife.73046}.
+
+\bibitem[Onasch et~al.(2026)Onasch, Miehl, Mi{\k e}kus, and
+  Gjorgjieva]{onasch2026}
+Sebastian Onasch, Christoph Miehl, M.~Maurycy Mi{\k e}kus, and Julijana
+  Gjorgjieva.
+\newblock {Assembly-based computations through contextual dendritic gating of
+  plasticity}.
+\newblock \emph{Neuron}, 2026.
+\newblock \doi{10.1016/j.neuron.2026.07.028}.
+
+\bibitem[Payeur et~al.(2021)Payeur, Guerguiev, Zenke, Richards, and
+  Naud]{payeur2021}
+Alexandre Payeur, Jordan Guerguiev, Friedemann Zenke, Blake~A. Richards, and
+  Richard Naud.
+\newblock {Burst-dependent synaptic plasticity can coordinate learning in
+  hierarchical circuits}.
+\newblock \emph{Nature Neuroscience}, 24\penalty0 (7):\penalty0 1010--1019,
+  2021.
+\newblock \doi{10.1038/s41593-021-00857-x}.
+
+\bibitem[Sejnowski(1977)]{sejnowski1977}
+T.~J. Sejnowski.
+\newblock {Storing covariance with nonlinearly interacting neurons}.
+\newblock \emph{Journal of Mathematical Biology}, 4\penalty0 (4):\penalty0
+  303--321, 1977.
+\newblock \doi{10.1007/bf00275079}.
+
+\bibitem[Sosis and Rubin(2026)]{sosis2026}
+Baram Sosis and Jonathan~E. Rubin.
+\newblock {Distinct dopaminergic spike-timing-dependent plasticity rules are
+  suited to different functional roles}.
+\newblock \emph{Biological Cybernetics}, 120\penalty0 (3--4):\penalty0 15,
+  2026.
+\newblock \doi{10.1007/s00422-025-01031-3}.
+
+\bibitem[Tasciotti et~al.(2026)Tasciotti, Iascone, Chavlis, Hammond, Katz,
+  Losonczy, Polleux, and Poirazi]{tasciotti2026}
+Simone Tasciotti, Daniel~Maxim Iascone, Spyridon Chavlis, Luke~A. Hammond,
+  Yardena Katz, Attila Losonczy, Franck Polleux, and Panayiota Poirazi.
+\newblock {Clustered inputs engage dendritic nonlinearities and calcium
+  signaling to support efficient place-field formation in CA1 pyramidal
+  neurons}.
+\newblock \emph{Cell Reports}, 45\penalty0 (8):\penalty0 117793, 2026.
+\newblock \doi{10.1016/j.celrep.2026.117793}.
+
+\bibitem[Turrigiano(2008)]{turrigiano2008}
+Gina~G. Turrigiano.
+\newblock {The Self-Tuning Neuron: Synaptic Scaling of Excitatory Synapses}.
+\newblock \emph{Cell}, 135\penalty0 (3):\penalty0 422--435, 2008.
+\newblock \doi{10.1016/j.cell.2008.10.008}.
+
+\bibitem[van Rossum et~al.(2000)van Rossum, Bi, and Turrigiano]{vanrossum2000}
+M.~C.~W. van Rossum, G.~Q. Bi, and G.~G. Turrigiano.
+\newblock {Stable Hebbian Learning from Spike Timing-Dependent Plasticity}.
+\newblock \emph{The Journal of Neuroscience}, 20\penalty0 (23):\penalty0
+  8812--8821, 2000.
+\newblock \doi{10.1523/jneurosci.20-23-08812.2000}.
+
+\bibitem[Veneto et~al.(2026)Veneto, Kep{\c c}e, Wu, and Gjorgjieva]{veneto2026}
+Fabio Veneto, Ay{\c c}a Kep{\c c}e, Yue~Kris Wu, and Julijana Gjorgjieva.
+\newblock {Cell-Type-Specific Synaptic Scaling Mechanisms Differentially
+  Contribute to Associative Learning}.
+\newblock \emph{Journal of Neuroscience}, 46\penalty0 (27):\penalty0
+  e0987252026, 2026.
+\newblock \doi{10.1523/jneurosci.0987-25.2026}.
+
+\bibitem[Williams et~al.(2026)Williams, Borland, Danaphongse, Pasapula,
+  Rajagopal, Hays, and Engineer]{williams2026}
+Brendan~M. Williams, Michael~S. Borland, Tanya~T. Danaphongse, Lasya Pasapula,
+  Jayant~K. Rajagopal, Seth~A. Hays, and Crystal~T. Engineer.
+\newblock {Neuromodulator timing regulates adult cortical plasticity via the
+  synaptic eligibility trace}.
+\newblock \emph{Brain Stimulation}, 19\penalty0 (1):\penalty0 103004, 2026.
+\newblock \doi{10.1016/j.brs.2025.103004}.
+
+\bibitem[Wu et~al.(2021)Wu, Ramos, Katz, and Turrigiano]{wu2021}
+Chi-Hong Wu, Raul Ramos, Donald~B. Katz, and Gina~G. Turrigiano.
+\newblock {Homeostatic synaptic scaling establishes the specificity of an
+  associative memory}.
+\newblock \emph{Current Biology}, 31\penalty0 (11):\penalty0 2274--2285.e5,
+  2021.
+\newblock \doi{10.1016/j.cub.2021.03.024}.
+
+\bibitem[Yagishita et~al.(2014)Yagishita, Hayashi-Takagi, Ellis-Davies,
+  Urakubo, Ishii, and Kasai]{yagishita2014}
+Sho Yagishita, Akiko Hayashi-Takagi, Graham~C.R. Ellis-Davies, Hidetoshi
+  Urakubo, Shin Ishii, and Haruo Kasai.
+\newblock {A critical time window for dopamine actions on the structural
+  plasticity of dendritic spines}.
+\newblock \emph{Science}, 345\penalty0 (6204):\penalty0 1616--1620, 2014.
+\newblock \doi{10.1126/science.1255514}.
+
+\bibitem[Zenke and Gerstner(2017)]{zenke2017}
+Friedemann Zenke and Wulfram Gerstner.
+\newblock {Hebbian plasticity requires compensatory processes on multiple
+  timescales}.
+\newblock \emph{Philosophical Transactions of the Royal Society B: Biological
+  Sciences}, 372\penalty0 (1715):\penalty0 20160259, 2017.
+\newblock \doi{10.1098/rstb.2016.0259}.
+
+\end{thebibliography}

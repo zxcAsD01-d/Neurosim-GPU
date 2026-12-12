@@ -46,7 +46,7 @@ recursive-include demo/results *.json *.jsonl
 include demo/README.md
 include demo/requirements.txt
 recursive-include tests *.py
-recursive-include paper *.tex *.bib *.csv *.md *.py
+recursive-include paper *.tex *.bib *.md *.py
 include paper/main.pdf
 
 global-exclude __pycache__/*
@@ -58,3 +58,6 @@ include paper/local_plasticity_v030/anc/LICENSE
 include paper/local_plasticity_v030/anc/NOTICE
 include paper/local_plasticity_v030/anc/licensing-notices.zip
 recursive-include paper/local_plasticity_v030/anc/licenses *.txt
+recursive-include paper/local_plasticity_v040 *.tex *.bib *.bbl *.pdf *.json *.npz *.py *.md *.txt *.zip *.log *.toml
+include paper/local_plasticity_v040/anc/LICENSE
+include paper/local_plasticity_v040/anc/NOTICE

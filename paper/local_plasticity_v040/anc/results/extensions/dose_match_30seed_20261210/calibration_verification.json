@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "independent": {
+    "additive": 84.28728145109015,
+    "soft": 42.05885853023398,
+    "learning_rate": 0.4008063195081736,
+    "strata": [
+      {
+        "seed": 71,
+        "background": 0.04,
+        "rule": "covariance",
+        "additive": 4.456338473456552,
+        "soft": 2.2155497469355114
+      },
+      {
+        "seed": 71,
+        "background": 0.04,
+        "rule": "positive_covariance",
+        "additive": 3.4321720485505804,
+        "soft": 1.7060407626232283
+      },
+      {
+        "seed": 71,
+        "background": 0.12,
+        "rule": "covariance",
+        "additive": 5.169712010975458,
+        "soft": 2.5712184284712967
+      },
+      {
+        "seed": 71,
+        "background": 0.12,
+        "rule": "positive_covariance",
+        "additive": 3.732678812939974,
+        "soft": 1.8547265637749661
+      },
+      {
+        "seed": 72,
+        "background": 0.04,
+        "rule": "covariance",
+        "additive": 4.407401757405954,
+        "soft": 2.2145846473555766
+      },
+      {
+        "seed": 72,
+        "background": 0.04,
+        "rule": "positive_covariance",
+        "additive": 3.417692360961006,
+        "soft": 1.7166286592091566
+      },
+      {
+        "seed": 72,
+        "background": 0.12,
+        "rule": "covariance",
+        "additive": 5.085400392447142,
+        "soft": 2.5533782570814014
+      },
+      {
+        "seed": 72,
+        "background": 0.12,
+        "rule": "positive_covariance",
+        "additive": 3.729720083663186,
+        "soft": 1.870568069345974
+      },
+      {
+        "seed": 73,
+        "background": 0.04,
+        "rule": "covariance",
+        "additive": 4.446674198640245,
+        "soft": 2.2191167674363887
+      },
+      {
+        "seed": 73,
+        "background": 0.04,
+        "rule": "positive_covariance",
+        "additive": 3.4279478480579155,
+        "soft": 1.7099160282926575
+      },
+      {
+        "seed": 73,
+        "background": 0.12,
+        "rule": "covariance",
+        "additive": 5.214199013897088,
+        "soft": 2.6038437838079758
+      },
+      {
+        "seed": 73,
+        "background": 0.12,
+        "rule": "positive_covariance",
+        "additive": 3.7716097301531075,
+        "soft": 1.8811360660897785
+      },
+      {
+        "seed": 74,
+        "background": 0.04,
+        "rule": "covariance",
+        "additive": 4.465244713587559,
+        "soft": 2.2259478232013454
+      },
+      {
+        "seed": 74,
+        "background": 0.04,
+        "rule": "positive_covariance",
+        "additive": 3.4544339386558622,
+        "soft": 1.7214736874696313
+      },
+      {
+        "seed": 74,
+        "background": 0.12,
+        "rule": "covariance",
+        "additive": 5.184165062828952,
+        "soft": 2.5858375898636843
+      },
+      {
+        "seed": 74,
+        "background": 0.12,
+        "rule": "positive_covariance",
+        "additive": 3.7660822171634964,
+        "soft": 1.8773374449955293
+      },
+      {
+        "seed": 75,
+        "background": 0.04,
+        "rule": "covariance",
+        "additive": 4.524641383746388,
+        "soft": 2.2544854777613748
+      },
+      {
+        "seed": 75,
+        "background": 0.04,
+        "rule": "positive_covariance",
+        "additive": 3.464024388208002,
+        "soft": 1.7240574585758126
+      },
+      {
+        "seed": 75,
+        "background": 0.12,
+        "rule": "covariance",
+        "additive": 5.351920662431909,
+        "soft": 2.669725355034073
+      },
+      {
+        "seed": 75,
+        "background": 0.12,
+        "rule": "positive_covariance",
+        "additive": 3.785222353319781,
+        "soft": 1.8832859129086086
+      }
+    ]
+  },
+  "protocol_sha256": "31323260c16c1dd022124be90c48d5a05f1f8ea8c7d7e3557732f14f5f8753db",
+  "learning_rate_reused_without_refit": 0.4008063195081741
+}

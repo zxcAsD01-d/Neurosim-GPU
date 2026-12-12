@@ -1,0 +1,846 @@
+{
+  "seed": 108,
+  "protocol_sha256": "4eb39c77dea94a41d94add96b77025594f193fda242f74195a27f75088f51502",
+  "archive_sha256": "33bfb49b6fa321f8a815413dd05bb06f18d4b0f4e54731d656abfed9819a266c",
+  "records": [
+    {
+      "index": 0,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "legacy",
+      "strength": 0.0,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5859375,
+          "margin_dprime": 0.5509085423134293
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.499574549836576
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.4995745504467451
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.4995745504467451
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.5037700512455863
+        },
+        {
+          "accuracy": 0.5859375,
+          "margin_dprime": 0.5509085423134293
+        },
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.5127621223885329
+        },
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.5127621223532468
+        },
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.5127621223532468
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "legacy",
+      "strength": 0.0,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "legacy",
+      "strength": 0.02,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5390625,
+          "margin_dprime": 0.4678169746329773
+        },
+        {
+          "accuracy": 0.6015625,
+          "margin_dprime": 0.5352329563288576
+        },
+        {
+          "accuracy": 0.625,
+          "margin_dprime": 0.6129315513746726
+        },
+        {
+          "accuracy": 0.625,
+          "margin_dprime": 0.6345713351714731
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5703125,
+          "margin_dprime": 0.44383281232790567
+        },
+        {
+          "accuracy": 0.5390625,
+          "margin_dprime": 0.4678169746329773
+        },
+        {
+          "accuracy": 0.53125,
+          "margin_dprime": 0.3627083088831757
+        },
+        {
+          "accuracy": 0.53125,
+          "margin_dprime": 0.38130315785199115
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.39260658975446533
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "legacy",
+      "strength": 0.02,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "soft_matched",
+      "strength": 0.0,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.4596625769847571
+        },
+        {
+          "accuracy": 0.609375,
+          "margin_dprime": 0.3856004061627274
+        },
+        {
+          "accuracy": 0.609375,
+          "margin_dprime": 0.38560040609763
+        },
+        {
+          "accuracy": 0.609375,
+          "margin_dprime": 0.38560040609763
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5703125,
+          "margin_dprime": 0.42702721178526243
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.4596625769847571
+        },
+        {
+          "accuracy": 0.53125,
+          "margin_dprime": 0.3583614733604882
+        },
+        {
+          "accuracy": 0.53125,
+          "margin_dprime": 0.35836147264261775
+        },
+        {
+          "accuracy": 0.53125,
+          "margin_dprime": 0.35836147264261775
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "soft_matched",
+      "strength": 0.0,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "soft_matched",
+      "strength": 0.02,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.3957614039849114
+        },
+        {
+          "accuracy": 0.609375,
+          "margin_dprime": 0.5807647800313761
+        },
+        {
+          "accuracy": 0.65625,
+          "margin_dprime": 0.6359834766157444
+        },
+        {
+          "accuracy": 0.640625,
+          "margin_dprime": 0.6502918023458223
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.3538623822302643
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.3957614039849114
+        },
+        {
+          "accuracy": 0.5234375,
+          "margin_dprime": 0.24222259549343034
+        },
+        {
+          "accuracy": 0.53125,
+          "margin_dprime": 0.21437490775439966
+        },
+        {
+          "accuracy": 0.5078125,
+          "margin_dprime": 0.20603744442575242
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "seed": 108,
+      "rule": "covariance",
+      "variant": "soft_matched",
+      "strength": 0.02,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "legacy",
+      "strength": 0.0,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.47768550030167484
+        },
+        {
+          "accuracy": 0.5703125,
+          "margin_dprime": 0.5121812015177302
+        },
+        {
+          "accuracy": 0.5703125,
+          "margin_dprime": 0.5121812024511684
+        },
+        {
+          "accuracy": 0.5703125,
+          "margin_dprime": 0.5121812024511684
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.5313945776925808
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.47768550030167484
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.5390855621734697
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.5390855625480184
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.5390855625480184
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "legacy",
+      "strength": 0.0,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "legacy",
+      "strength": 0.02,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.4035776949882841
+        },
+        {
+          "accuracy": 0.6015625,
+          "margin_dprime": 0.5142555380824612
+        },
+        {
+          "accuracy": 0.609375,
+          "margin_dprime": 0.6000615388188764
+        },
+        {
+          "accuracy": 0.609375,
+          "margin_dprime": 0.6233575822098626
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.48897957234092665
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.4035776949882841
+        },
+        {
+          "accuracy": 0.5703125,
+          "margin_dprime": 0.44444542192863623
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.5144729834691573
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5393284268523556
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "legacy",
+      "strength": 0.02,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "soft_matched",
+      "strength": 0.0,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.4320360899939974
+        },
+        {
+          "accuracy": 0.6015625,
+          "margin_dprime": 0.402458603159456
+        },
+        {
+          "accuracy": 0.6015625,
+          "margin_dprime": 0.40245860396365435
+        },
+        {
+          "accuracy": 0.6015625,
+          "margin_dprime": 0.40245860396365435
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.46315852504844796
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.4320360899939974
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.4179773991608552
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.4179773988942293
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.4179773988942293
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "soft_matched",
+      "strength": 0.0,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "soft_matched",
+      "strength": 0.02,
+      "control": "learning",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.36011281984024374
+        },
+        {
+          "accuracy": 0.6171875,
+          "margin_dprime": 0.5293289165282868
+        },
+        {
+          "accuracy": 0.640625,
+          "margin_dprime": 0.5849256808603427
+        },
+        {
+          "accuracy": 0.625,
+          "margin_dprime": 0.6004357865890099
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.578125,
+          "margin_dprime": 0.40542828009292114
+        },
+        {
+          "accuracy": 0.546875,
+          "margin_dprime": 0.36011281984024374
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.33586806734928
+        },
+        {
+          "accuracy": 0.5625,
+          "margin_dprime": 0.3560018207597499
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.36708354180564684
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "seed": 108,
+      "rule": "positive_covariance",
+      "variant": "soft_matched",
+      "strength": 0.02,
+      "control": "frozen",
+      "refit": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ],
+      "acquisition_decoder_transfer": [
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        },
+        {
+          "accuracy": 0.5546875,
+          "margin_dprime": 0.5485038404540978
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "independent_dense_numpy_response_checks": 160,
+    "independent_augmented_lstsq_decoder_checks": 80,
+    "frozen_exact_stage_checks": 64
+  },
+  "elapsed_seconds": 2.177670900011435
+}

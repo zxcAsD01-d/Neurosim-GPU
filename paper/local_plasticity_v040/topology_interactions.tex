@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Rule-by-scaling interaction for uncued efficacy drift. The rule contrast $D$ is soft minus additive at a common learning rate. Values are in units of $10^{-2}$. The interaction is $D(0.02)-D(0)$; brackets show pointwise 95\% topology-bootstrap intervals. All four two-sided exact sign tests have Holm-adjusted $p=1.22\times10^{-4}$.}
+\label{tab:topology}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Wiring & $\eta$ & $D(0)$ & $D(0.02)$ & Interaction [95\% interval] & Negative \\
+\midrule
+Dense & 0.2000 & $+0.208$ & $-2.976$ & $-3.184\,[-3.233,\,-3.139]$ & 16/16 \\
+Dense & 0.4008 & $+0.397$ & $-4.989$ & $-5.386\,[-5.437,\,-5.333]$ & 16/16 \\
+Sparse & 0.2000 & $+0.189$ & $-1.575$ & $-1.763\,[-1.810,\,-1.720]$ & 16/16 \\
+Sparse & 0.4008 & $+0.360$ & $-1.036$ & $-1.395\,[-1.486,\,-1.304]$ & 16/16 \\
+\bottomrule
+\end{tabular}
+\end{table}

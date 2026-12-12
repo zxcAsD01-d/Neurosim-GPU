@@ -1,0 +1,51 @@
+{
+  "version": "0.4.0",
+  "verification_date": "2026-12-13",
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "numba": "0.65.0",
+    "torch": "2.12.0+cu130"
+  },
+  "unit_tests": {
+    "run": 304,
+    "skipped": 12,
+    "failures": 0
+  },
+  "markdown_files": 77,
+  "pages": 18,
+  "figures": 7,
+  "doi_links": 17,
+  "pdf_sha256": "c0c52ae2a7bdb46f24422dc8128ef017aa5a9de0b55b1a2a4f7b7ae9481daf87",
+  "inventory_sha256": "4f51dbe148c5f4add713946b4235e110b14d936aff12cf25252814c7b054c687",
+  "reference": {
+    "version": "0.3.0",
+    "sha256": "52b068150379b1f83c408ffaa4c20f1d0f2bf33cf0857b01eefa83eba776b329",
+    "paired_tests": 12
+  },
+  "factorial": {
+    "wirings": 32,
+    "trajectories": 1536,
+    "protocol_sha256": "3f33677f4c7340d92d78d078a29f82f313dab7c364053fa8fe4f875b68dd224f"
+  },
+  "exploratory": {
+    "donors": 512,
+    "self_replays": 512,
+    "cross_replays": 512,
+    "independent_checks": 64,
+    "maximum_absolute_snapshot_error": {
+      "dense": 6.2450045135165055e-15,
+      "sparse": 1.1353114628964711e-14
+    }
+  },
+  "local_validation": [
+    "study audit --replay",
+    "unittest",
+    "CPU CLI",
+    "Markdown links",
+    "sdist inventory",
+    "installed wheel",
+    "TeX compile"
+  ]
+}

@@ -4,6 +4,10 @@ This directory holds the design, numerical contract and measurement record for
 NeuroSim GPU. The code is the implementation; these documents state what it
 promises, what has actually been measured, and what is explicitly out of scope.
 
+## 0.4.0 · Local plasticity
+
+[论文与证据](../paper/local_plasticity_v040/README.md) · [复现步骤及结论](releases/v0.4.0.md) · [研究脚本接口](api.md#efficacy-drift)
+
 ## Reading paths
 
 | I want to… | Read |
@@ -18,6 +22,8 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | Understand the runtime and state ownership | [design](design.md) → [architecture](architecture.md) |
 | Build the CUDA/HIP kernels | [native-build](native-build.md) |
 | Run the task-level experiments | [experiments](experiments.md) |
+| Define a reproducible experiment | [experiment standard](experiment-standard.md) |
+| Maintain code and runtime contracts | [code maintenance](code-maintenance.md) |
 | Run the optional NeuroBody servo experiment | [NeuroBody](../demo/README.md) → [failure review](../demo/docs/neurobody-dendritic-migration-20261120.md) |
 | Run the MIT recurrent NeuroLM / MiniMind route | [NeuroLM](../llm/neurolm/README.md) → [all LM routes](../llm/README.md) |
 | Run the emotion label-state model with bundled GitHub weights | [Label Core inference](../emotion/label_core/README.md) → [results and limits](../emotion/label_core/docs/RESULTS.md) |
@@ -43,6 +49,8 @@ promises, what has actually been measured, and what is explicitly out of scope.
 | [api](api.md) | users | Runnable public workflows, tensor contracts, errors |
 | [native-build](native-build.md) | users with a GPU | Building and validating the CUDA/HIP C++ extension |
 | [experiments](experiments.md) | researchers | Task-level probes (MNIST, inverted pendulum), how to run and read them |
+| [experiment-standard](experiment-standard.md) | researchers, maintainers | Protocol design, environment capture, statistics, result schema and archival |
+| [code-maintenance](code-maintenance.md) | contributors, maintainers | Module boundaries, API compatibility, tests and release checks |
 | [Label Core](../emotion/label_core/README.md) | label-state users | Inference installation, 119D input contract, sessions and three bundled weight variants |
 | [Label Core results](../emotion/label_core/docs/RESULTS.md) | researchers, reviewers | Historical teacher-label metrics, evidence limits and publication verification |
 | [cortex-lm](../llm/docs/cortex-lm.md) | researchers | Qwen3 3+2 split, neuron transplant, data and training |

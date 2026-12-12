@@ -1,0 +1,1099 @@
+{
+  "files": [
+    {
+      "path": "audit_summary.py",
+      "bytes": 3596,
+      "sha256": "b62579474e588de7cc157bda25e9831ee2822ed438cd53d2d306c20ef320cf5b"
+    },
+    {
+      "path": "benchmarks/extended_dose_match_20261210.py",
+      "bytes": 16763,
+      "sha256": "713bd68c460fce224ce11cf34199d2a1312eb1485058fb46c26a47f61f4b48b1"
+    },
+    {
+      "path": "benchmarks/noisy_cue_readout_20261210.py",
+      "bytes": 12733,
+      "sha256": "eacfb99f7c4ce497d9b5a068cb45697a34721add171ef62f64499c8f59d30011"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 19347,
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+    },
+    {
+      "path": "licenses/legacy/Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/legacy/NOTICE-PolyForm-Noncommercial-1.0.0.txt",
+      "bytes": 567,
+      "sha256": "87c6ac8aac8a36edfb11920d912a0569ac56940063fac2a68397a14b42f1746e"
+    },
+    {
+      "path": "licenses/legacy/NOTICE.txt",
+      "bytes": 294,
+      "sha256": "b4291c57440b2801efe8bf8e8be54ac654c52bbe0ec5bce06c53ec24e3a57b31"
+    },
+    {
+      "path": "licenses/legacy/PolyForm-Noncommercial-1.0.0.md",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "path": "licensing-notices.zip",
+      "bytes": 18139,
+      "sha256": "36b0e43468546aa6724b621ea4b3e6c4b79d468352a93345eee4a5f72ac82534"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 866,
+      "sha256": "5bd9eec91342a5edc759b6e65d4782a7573ab2e9cf9d429161bad58dec4fa137"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1629,
+      "sha256": "276e3da50b171c0e86db67dd5c46a6ce6709eb0d1b76722e59bb863c49e0ec10"
+    },
+    {
+      "path": "README.md",
+      "bytes": 831,
+      "sha256": "05d19687b98a05c2121e6845ebbd13e177154c3e88ec4b62e467187c42c4e25d"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/calibration_verification.json",
+      "bytes": 3951,
+      "sha256": "d078d583eaf9992362aa70144c661ff9d8aaa4f4d53fa9e3d5a75eb838c7d838"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/pilot_equivalence.json",
+      "bytes": 967,
+      "sha256": "6434a2a30e44d72af5a2c3ef46e76f403c3c4bfd96accc9334fe4ce6f32b807a"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/protocol.json",
+      "bytes": 5042,
+      "sha256": "31323260c16c1dd022124be90c48d5a05f1f8ea8c7d7e3557732f14f5f8753db"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_100.json",
+      "bytes": 63752,
+      "sha256": "2983888cfe217e75c9da55d942078584de7e5076152d430057b76a632e466795"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_101.json",
+      "bytes": 63695,
+      "sha256": "9287776c1792df4e17c84412f1f347b0a2ae4e5becd4f8d971438746d3639234"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_102.json",
+      "bytes": 63534,
+      "sha256": "088ae06b4741686ed48fa41c408e3467378b690e2550d23eb3d1a7275c9bba7b"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_103.json",
+      "bytes": 63636,
+      "sha256": "b771952ac7ddfde284ebf6e77f4bca0bdcc4be7687f76689160026a1f7ccf33d"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_104.json",
+      "bytes": 63720,
+      "sha256": "64304c1c976d19ce865ddb860ac836ecfc3240b76f95b4e3201fd196517766a8"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_105.json",
+      "bytes": 63675,
+      "sha256": "a306b70c0c244deab295bac1cfb2bda4bff71f7f6583dae380d1fcac47f668f0"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_106.json",
+      "bytes": 63717,
+      "sha256": "256b1de9822b3681544d731fe4df028d3981a01fdbd307f0194520ce34b332f0"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_107.json",
+      "bytes": 63681,
+      "sha256": "d412a0247b8cb27f629508592dfbc145575ed6d075b3719c2578aa71430958d2"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_108.json",
+      "bytes": 63748,
+      "sha256": "8e66fb4c11108d1285e2166f09a0a3358791f0f91a641e7f1a42329c7ef437e1"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_109.json",
+      "bytes": 63453,
+      "sha256": "32a1260fa386f9e861f1151df54243ca897e95f7d78d73ea70de45d9aed898d2"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_110.json",
+      "bytes": 63578,
+      "sha256": "38d77bb3982fbfdf0c16ccfb196ba7e445fcdbbc52d68bd986a83af9476d76cf"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_111.json",
+      "bytes": 63882,
+      "sha256": "73a4927982abce82d81c173a60857bd13d997ea5609b50fe4fd6dd4b1b6006cf"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_112.json",
+      "bytes": 63568,
+      "sha256": "33aadcad638de9bf0ef99defa06179a39341f899985a08d9255f24ca484f5f8d"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_113.json",
+      "bytes": 63460,
+      "sha256": "8b199400d999ddb9bb5b8e974f0a95065059111a6a740fa23b92513a6ef7141e"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_114.json",
+      "bytes": 63437,
+      "sha256": "04c78526fa7d551c57b56bfa2fc6a482d8203e47b42d392b8bb1704c2106b991"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_115.json",
+      "bytes": 63705,
+      "sha256": "39ddfaa365a674e6b0ef6102018f5172123f417d45922ddafe83ac0574b585ec"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_86.json",
+      "bytes": 63615,
+      "sha256": "281f80ee721b8a68fbaf2a6a529b79362e2a56785c1ab1e7c4c030d7d3d967a5"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_87.json",
+      "bytes": 63641,
+      "sha256": "7fcf096db622b4bfebf87e8e4fc5a636f20174b50357f984e298f7bc4ef7dc6a"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_88.json",
+      "bytes": 63413,
+      "sha256": "cc3c6e4aae2cf0e5f9fcfadf096acd926a16665e9031b61b20dfa950b8731d5f"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_89.json",
+      "bytes": 63324,
+      "sha256": "257c4e50f887a9c2d6605589328e85a9311a9091e7705b5d4fe8ce32055a890d"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_90.json",
+      "bytes": 63505,
+      "sha256": "0e25d072b193fac96ec72d3a6b0c86bfe63c0db4b55d8074c02afd59c1ce760f"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_91.json",
+      "bytes": 63231,
+      "sha256": "1ee75eebc477ceba9bcd5282baca5b848217fad72c2e292719c1f6704a961b1c"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_92.json",
+      "bytes": 63613,
+      "sha256": "8cd9e966dc6f95a47df96a512b86599c92264e22a544cf05357fb04830fc3cba"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_93.json",
+      "bytes": 63658,
+      "sha256": "0137259c33dd2627f3067b55f74c59080c4173ff469c2b7239cad0ff37751aa7"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_94.json",
+      "bytes": 63405,
+      "sha256": "113ff7fc0a49d8700652296e9258edd9350d18754c1f4ca85ca674920709ec2d"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_95.json",
+      "bytes": 63812,
+      "sha256": "7663bb0877053e63d41f556807d136fd768f57ec9d68af281246ac2040181307"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_96.json",
+      "bytes": 63655,
+      "sha256": "c0c3010fe246a0b8b5d0ee5cb2d0c57568d25ed0b9dd3cf42fdaea414bcd6542"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_97.json",
+      "bytes": 63660,
+      "sha256": "d4e69ded8ee1efd5f8763872c4d96b47876282aa6c6ce8f3f0f1a9f167bbbc5d"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_98.json",
+      "bytes": 63566,
+      "sha256": "130f6ed5aff423e259bef8647fd9cbf235d4ba661aa3a97dbc59b6cf8ae78da9"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/seed_99.json",
+      "bytes": 63657,
+      "sha256": "5c40a0975ab5c5d2dd4e07b608cd16be43e6685a7638c6c47a7d7d30040b365e"
+    },
+    {
+      "path": "results/extensions/dose_match_30seed_20261210/statistics.json",
+      "bytes": 33374,
+      "sha256": "cd2605ae2bbf31838b02c53235a4c30e01c3a4c80445f50a4f0763ebdcb14fdc"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/protocol.json",
+      "bytes": 4586,
+      "sha256": "4eb39c77dea94a41d94add96b77025594f193fda242f74195a27f75088f51502"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_100.json",
+      "bytes": 21081,
+      "sha256": "e01fb4432c1e4e70c92ad13419df1941dd2a5f0b953093e8465c20a03c45f9df"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_101.json",
+      "bytes": 21090,
+      "sha256": "4455b9fb5128f821976e148171a971a847bf6d04b04b39b6eebfed7988d5bedb"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_102.json",
+      "bytes": 21121,
+      "sha256": "ea6e6cf5c4e8bece58c18ebcab5fe10e095285cb8f7dddad40bd55db28f4bd83"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_103.json",
+      "bytes": 21316,
+      "sha256": "d1f339409167c818dfd78bf256afd2de08e7b17c7ae1d4bda6c0c8c4c80fdecf"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_104.json",
+      "bytes": 21212,
+      "sha256": "af06626a43d32848a0a0a0df3c109b5958ee4aa3c93c1bd18b234f7c05383b0a"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_105.json",
+      "bytes": 21127,
+      "sha256": "3614d1ea563789c931b7d10c3a50fc563b5d38a56b9de5174f6e1c7d0abeda22"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_106.json",
+      "bytes": 21144,
+      "sha256": "577861d4702cea71a9d0f033604142ade3f875b4d82059c5fea4c109b9df0add"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_107.json",
+      "bytes": 21093,
+      "sha256": "e856c092b92c6f9bf6218fa82291920742eac5a4dc47951d539018f1fd564086"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_108.json",
+      "bytes": 21013,
+      "sha256": "2e9948f3a219ad5427a0d41cc29356c5bd823d9317fb0bc8b6e1ed7078ae9e29"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_109.json",
+      "bytes": 21060,
+      "sha256": "9eeb8568a0f877bdddaaa053d41035e877ce52defbb9658ffc0a3e965115b5a4"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_110.json",
+      "bytes": 21384,
+      "sha256": "93494811a2992d18e23d4bf5852039188279f8a3ff0fff789830f2743c961fb4"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_111.json",
+      "bytes": 21014,
+      "sha256": "892dd813a25d8eee3a193914ac69a84ebee1254ef75b760e2105d495a99bde24"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_112.json",
+      "bytes": 21092,
+      "sha256": "09b0cad63da15aca62e36aaeb58449a126d53ed6499ab37f0f1236711b759965"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_113.json",
+      "bytes": 20725,
+      "sha256": "4cc25eed3a84e01bdaf67dfcc9ff2e452901b1c18dafe1c496ee860cfd4aba20"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_114.json",
+      "bytes": 20966,
+      "sha256": "c74897a091310d4de02cf4fbddad22cf0cf5da1bebbdf556115ea681ffb5cd64"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_115.json",
+      "bytes": 21073,
+      "sha256": "456a623b26e2a15d83c71a0dcda49cca43895c1076d45d1db59a5d79c16352e2"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_86.json",
+      "bytes": 21035,
+      "sha256": "eb4643a9594e93a492c054a69e8558b7acd4e31e003145666d93d2fdc1195477"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_87.json",
+      "bytes": 21113,
+      "sha256": "45b7f052e31bebdf6f8410832c22d6ea3195f3a9e03d163d178b76c563379976"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_88.json",
+      "bytes": 20985,
+      "sha256": "f47e56df90571fb29a87c8db2345ddf71fb67398ea66a00382a4787460fe4de1"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_89.json",
+      "bytes": 21215,
+      "sha256": "5554ff45557beffa067098c387a297385b0af8613441117b5d8022dd22a4f69c"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_90.json",
+      "bytes": 20849,
+      "sha256": "9bdc4f2495dfcc303fafe6bbe356d9252c4c0bf749ecafcc3618d5b8ed13d0da"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_91.json",
+      "bytes": 20960,
+      "sha256": "6b530c006736029a150b0e6a5cdb5c4ad371cfa399f9efc49b44d466007ba655"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_92.json",
+      "bytes": 21047,
+      "sha256": "f7bc6c051a7aaaacb212bce2f513ec282fef162eb8531306d27381b872a5dd40"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_93.json",
+      "bytes": 20994,
+      "sha256": "5168f3756f98aed5bc11760d0a2682a1117e039f170c37b6f2a5ae8c75109ae6"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_94.json",
+      "bytes": 21056,
+      "sha256": "a24f76601b25d1a3eb6c2c17c44802ac528dbdd31c215507aa812ecb239f7326"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_95.json",
+      "bytes": 21126,
+      "sha256": "13d4ed0ee5973cfe5c1389b597625736dd3372249c192e7e503dde356a8e470f"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_96.json",
+      "bytes": 21132,
+      "sha256": "afebae79d313dea5d525a20353c114c8f294b33e4005367125e8b43c87356b86"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_97.json",
+      "bytes": 21297,
+      "sha256": "410faea1fcc876b2bb90f9f70c7340994a94afd9e205fdd26c6f6df7d4fa17cd"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_98.json",
+      "bytes": 21028,
+      "sha256": "83d810b63ad445fe000734eb0a43bcb9354c7ed7382734a372d156e30c87b4b5"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/seed_99.json",
+      "bytes": 21247,
+      "sha256": "9d2457410e61cdbb998a9325bbd874312ba6895ab880035440604f397f03247e"
+    },
+    {
+      "path": "results/extensions/noisy_readout_20261210/summary.json",
+      "bytes": 159534,
+      "sha256": "5476ee49dfe8cdc0c5b8528039bfcdfce94f80384a0dc8b3fb8af2c93a07c35b"
+    },
+    {
+      "path": "reviews/publication_20261210/readout_diagnostic.json",
+      "bytes": 167229,
+      "sha256": "dcb7f32e17ffa9eb36bd357b052e6cf919b038839ad9274bd2fe993aef88f5a2"
+    },
+    {
+      "path": "reviews/publication_20261210/readout_diagnostic.py",
+      "bytes": 2706,
+      "sha256": "e4c028e523c89d412a5929686de127b36c07efc3eccb17d499ded8b2b15f3cd5"
+    },
+    {
+      "path": "reviews/publication_20261210/retention_diagnostic/protocol.json",
+      "bytes": 1263,
+      "sha256": "b6e893ae4f7c9a15c06c4633c9faf3e18202234553e1159a1388218bcb0f8a8a"
+    },
+    {
+      "path": "reviews/publication_20261210/retention_diagnostic/results.json",
+      "bytes": 259284,
+      "sha256": "7107478c021b8adfa09b4d0e369865385a825dcffcdf5d41251002b473c0d087"
+    },
+    {
+      "path": "reviews/publication_20261210/retention_diagnostic.py",
+      "bytes": 6910,
+      "sha256": "723961d36eeff5ab4407ede7f3143528704e3c148051545f22d25e1d42e51001"
+    },
+    {
+      "path": "src/neurosim_gpu/__init__.py",
+      "bytes": 5097,
+      "sha256": "7db22df9b4244c4d10cfd27c7c0dda474bd81309cafcd5d2015f96cac6ad128a"
+    },
+    {
+      "path": "src/neurosim_gpu/budget.py",
+      "bytes": 2538,
+      "sha256": "edc36aee61924fdafec274c7366f7b8c3b2948f4c9aca6900ad10ea898a23d7f"
+    },
+    {
+      "path": "src/neurosim_gpu/centered_plasticity.py",
+      "bytes": 3090,
+      "sha256": "3f852dbe93d0d505eaf1bd4c9e813ae9a30d31f38d0e0b889b2d96270600682c"
+    },
+    {
+      "path": "src/neurosim_gpu/checkpoint.py",
+      "bytes": 13701,
+      "sha256": "4829c3a878a8f43b16d80606d165eee7dee43ecc31fb629fdddcd8fdae58db33"
+    },
+    {
+      "path": "src/neurosim_gpu/chemistry.py",
+      "bytes": 17709,
+      "sha256": "cf854cd5302f10a4d0d15217038f7d0926cdbdd9073083d812596e4002c67e7e"
+    },
+    {
+      "path": "src/neurosim_gpu/communication.py",
+      "bytes": 10223,
+      "sha256": "a79f2495e8b06f59a62177330876b7f23e44d352a8372aefc362de80b4df01cc"
+    },
+    {
+      "path": "src/neurosim_gpu/compartmental.py",
+      "bytes": 15571,
+      "sha256": "f938b30e286a0347133ece12f6cfc949d819463153f4c31e9775cffc92b92b16"
+    },
+    {
+      "path": "src/neurosim_gpu/conductance.py",
+      "bytes": 11397,
+      "sha256": "43fa503e2702992d6825fa92570f725675e287f020833c7b98de2cd8b37cede5"
+    },
+    {
+      "path": "src/neurosim_gpu/continual.py",
+      "bytes": 10808,
+      "sha256": "e0d088a586287eabc6fee0aa311e66b4e509eab160df8e5312b2883b97b6677f"
+    },
+    {
+      "path": "src/neurosim_gpu/cost_model.py",
+      "bytes": 6981,
+      "sha256": "37baa37180fb477ba3beeaa40f6fb145b7f3ee79daf2259122f1142098d5de75"
+    },
+    {
+      "path": "src/neurosim_gpu/dendritic_plasticity.py",
+      "bytes": 7152,
+      "sha256": "f14eb90789026d3e1997a3003b5db6136cb9f596222c40c75d78d936e20c191a"
+    },
+    {
+      "path": "src/neurosim_gpu/development.py",
+      "bytes": 20223,
+      "sha256": "3c1823d42f02f88c6031813a554a0463497a338ae479635e2e032d9ba3cfd601"
+    },
+    {
+      "path": "src/neurosim_gpu/dopamine.py",
+      "bytes": 21549,
+      "sha256": "c9658be50bcefc57c84b7617353feb244ab549a303e00ad57d03fff333a05405"
+    },
+    {
+      "path": "src/neurosim_gpu/dynamics.py",
+      "bytes": 1803,
+      "sha256": "fe56675aa6c6fec2cd9cdfa8961041bed98fcfc92bc824d1c7fabbb8b93a0757"
+    },
+    {
+      "path": "src/neurosim_gpu/gomoku.py",
+      "bytes": 26752,
+      "sha256": "06a3c0cac8e928726a3569be18fa01679f93e6dd8c6b7f7a241eafa9f3c55b12"
+    },
+    {
+      "path": "src/neurosim_gpu/homeostatic_plasticity.py",
+      "bytes": 4125,
+      "sha256": "05dd7dd848784dd298dd75299867cf2473c33fecc3a826a4e920faaccfbeac27"
+    },
+    {
+      "path": "src/neurosim_gpu/native.py",
+      "bytes": 11169,
+      "sha256": "d318a99249df5dd74ab461d92041d430ea3952660b72620c56f835f8637d130f"
+    },
+    {
+      "path": "src/neurosim_gpu/native_compartmental.py",
+      "bytes": 9106,
+      "sha256": "29f074c6f6c78dbe6716f4a982498f9115369ad3e028519a870c67682f2405e8"
+    },
+    {
+      "path": "src/neurosim_gpu/neurochem.py",
+      "bytes": 33853,
+      "sha256": "f932070214001abd1a60a84a0f7af8c8cc6a1670349e72eabf13228d65112c22"
+    },
+    {
+      "path": "src/neurosim_gpu/precision.py",
+      "bytes": 4927,
+      "sha256": "24067238efaf172c8fc4c44e161fc8c1edbe9f34ac8ea2e6d3fa14b5b3807d85"
+    },
+    {
+      "path": "src/neurosim_gpu/runtime.py",
+      "bytes": 9103,
+      "sha256": "ac11b00b1a3b7f972bf2159ffd54317f02837453ab406c4f70b4b4dae5181e89"
+    },
+    {
+      "path": "src/neurosim_gpu/scheduler.py",
+      "bytes": 9862,
+      "sha256": "0633e9d07b88aca98229d0b28f34e989b765c5fb9b3d3a17563c34ec6090251d"
+    },
+    {
+      "path": "src/neurosim_gpu/simulate.py",
+      "bytes": 7799,
+      "sha256": "ef85303a620121ab8abc0b3a5402b45606e8a7e6f2471a644697c5117243de6e"
+    },
+    {
+      "path": "src/neurosim_gpu/topology.py",
+      "bytes": 8443,
+      "sha256": "ad5f71b1fdca44e4ea7b374f086dadad740bd92bfd6e252cffa5965ba506a818"
+    },
+    {
+      "path": "src/neurosim_gpu/topology_io.py",
+      "bytes": 22565,
+      "sha256": "24d4c29b6b61a2627f69def6a0f31325c925e4c1c9e89494212f957334cc1d74"
+    },
+    {
+      "path": "src/neurosim_gpu/training.py",
+      "bytes": 18892,
+      "sha256": "4d37d72ad6fcd1f6aac816727f6fd51b44bda47778ddfc7a88ed720eca033655"
+    },
+    {
+      "path": "src/neurosim_gpu/typed_plasticity.py",
+      "bytes": 4283,
+      "sha256": "8547ee93280f06e2d233877dd31e55d0ea6e0a64bf19a35af0b807329a927f82"
+    },
+    {
+      "path": "topology_factorial/analyze_topology.py",
+      "bytes": 6169,
+      "sha256": "45cbd71911e5198947f7cee38a0a394eeb89264e1762749025375dd77fdc6e98"
+    },
+    {
+      "path": "topology_factorial/evidence/archived_bridge.json",
+      "bytes": 62,
+      "sha256": "524c5a45137b42384773c9fa7eb1266f8979e811f5ca6a72146bb8bb1a42724e"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-00.json",
+      "bytes": 5005,
+      "sha256": "a48ba0c19dda47f8f6f6424de0e96d3c8596352ce43ea0b2d7ef8ad8231c9192"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-00.npz",
+      "bytes": 354280,
+      "sha256": "0f976b14f441116dda0845078154d891aebcc85470ad00f5d678f3dd764a604b"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-01.json",
+      "bytes": 5005,
+      "sha256": "637eab3ead069f43f5ea91a9b0d26dd87e6f6151e4b2768f1f86a7a7a651e357"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-01.npz",
+      "bytes": 354928,
+      "sha256": "df7c0475310378daf0df86460ce952ea839bbb7ccc6a30fa45e0066ed406846f"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-02.json",
+      "bytes": 4591,
+      "sha256": "3102ca1bc1589162adbac65dc15e1c486bfed73c48923524696b27a1b9a9fc38"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-02.npz",
+      "bytes": 354230,
+      "sha256": "b715c47bf999d2aaedbd55112c29c348cf5890bd2ce5c286ca2a1b6bb172b596"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-03.json",
+      "bytes": 4591,
+      "sha256": "64614036a95a7b2593028a09d6194166fe69b7e7746557ccbc4862a4bac83b8f"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-03.npz",
+      "bytes": 353842,
+      "sha256": "bedb62485d1c494e54cd99f4f6fd7aca48e6739757d8e12236a5a0493913e443"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-04.json",
+      "bytes": 4591,
+      "sha256": "5878ebd2e7ad4c11c239e7673f7e6aa96214f7a4d600ba09d64a4c1e9841de53"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-04.npz",
+      "bytes": 352253,
+      "sha256": "bab34add9aa12b5a0b55abcf0b33aba3fdd0060fe0cbc546760bd3effe750df1"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-05.json",
+      "bytes": 4591,
+      "sha256": "a2971ede65399f1e1bd3287724ac041f18365cd03ce0f0808bfeb3dbd7ae8fdd"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-05.npz",
+      "bytes": 354676,
+      "sha256": "3d52f5cc6305b08822e58f0fa803496adb2068aba069d126c33e665c0f5561ce"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-06.json",
+      "bytes": 4591,
+      "sha256": "770ac6808ca7b912ed7b40b669782f9da9ce77f95259cc72c0d6dfa178c4ead9"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-06.npz",
+      "bytes": 354727,
+      "sha256": "17c12ac31dea53ebf5e6d99ff9b516c46372305cf073698a10e5439dd8f441f5"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-07.json",
+      "bytes": 4591,
+      "sha256": "5a1728b7aa94298205b651de28e5914c527f4487231c6d44c9a0febe87418406"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-07.npz",
+      "bytes": 353963,
+      "sha256": "70e5cc3124552a7004a16e5aefdf22655ab2788c9d3e48975489a66b85344d28"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-08.json",
+      "bytes": 4591,
+      "sha256": "d52457eba24028a1380dfc726e9445a57454a7749911fe8b44ae090a923e0e42"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-08.npz",
+      "bytes": 352647,
+      "sha256": "7563a207a9454063eed04dce9bb1ddd00249b731b709227e75a6ed0ffe5b197e"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-09.json",
+      "bytes": 4591,
+      "sha256": "247b0708d3970d2aa00254411564d26bae22d52c3ccc332531d1ca79d15cef4c"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-09.npz",
+      "bytes": 353617,
+      "sha256": "ba493f2d3e565c8a96eed7f5308ac9e21dbe75a67c05afc3aec69dbee75b018c"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-10.json",
+      "bytes": 4592,
+      "sha256": "a40d9462019a52c306ccaff096032a75ca169d4d1d86e1fa54faa81cc654dd22"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-10.npz",
+      "bytes": 354151,
+      "sha256": "6aeb88c7bd7938ca8ac43df4cc68353c355e974268b16a5aae70f64d2a483f1c"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-11.json",
+      "bytes": 4592,
+      "sha256": "fbfbbe9d365793a332a5729f08c0566f50e9bfed01e30d17021855376a03d72e"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-11.npz",
+      "bytes": 353643,
+      "sha256": "83a94717a7d87eea95443e7e7cf4e6ff3bec5c5d3ecd550f3ea3b8ed72d67e9e"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-12.json",
+      "bytes": 4592,
+      "sha256": "a195b3f04dc26f50c5c2e34176f9d579af6c868fb703507674246ec5eeba9872"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-12.npz",
+      "bytes": 353837,
+      "sha256": "a35c8c770b0ed9d3d8b99af9954b7f48c7b588340ab474cb1e79fd2fa53414c4"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-13.json",
+      "bytes": 4592,
+      "sha256": "b98c98b2c503f66e830cc09c4f4020fbeb08dc50337235e6d21eb94e152b7a6c"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-13.npz",
+      "bytes": 354009,
+      "sha256": "e46aec95d5739f97a180f5652e5199233fd4398749f4d55ff080696aa9dbbae1"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-14.json",
+      "bytes": 4592,
+      "sha256": "9640cbffb9876028626f9b2b9faba3783bb3277b8c7de726e8d72f1a14e6cc90"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-14.npz",
+      "bytes": 353793,
+      "sha256": "6d3a1d3027a5a0cded87418d198f67b3ddc1c0c2bf69e2c0016e8288bbd3a078"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-15.json",
+      "bytes": 4592,
+      "sha256": "ecb8852ed44605e496d26a71721362e162124ce4b43ff54f10bbfa83fd460ff6"
+    },
+    {
+      "path": "topology_factorial/evidence/dense-15.npz",
+      "bytes": 351810,
+      "sha256": "e070b969c8aac2685431f5958a1ce0f5ac9492e611d630d54dd3463c49143746"
+    },
+    {
+      "path": "topology_factorial/evidence/protocol.json",
+      "bytes": 10427,
+      "sha256": "3f33677f4c7340d92d78d078a29f82f313dab7c364053fa8fe4f875b68dd224f"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-00.json",
+      "bytes": 5007,
+      "sha256": "7db45562ef286258cc2e8dffa1aca122496802d6dc3759c4b38e7abb8c91a40f"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-00.npz",
+      "bytes": 187813,
+      "sha256": "0fe40b2170f971849d66f42ff4a56935135eaa607d591c81e70aa901bb2b00b1"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-01.json",
+      "bytes": 5006,
+      "sha256": "9785e387ffcf713e2528e62ef77fc7d4a1465eef8d8df061fc9689291510d9fa"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-01.npz",
+      "bytes": 187652,
+      "sha256": "f9e5c6748056ae0be4927b303591610bc96b2ee91de9d187133d81affcc22d8b"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-02.json",
+      "bytes": 4592,
+      "sha256": "3aebcde87c4723ec17578bf48a6051d84fc6316edb2e7bb69295fbe60e948948"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-02.npz",
+      "bytes": 187087,
+      "sha256": "4bc2b01c3966027cfac8f107692b627e854b844b29cac2694fc577392fcf22cb"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-03.json",
+      "bytes": 4592,
+      "sha256": "0a06f6e253ead81df2d0800173e0315829894e8cb13d636f7e4d759e60d99bf8"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-03.npz",
+      "bytes": 187161,
+      "sha256": "10b8b908823eefc0c7ac65ecdee7e7c8852eb12d4295c59c3f86ed036fafee2c"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-04.json",
+      "bytes": 4592,
+      "sha256": "f8216f44767ac0cfa53a4661a9641668a216cd960b32ece2656c6b29d9457c40"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-04.npz",
+      "bytes": 187750,
+      "sha256": "075f65e6294a3ca1bb46ea77b1b561f849899578402c73b0058c66720dae0844"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-05.json",
+      "bytes": 4592,
+      "sha256": "95608012e996c8374630dc637cf12d577b49db117e50455d5b3ea294ac6dd038"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-05.npz",
+      "bytes": 187748,
+      "sha256": "8d6dbf62a2c6c2c1113600a09ac9531733d87362733bff17695684913a6af97d"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-06.json",
+      "bytes": 4592,
+      "sha256": "41af79a4d5ea19ae48961a1c37c16508beb9ad44d88886cb137ad9100dd076f0"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-06.npz",
+      "bytes": 188204,
+      "sha256": "5d96f332137e3d119b796d84baffc939eb15aef8ca1dec56f3c41cc63edad9ce"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-07.json",
+      "bytes": 4592,
+      "sha256": "f06d2f7ddf5ba8b7b392aee9f29aabd278c4cdec0ae195cdf6a7e7d7124475fe"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-07.npz",
+      "bytes": 188199,
+      "sha256": "2c025f058b1761eac0ccd44ead70071631e89ca77d9f0eadcee77f5be25194c9"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-08.json",
+      "bytes": 4592,
+      "sha256": "3ba29b820aadfeaa58e3751d8e169767fdb38b94678526e85772a3c1e7429265"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-08.npz",
+      "bytes": 188577,
+      "sha256": "0f5e05eacc385f27a5eb9757575eb829f9935b124994ae3dddfbeca76156dca5"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-09.json",
+      "bytes": 4592,
+      "sha256": "839e8b6b78eca911fce7d51b1188d2542643cf74d76fefaf36284d3a53b6098c"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-09.npz",
+      "bytes": 188306,
+      "sha256": "2163c97c6e4a77a385f3c0640e3e163a4c136a7caf439636d18c788c24aa0f4e"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-10.json",
+      "bytes": 4593,
+      "sha256": "97177cc934fb88d8a62a2e7290328c5c9398878cafb8e153479ee3f7bfc25aa7"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-10.npz",
+      "bytes": 187501,
+      "sha256": "a23bd30fa8c6fb4ccf3238d19d6a53b16abc2bc125ff5d0c03f49b7d8af4be44"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-11.json",
+      "bytes": 4593,
+      "sha256": "078dc897971d5e35e7e963acb57ca27b60694d0785f126854b880c51f57587cb"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-11.npz",
+      "bytes": 187912,
+      "sha256": "6bf9d427cd60d711d719f71f88e9a0f8cee6c6391718795296a905a7c2877bdd"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-12.json",
+      "bytes": 4593,
+      "sha256": "92e5b982407f53f11055e2a1830d76c897d08a3c1e4d04bded9cf9b98d06957a"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-12.npz",
+      "bytes": 187867,
+      "sha256": "afcc79fd039904fce91e6d376f88114de761f3782496554d9814ab494e25dc50"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-13.json",
+      "bytes": 4593,
+      "sha256": "1df81563da757fa82d77b1dc430b45d9fc372e83f9d2787b03f3db8deca089d5"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-13.npz",
+      "bytes": 188017,
+      "sha256": "3dbc5784bea6703fe2aaf3d2e502ff1653df507cad911dacf3e817bb845f6c1c"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-14.json",
+      "bytes": 4593,
+      "sha256": "f8f8bf9efcff2ea812ea522566fba6a6baad4db63013fb5df5496e796ca696c3"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-14.npz",
+      "bytes": 187534,
+      "sha256": "81487509690ba027dbf845d8fae07cef52f9d6e3e3dfecc8c56c1cf51ba7ae0c"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-15.json",
+      "bytes": 4593,
+      "sha256": "8a942c14e42c5e810fcb194b0fc2492080288811f772afcd37b0ade8f7cfcd61"
+    },
+    {
+      "path": "topology_factorial/evidence/sparse-15.npz",
+      "bytes": 186982,
+      "sha256": "84eaca309e7f8e58e426a57c4ca39ccf22801ffe98fcc34b71da12def2952fcb"
+    },
+    {
+      "path": "topology_factorial/README.md",
+      "bytes": 3699,
+      "sha256": "24fa597481ef7c816e2aef4d8c28db1c3e3e3bb3ae36e72a1075e53854753576"
+    },
+    {
+      "path": "topology_factorial/receptor_analysis.py",
+      "bytes": 1913,
+      "sha256": "15215a37b096e4c7554a6ffce6660ffe744c6e340ba60fa9a4ef41e01dcca598"
+    },
+    {
+      "path": "topology_factorial/receptor_summary.json",
+      "bytes": 4337,
+      "sha256": "66b9e50b3afd8e6fdb8a268c86b6345663628a010c1957a90402c127d4a5e1ee"
+    },
+    {
+      "path": "topology_factorial/run.log",
+      "bytes": 1231,
+      "sha256": "330320f25bd1d71169f9f3fb21f1b8da18e747e43d3d161b2123abce7d747092"
+    },
+    {
+      "path": "topology_factorial/topology_factorial.py",
+      "bytes": 10253,
+      "sha256": "9b60263b0f992dd079742cb49627bd4db6f3e0706e9c3a3c11257efd54c29167"
+    },
+    {
+      "path": "topology_factorial/topology_statistics.json",
+      "bytes": 66213,
+      "sha256": "e4763a849bebf0c96c3a5c9226987644baa2075ce6a7ff55adc8d3be0fefdd2b"
+    },
+    {
+      "path": "topology_factorial/verify_yoked.py",
+      "bytes": 3645,
+      "sha256": "0f61b18380d8e03ba562065d3193408d494423f965362c8e6eff668d39bc48b3"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-00.npz",
+      "bytes": 127375,
+      "sha256": "f4ded346be1297f1056e75ee283794f8d6c9d7c98225d804677a191ecd9f5fd0"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-01.npz",
+      "bytes": 127454,
+      "sha256": "26f00318c9d84aaaa5a324f5cf55343e17d0077b146de0c3b0d1cbc304bb6962"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-02.npz",
+      "bytes": 127271,
+      "sha256": "09202d2e8ff570e50b16a44c4747c8f4cbd57114f0587b8b71090b3e7286ca6e"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-03.npz",
+      "bytes": 127460,
+      "sha256": "35adc649b33c9bdd907b276a17016ca4ab633c16b1d9d4343e91992ab9968b31"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-04.npz",
+      "bytes": 126502,
+      "sha256": "774a4859f1e8d8f45bdcdf91463a92b22d6cc596dbaea77ecb4afd6a780cd7e4"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-05.npz",
+      "bytes": 127348,
+      "sha256": "19ddbe55e045623ed75b33e3ad1a7b048e86d584c7d9760682e68328d5847caf"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-06.npz",
+      "bytes": 127565,
+      "sha256": "e652b9dde3cf25e8b8c8fa2ec479f181977d9a3e585ba27cbb1260c29d8eeb63"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-07.npz",
+      "bytes": 127057,
+      "sha256": "e0eb17967644c7325aca6878d1f0ca21ca63a1bb70b7411d448d10d5bb091f6e"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-08.npz",
+      "bytes": 126927,
+      "sha256": "62651943313c65fbbd7f5f1e5422a11b76ef078771dc50b33d01395d90726b8d"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-09.npz",
+      "bytes": 126554,
+      "sha256": "6bbbc50dfa95b34eea56c9443d8348edf01abeb63f8b00d49ae22c73d3eecc49"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-10.npz",
+      "bytes": 127067,
+      "sha256": "a52f544b5b0ad4661bda756b0883952dc85fb9069ef8fd54449c0eadc64c2324"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-11.npz",
+      "bytes": 127866,
+      "sha256": "189e1e2d85c24a3922350861459b35b1f7a15585995bb96e62e2b991a4c3e6e0"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-12.npz",
+      "bytes": 126905,
+      "sha256": "9eadda4cc53ef44e123e7757ea708b6895b320f98039871ee27174dfe66ce116"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-13.npz",
+      "bytes": 127275,
+      "sha256": "44a1508bf0efa094318e3ee9e9bbdaeffd28b966d8a7a60877b0c4b4cbb0b2aa"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-14.npz",
+      "bytes": 127040,
+      "sha256": "f922ea1a306ef4c80ba28a5403fa6fc797dde2cef71a245e3c82deaaab36b906"
+    },
+    {
+      "path": "topology_factorial/yoked/dense-15.npz",
+      "bytes": 126074,
+      "sha256": "fff831a9be212bd2df345306d968fd9c598fa0b945c530a8342f29f3438a7d96"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-00.npz",
+      "bytes": 64839,
+      "sha256": "b6a269a3085196a0aa42a0989f4b3f9bda5d9a5a733e0622442a9a137b6c6cbf"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-01.npz",
+      "bytes": 64623,
+      "sha256": "04e9b3895e5d5fd9c0058831af36e84476a0cecce3f1449fdc93a8b4904f44b9"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-02.npz",
+      "bytes": 64443,
+      "sha256": "bdb3196858e847a607ef2a24e998ea4bd97b3e7785e07c57fe5f0e301dba5178"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-03.npz",
+      "bytes": 64237,
+      "sha256": "997319968e65dbdeca3d21520836514bdd874b4f2630abc57f6bdb361631bb24"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-04.npz",
+      "bytes": 64516,
+      "sha256": "b63ab5817b3579486be3c32d282b3d571abdab5c4099ffce3891c940895a89bf"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-05.npz",
+      "bytes": 64786,
+      "sha256": "40ecaa61e5a5cb3f1ed999dcaed1ba95d11f7751a3c91c8629ae497ee676b191"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-06.npz",
+      "bytes": 64925,
+      "sha256": "30f335e7017b8f50710f9155bace60324d30e7635bddfedcfa5a50f00bc89b2e"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-07.npz",
+      "bytes": 64694,
+      "sha256": "e85f9d7d6fbe839c3451c86c8919e87f9411807e9703fc688247181e3d8c7864"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-08.npz",
+      "bytes": 65182,
+      "sha256": "b741d3b3ed4d7ac39f0cb07f943e22bc5f98b0488ab7093db535e4e9d24b56b8"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-09.npz",
+      "bytes": 65382,
+      "sha256": "0fcfb1095676b4e1610e142915f1383d2d85659d9e221a6848dca1b46e30e88f"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-10.npz",
+      "bytes": 64343,
+      "sha256": "a7978eff18f8c7a9e325cc46e6f4cdc52329f5fc8496ce3e4bb389e9ee305a0d"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-11.npz",
+      "bytes": 64665,
+      "sha256": "3ef83cff2c87de27f83c59092e5c76d308a2d43590ab9aec0c0383af79258df6"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-12.npz",
+      "bytes": 64806,
+      "sha256": "db25f78d7e156a951d42f7988114b7037226f9f0bff19c92ef01709f50398c2f"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-13.npz",
+      "bytes": 64945,
+      "sha256": "d02a8da19188d6d4b560f8d6e8ad7c919754cbe80f23ee5b6114d43bc9de367f"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-14.npz",
+      "bytes": 64585,
+      "sha256": "2638b2909b95919a557708e631dc0132b737a397f4eaa38aa6417432043f0c79"
+    },
+    {
+      "path": "topology_factorial/yoked/sparse-15.npz",
+      "bytes": 63855,
+      "sha256": "b4802938ee1a8be5edfdf460efc12564bcaf1ee027af0d70f8a5ff76a20f81b8"
+    },
+    {
+      "path": "topology_factorial/yoked_design.json",
+      "bytes": 715,
+      "sha256": "47342e912739633a91281fb57f25b7ede91ae703a1fb0a60aea14b68e1a4faf8"
+    },
+    {
+      "path": "topology_factorial/yoked_scaling.py",
+      "bytes": 7499,
+      "sha256": "67fcbc813315b7dead2a089ea133891f3d646412f64747f7243129932a738ee5"
+    },
+    {
+      "path": "topology_factorial/yoked_summary.json",
+      "bytes": 9212,
+      "sha256": "bd397c29a8b27554144da038f74eb276ec5f71c71857b63eabe39a47538faa3e"
+    }
+  ]
+}

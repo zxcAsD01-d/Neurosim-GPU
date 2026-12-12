@@ -1,0 +1,127 @@
+{
+  "spec": {
+    "family": "dense",
+    "graph": 7,
+    "wiring_seed": 41007,
+    "input_seeds": [
+      21028,
+      21029,
+      21030,
+      21031
+    ]
+  },
+  "cases": [
+    [
+      0.2,
+      "fixed_sign",
+      0.0
+    ],
+    [
+      0.2,
+      "fixed_sign",
+      0.01
+    ],
+    [
+      0.2,
+      "fixed_sign",
+      0.02
+    ],
+    [
+      0.2,
+      "soft_bound",
+      0.0
+    ],
+    [
+      0.2,
+      "soft_bound",
+      0.01
+    ],
+    [
+      0.2,
+      "soft_bound",
+      0.02
+    ],
+    [
+      0.4008063195081741,
+      "fixed_sign",
+      0.0
+    ],
+    [
+      0.4008063195081741,
+      "fixed_sign",
+      0.01
+    ],
+    [
+      0.4008063195081741,
+      "fixed_sign",
+      0.02
+    ],
+    [
+      0.4008063195081741,
+      "soft_bound",
+      0.0
+    ],
+    [
+      0.4008063195081741,
+      "soft_bound",
+      0.01
+    ],
+    [
+      0.4008063195081741,
+      "soft_bound",
+      0.02
+    ]
+  ],
+  "state_hashes": [
+    "ed9fc1d53e2a47ab729da41c6c2338c53861e98a6a68c3f502d16a9a67ae3ae3",
+    "3156f58cfbb75ebdd4d9864487a273ef69cfbcb6341e6462607ef8f0a887ad98",
+    "7bf777099eff6330468c4f59e47d828c15240a86d381a4f34077a0560d95578f",
+    "5568bdf54a592bd21885810216cf25f9ae02f6fd72f04b11ff608b58ad05780b",
+    "dc2248dda3d5dbe96aaf1c71a81b1caf97a682a22321ea39188e2d203faf0256",
+    "053c0c6feeb85a8afc8cc355e51c4b12b55aa17661b3d21cbb1d9d3aff715243",
+    "5911b47e47181a3d4bc2919cfb499d6fcf86fae054155805cc2f09abcfe27395",
+    "a5a1bd1abde95267b62b27d30d023ff7a49a25bbe3eaeb258f2dd7a31aee2be8",
+    "f876477623df63dcfff60dbf569a25ec7d6e1da83c5fdb5c0faa6b0ae16a4dbf",
+    "90db54a559c160f5c06a8433069d8a1e20137bb9e536f5de3c74069b73ac08f3",
+    "3a2f2080cebea608de0a7b157d3aabf5c3a8b9edad8c0aa8d87381eac8ede7a8",
+    "996466d79fefc6ec6d07852906abd3a88a30dfeda048667b4c15196705dc10e0",
+    "e884d1879dbd68c1e33de33d60078da48ab91f2cc49a51758106329d546bef23",
+    "45b68a2eb5d8329d02e8dbedf18707a08bafd454849b8f82cb0bdea4a3400da0",
+    "7b1ed1dd72cb49f2c340b4583e5818d7435cf739ecadfb4f40a2607cb48550ed",
+    "543a10f262163d05b5d38bd6cac00090d6f4b609c9358791386e51b05bfc3ab4",
+    "00e74fd42244fbb23caa8fb0cf122cff87b12f7edb32befeb14b4dff37ff4912",
+    "18dba6bc6f160c4d63a82306f7840b50693de451dd802fbf79b76993d0620f5a",
+    "8f4ff48c9082e18d0354d4210321d83b0ad8b164d6ea0125d9c988d08d797086",
+    "d3467cbc886631f0f60913f554a729f3cdc55839abfd26aa7d3e9454d7f39335",
+    "92c617f846b9cd747237d0fd4abd542bd643ed6fadc587a00ee6ec3df33a0542",
+    "05f3d63981a938f56aa79ac224f199b37cbf5a1505dcfd3d63844802ac9a5300",
+    "f072e91f6726cc8fc8a2d32618c65a64fa7b840c1e862646ea7c6d480b211ce1",
+    "35a01a787774af945c3395741b5c27423afc691c9b6b62aca363e9e1698f8f40",
+    "ae303f33c4c77a348ff17ac7dbff73bb3ee5aa59f2f3fafe45505ab41a496f9a",
+    "febd29de9f348af055defbe3c0fcc7dfe7cc5d2a5272df0a148e222a87b2324b",
+    "e7fa944a5b68b7e72c86a674d596a6d1fa59ba3edebdef92d04d132af26a648b",
+    "afe03b20cb6e8e270d6e1c1bebbb141a21e1f48b48ffd62ba86764e47a0d39e4",
+    "5ff045aff89c76865aeefc03e2c25c8b778c5e5a7a3b4f6205fb86a8c9738c21",
+    "2874a4475ad84e1120cb267477053cb19b4e8b18dc13c87d6a2ee602ec6ad260",
+    "7c6fd33caeec04b6b2d936421876a593a8e2506861c64da8c3c23c129b22e372",
+    "85d732812a92465e35a90ee0694da3158a67f0154e3c82b74c9cc0378466df81",
+    "e3f750d3b11a3a0461e93541f575907a8e824eb5178ce9e6385cf59c9f6cea14",
+    "81f493eeb7f86a0605ede83867a92871476dcb453ed8b8c871d6a6ec68c60bd4",
+    "18c46288cc569a338281ff49c8a2190f99cc31cf5127bfb71521a65019857d04",
+    "bcb5b6ef126c2679024477e7912b2e5f64e0787f27ff865fe84539d2c79a1f0d",
+    "04ffeb3d460c4ea8217fc42b80c3ee93d5378061cd8d2bcc42c20d5d89e4adf7",
+    "1905d032139bb2d4d06dfb8006bb66c36ceb9661a9b191d65a6739e9ac1fece7",
+    "db8804bb2eed4d16096841b007ea0cf93df842fa8fbb7bfeba0bc5b055ed1c91",
+    "8fb2924469ecf2094bcafec739470e3dd008c648bca67476ee91b5c2f2b52520",
+    "dfba09ed1bcc4af6526ccaa1c7c4aa2a1aa6240765c6bd997a020d258e858aed",
+    "180ddd5d7d44bb61cac18e996ff956b580b4b9e7b948c1ce9616b7c67ee3fafa",
+    "423be6cd20d94dd4f6a38d127bdd81781dd9cf463750175f88d1ee0513ac3494",
+    "a91f930addf5f0f4b3763538256ad362df0b2911f428d5e881c1468d6c6677c3",
+    "a5e938c9d7dbf0ae41e68ee26a1e3c92054dc77f5148da450515d8e815baf8a6",
+    "318607f39829b534a4792b792b5241a03d04d2862198518ae53440584aecef76",
+    "3a97d595ec625bb8251444e4b4f3f89715aa814ab896c0461fa1ea9e4ea6f322",
+    "d4002b15696d9ac894181dcc0ca5ff14cbd4b7e8dccfc7a268bf48144940171c"
+  ],
+  "independent_replays": 0,
+  "maximum_replay_error": {}
+}

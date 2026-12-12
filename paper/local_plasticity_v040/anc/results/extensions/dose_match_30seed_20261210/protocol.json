@@ -1,0 +1,140 @@
+{
+  "locked_before_new_seed_run": true,
+  "locked_local": "2026-12-10T10:34:43.497078+08:00",
+  "parent_artifact": "results/raw/mainline/typed_synapse_dose_match_cpu.json",
+  "parent_artifact_sha256": "f3378e2d3f4458b211473f5241c8870d7fe7089f8e0ac5576fd220fb8255f7c6",
+  "source_sha256": {
+    "benchmarks/typed_synapse_dose_match_study.py": "c4ecbca50ecb149663ec752a52d1b78178aade329439d19333958cce39b03112",
+    "benchmarks/typed_synapse_study.py": "680431b25362dab7992678bb6fad1f72c3c95ae97e2e7a9597afd71e218bfb09",
+    "benchmarks/homeostatic_learning_study.py": "30369916766292b2a49cda305d2fd885966470d4bf7e25be9a58fd3757f89203",
+    "src/neurosim_gpu/typed_plasticity.py": "8547ee93280f06e2d233877dd31e55d0ea6e0a64bf19a35af0b807329a927f82",
+    "src/neurosim_gpu/homeostatic_plasticity.py": "05dd7dd848784dd298dd75299867cf2473c33fecc3a826a4e920faaccfbeac27",
+    "src/neurosim_gpu/centered_plasticity.py": "3f852dbe93d0d505eaf1bd4c9e813ae9a30d31f38d0e0b889b2d96270600682c",
+    "src/neurosim_gpu/compartmental.py": "f938b30e286a0347133ece12f6cfc949d819463153f4c31e9775cffc92b92b16",
+    "src/neurosim_gpu/chemistry.py": "cf854cd5302f10a4d0d15217038f7d0926cdbdd9073083d812596e4002c67e7e",
+    "src/neurosim_gpu/neurochem.py": "f932070214001abd1a60a84a0f7af8c8cc6a1670349e72eabf13228d65112c22",
+    "src/neurosim_gpu/dynamics.py": "fe56675aa6c6fec2cd9cdfa8961041bed98fcfc92bc824d1c7fabbb8b93a0757",
+    "src/neurosim_gpu/topology.py": "ad5f71b1fdca44e4ea7b374f086dadad740bd92bfd6e252cffa5965ba506a818",
+    "benchmarks/extended_dose_match_20261210.py": "713bd68c460fce224ce11cf34199d2a1312eb1485058fb46c26a47f61f4b48b1",
+    "scripts/verify_dose_matched_synapse.py": "5ac76c665fed42b20aaeed0d3d07b838fc38b204cfae9ea9cf8ab5854b210caa"
+  },
+  "study": {
+    "seeds": [
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "backgrounds": [
+      0.04,
+      0.12
+    ],
+    "rules": [
+      "covariance",
+      "positive_covariance"
+    ],
+    "variants": [
+      "legacy",
+      "fixed_sign",
+      "soft_native",
+      "soft_matched"
+    ],
+    "scaling_strengths": [
+      0.0,
+      0.02
+    ],
+    "controls": [
+      "learning",
+      "none",
+      "shuffled",
+      "frozen"
+    ],
+    "warmup_ticks": 512,
+    "phase_episodes": [
+      36,
+      36,
+      24,
+      24
+    ],
+    "episode_ticks": 128,
+    "steps": 15872,
+    "initial_learning_rate": 0.2,
+    "target_activity": 0.04,
+    "mean_tau_ticks": 256.0,
+    "maximum_log_scale": 0.002,
+    "neurons": 32,
+    "edges": 272,
+    "validation_background": 0.12
+  },
+  "learning_rate": 0.4008063195081741,
+  "calibration_seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "excluded_pilot_seeds": [
+    81,
+    82,
+    83,
+    84,
+    85
+  ],
+  "selection_history": "The model, endpoints, and comparison were chosen using the existing five-seed results; the 30 new seeds were not inspected before this lock. No public preregistration is claimed.",
+  "primary_statistics": {
+    "unit": "one independent weight/input random seed; fixed wiring",
+    "contrast": "soft_matched minus legacy",
+    "control": "learning",
+    "endpoints": [
+      "acquisition_contrast_gain",
+      "absolute_full_retention_contrast_drift",
+      "final_untrained_positive_edge_change"
+    ],
+    "rules": [
+      "covariance",
+      "positive_covariance"
+    ],
+    "scaling_strengths": [
+      0.0,
+      0.02
+    ],
+    "family_size": 12,
+    "test": "two-sided paired Wilcoxon signed-rank; zero_method=wilcox; method=auto; no rounding of paired differences",
+    "assumption": "Wilcoxon location interpretation assumes a symmetric distribution of paired differences.",
+    "adjustment": "Holm step-down over all 12 primary comparisons; alpha=0.05",
+    "sensitivity": "exact two-sided sign test, independently Holm-adjusted across the same 12 comparisons",
+    "descriptive": "median, Q1, Q3, mean, sample SD, paired differences, rank-biserial effect",
+    "interval": "10000 seed-paired percentile-bootstrap mean-difference intervals, descriptive 95%, not simultaneous",
+    "bootstrap_seed": 20261210,
+    "bootstrap_resamples": 10000
+  },
+  "retention_policy": "Full FP64 states for each seed exist in memory during independent verification, then are released. Every trajectory hash and all snapshots, deterministic probes, fixtures, and verification maxima are archived. Rerun this exact locked source to regenerate per-tick states.",
+  "scope": "Conditional Monte Carlo replication in the existing synthetic 32-unit, 272-edge fixed-wiring model. No biological replicates, task accuracy, new decoder, topology generalization, structural Pareto proof, or publication claim."
+}

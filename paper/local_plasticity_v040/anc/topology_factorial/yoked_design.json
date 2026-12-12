@@ -1,0 +1,18 @@
+{
+  "design": "Post hoc: both donor schedules on the same fixtures; not part of either original Holm family.",
+  "saved_utc": "2026-12-12T17:13:25.054411+00:00",
+  "kappa": 0.02,
+  "endpoint": "Absolute drift U on initially positive uncued projections; paired soft minus additive; aggregate four fixtures per graph",
+  "factors": "32 wirings x 4 fixtures x 2 rates x 2 donors",
+  "columns": [
+    "closed loop",
+    "additive donor",
+    "soft donor"
+  ],
+  "rate_order": [
+    0.2,
+    0.4008063195081741
+  ],
+  "driver_sha256": "67fcbc813315b7dead2a089ea133891f3d646412f64747f7243129932a738ee5",
+  "original_protocol_sha256": "3f33677f4c7340d92d78d078a29f82f313dab7c364053fa8fe4f875b68dd224f"
+}

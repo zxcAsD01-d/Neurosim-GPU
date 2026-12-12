@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "seed": 81,
+  "trajectories": 64,
+  "independently_replayed_ticks": 1015808,
+  "independently_replayed_probe_ticks": 163840,
+  "maximum_errors": {
+    "states": 2.220446049250313e-16,
+    "weight_snapshots": 1.6653345369377348e-16,
+    "mean_snapshots": 4.163336342344337e-17,
+    "trace_snapshots": 5.551115123125783e-17,
+    "eligibility_snapshots": 3.903127820947816e-18,
+    "concentration_snapshots": 0.0,
+    "phase_moments": 5.093170329928398e-11,
+    "phase_counts": 0.0,
+    "projection_counts": 0.0,
+    "probes": 8.326672684688674e-17
+  },
+  "paired_none_causal_prefixes": 16,
+  "exact_frozen_weight_conditions": 16,
+  "elapsed_seconds": 14.407553000026383,
+  "protocol_sha256": "31323260c16c1dd022124be90c48d5a05f1f8ea8c7d7e3557732f14f5f8753db",
+  "parent_artifact_sha256": "f3378e2d3f4458b211473f5241c8870d7fe7089f8e0ac5576fd220fb8255f7c6",
+  "full_states_and_all_archived_fields_bitwise_equal": true
+}

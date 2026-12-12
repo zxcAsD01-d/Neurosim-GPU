@@ -1,0 +1,55 @@
+{
+  "designed_after": "Supplied review and original primary results",
+  "scope": "Exploratory retention-only interventions; no new significance tests; fixed covariance condition.",
+  "source_sha256": {
+    "benchmarks/typed_synapse_study.py": "680431b25362dab7992678bb6fad1f72c3c95ae97e2e7a9597afd71e218bfb09",
+    "benchmarks/homeostatic_learning_study.py": "30369916766292b2a49cda305d2fd885966470d4bf7e25be9a58fd3757f89203"
+  },
+  "primary_protocol_sha256": "31323260c16c1dd022124be90c48d5a05f1f8ea8c7d7e3557732f14f5f8753db",
+  "seeds": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "variants": [
+    "legacy",
+    "soft_matched"
+  ],
+  "baseline_scaling": [
+    0,
+    0.02
+  ],
+  "interventions": {
+    "0": "unaltered baseline",
+    "1": "disable efficacy proposals after P2; retain scaling",
+    "2": "disable activity scaling after P2; retain efficacy proposals"
+  },
+  "preservation": "Original drives, neural/eligibility/chemical states, acquisition and reversal remain intact."
+}

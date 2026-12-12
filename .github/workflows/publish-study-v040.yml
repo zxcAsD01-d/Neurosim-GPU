@@ -1,0 +1,51 @@
+name: Publish verified 0.4.0 study
+on:
+  push:
+    tags: ['v0.4.0']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check observations and build source distributions
+        run: |
+          python -m pip install build numpy==2.2.6 scipy==1.16.3
+          python paper/local_plasticity_v040/audit.py --replay
+          python scripts/check_links.py
+          python -m build
+          python scripts/package_study_v040.py release-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-0.4.0
+          path: release-assets/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/releases
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-0.4.0
+          path: release-assets
+      - name: Verify assets and publish the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd release-assets && sha256sum --check SHA256SUMS.txt)
+          gh release create v0.4.0 release-assets/* --verify-tag --title 'NeuroSim GPU v0.4.0 — Activity scaling and uncued drift' --notes-file docs/releases/v0.4.0.md

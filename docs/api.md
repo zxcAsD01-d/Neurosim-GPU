@@ -885,3 +885,16 @@ GPU.
 ---
 
 [← Documentation index](index.md)
+
+## Efficacy drift
+
+`neurosim_gpu.metrics.efficacy_drift(initial, snapshots, mask)` computes the mean absolute change in magnitude over selected edges. Supply one initial vector, one fixed boolean mask and a tensor with edges on the last axis. Weight dtype, device and edge ordering must agree. Half precision is promoted to float32. Select edges before learning, keeping those whose final magnitude is zero.
+
+```python
+import torch
+from neurosim_gpu.metrics import efficacy_drift
+
+initial = torch.tensor([0.04, 0.02, -0.06])
+final = torch.tensor([[0.05, 0.01, -0.02], [0.00, 0.02, -0.01]])
+print(efficacy_drift(initial, final, initial > 0))  # tensor([0.0100, 0.0200])
+```

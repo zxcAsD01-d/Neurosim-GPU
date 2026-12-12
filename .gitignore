@@ -17,6 +17,7 @@ data/
 results/checkpoints/
 runs/
 *.log
+!paper/local_plasticity_v040/anc/topology_factorial/run.log
 
 # NeuroBody sources are public; machine-local assets and generated checkpoints stay local
 demo/assets/

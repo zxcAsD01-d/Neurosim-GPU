@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+
+- Add `neurosim_gpu.metrics.efficacy_drift` for batched endpoint comparisons.
+- Publish the 32-wiring factorial, receptor analysis and exploratory shared-schedule replay, including saved arrays and a separate NumPy verification path.
+- Add a portable, read-only audit with source digests and protocol consistency checks. Preserve the v0.3.0 reference archive and distinguish its results from the new study.
+- Link bilingual study documentation, maintenance conventions and experiment standards.
+
 ## [0.3.0] - 2026-12-10
 
 ### Local plasticity and reproducible research

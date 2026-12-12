@@ -13,3 +13,10 @@
 
 # The ancillary manifest hashes exact historical bytes, including line endings.
 paper/local_plasticity_v030/anc/** binary
+
+# Preserve the exact history of the locked study (including CRLF scripts).
+paper/local_plasticity_v040/** -text whitespace=cr-at-eol
+# Frozen provenance retains original line endings and trailing newlines.
+paper/local_plasticity_v040/anc/** -text whitespace=cr-at-eol,-blank-at-eof
+*.npz binary
+*.zip binary
